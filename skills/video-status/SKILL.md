@@ -41,8 +41,15 @@ Chaque séquence donne son titre, son nombre de plans et sa durée en images (`i
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequence <sequenceId>
 ```
 
-## Étape 3 : le point
+## Étape 3 : ce qui tourne, ce qui a coûté
 
-En quelques lignes : combien de séquences, la durée totale, le nombre de plans ; par séquence, combien de plans sont des prises animées, des images fixes en mouvement, des noirs ; combien de sons et sur quelles pistes. Termine par l'adresse du projet dans l'atelier.
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" generations <sequenceId>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" costs <projet>
+```
 
-Rien d'autre ne se mesure encore à ce jalon (pas de statut par plan, pas de coût vidéo) : ne l'invente pas.
+La première dit les plans-clés, prises et voix qui tournent dans la séquence (et ceux qui ont fini dans le quart d'heure, avec leurs erreurs) ; la seconde, ce que le projet a coûté (la partie `video` : plans-clés, prises, voix).
+
+## Étape 4 : le point
+
+En quelques lignes : combien de séquences, la durée totale, le nombre de plans ; par séquence, l'échelle de ses plans d'après leur source : **écrits** (`vide` : un découpage, pas encore d'image), **plans-clés** (`image` : une image fixe en mouvement), **animés** (`video`, ou `noir`) ; combien de sons et sur quelles pistes (les voix posées sont sur la piste `voix`) ; ce qui tourne ; le coût vidéo. Termine par ce qui vient ensuite (`/video-animatique` pour les plans écrits, `/video-plans` pour animer) et l'adresse du projet dans l'atelier.

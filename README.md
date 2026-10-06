@@ -4,19 +4,24 @@ Le harnais vidéo du Studio Entremondes : faire un film, une série ou un teaser
 
 HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul jeton d'accès sert aux deux (celui d'HyperBD est repris s'il existe).
 
-## Où on en est : le jalon M1, la table de montage
+## Où on en est : le jalon M2, la table de montage complète
 
-L'atelier ouvre les projets film, série et teaser. Une séquence s'y importe depuis un manifeste de montage, et la vue Séquence la rejoue dans le navigateur sans rien rendre : les prises, les images fixes en mouvement, les fondus, les sons et leurs effets.
+L'atelier ouvre les projets film, série et teaser. Dans la vue Séquence, la bande se monte à la main (ajouter un plan, le tirer, régler sa durée, couper, dupliquer, annuler) et chaque plan monte une échelle : **écrit** (sa place, sa durée, son découpage), **plan-clé** (une image dessinée avec les personnages et les décors de l'univers, comme une case de BD), **animé** (une prise faite depuis ce plan-clé), **son** (ses répliques, dites par la voix de leur personnage et posées sur la piste Voix). La séquence est donc toujours une animatique, qui se change en film plan par plan. Les voix appartiennent aux personnages, dans l'univers ; un montage fait ailleurs s'importe toujours depuis son manifeste.
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/start-hypermovie` | la machine (Node, ffmpeg), l'atelier, le stockage |
+| `/start-hypermovie` | la machine (Node, ffmpeg), l'atelier, le stockage et les clés |
 | `/video-connect` | relier un compte de l'atelier |
 | `/new-video` | créer un film, une série ou un teaser |
+| `/video-voix` | le casting vocal des personnages, et le lexique de prononciation |
+| `/video-animatique` | découper une séquence, faire dire ses répliques, dessiner ses plans-clés |
+| `/video-plans` | animer les plans depuis leur plan-clé, regarder, valider |
 | `/video-importer` | importer un montage et ses fichiers |
 | `/video-status` | faire le point sur un projet vidéo |
 
-Les jalons suivants (les voix dans l'univers et le mode Son ; fabriquer dans l'atelier ; montage, projection et sortie ; série et langues) sont décrits dans le plan HyperMovie.
+Les clés se collent dans Mon compte de l'atelier, jamais dans la conversation : Cloudflare R2 (le stockage), OpenAI (les plans-clés), ElevenLabs (les voix), BytePlus (Seedance 2.5, l'animation par défaut) ou fal (MiniMax H3 Max, le secours). Chacun paie avec les siennes ; le stockage reste celui du propriétaire du projet.
+
+Les jalons suivants (montage figé, projection et sortie ; série et langues) sont décrits dans le plan HyperMovie.
 
 ## Le manifeste de montage
 

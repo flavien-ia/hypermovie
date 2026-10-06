@@ -49,4 +49,4 @@ Si un projet existant porte l'univers voulu (une BD dont on fait le teaser, par 
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-video --title "<titre>" --kind <film|serie|teaser> [--universe <universeId>]
 ```
 
-Donne l'adresse du projet : `https://app.studio-entremondes.fr/projet/<slug>`. Pour l'instant, une séquence s'y importe (`/video-importer`) ; la fabrication dans l'atelier (voix, plans-clés, animation) arrive aux jalons suivants.
+Donne l'adresse du projet : `https://app.studio-entremondes.fr/projet/<slug>`. La suite : `/video-voix` pour les voix des personnages, `/video-animatique` pour découper une première séquence et dessiner ses plans-clés, `/video-plans` pour l'animer ; ou `/video-importer` pour un montage fait ailleurs.

@@ -46,4 +46,12 @@ L'adresse par défaut est `https://app.studio-entremondes.fr`. Le jeton est vér
 
 ## Étape 3 : les clés
 
-Pour le jalon actuel de l'atelier vidéo (importer et rejouer un montage), une seule clé compte : **Cloudflare R2**, où se rangent les fichiers. Si la réponse dit qu'elle manque, dis-le en une phrase et renvoie vers Mon compte. Les clés de voix et de vidéo viendront avec la fabrication dans l'atelier.
+La réponse dit quelles clés sont en place (`cles`), jamais leur valeur. Dis en une ligne ce qu'elles ouvrent :
+
+- **Cloudflare R2** (`r2`) : le stockage, où se rangent images, prises et voix. Indispensable.
+- **OpenAI** (`openai`) : les plans-clés.
+- **ElevenLabs** (`elevenlabs`) : les voix des personnages et les répliques.
+- **BytePlus** (`byteplus`) : l'animation par Seedance 2.5, le modèle par défaut.
+- **fal** (`fal`) : l'animation par MiniMax H3 Max, le secours.
+
+Ce qui manque se colle dans **Mon compte** de l'atelier (onglet HyperMovie pour les trois dernières), jamais dans la conversation.

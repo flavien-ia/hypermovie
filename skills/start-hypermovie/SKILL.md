@@ -41,16 +41,19 @@ Sans accord, continue : l'import d'un montage marche quand même, il saura juste
 
 Invoque `video-connect`. Si HyperBD est déjà relié sur cette machine, son accès est repris sans rien demander.
 
-## Étape 4 : le stockage
+## Étape 4 : le stockage et les clés
 
-Les fichiers d'un film (prises, images, sons) se rangent sur le stockage Cloudflare R2 de la personne. Si la réponse de l'étape 3 dit que R2 manque, explique-le en une phrase et renvoie vers **Mon compte** de l'atelier.
+Les fichiers d'un film (prises, images, sons) se rangent sur le stockage Cloudflare R2 de la personne. Si la réponse de l'étape 3 dit que R2 manque, explique-le en une phrase et renvoie vers **Mon compte** de l'atelier. Dis aussi, en une ligne, ce que ses autres clés ouvrent : OpenAI pour les plans-clés, ElevenLabs pour les voix, BytePlus (Seedance) ou fal (MiniMax) pour animer.
 
 ## Étape 5 : la suite
 
 Dis ce qu'on peut faire aujourd'hui :
 
 - `/new-video` : créer un film, une série ou un teaser ;
-- `/video-importer` : importer un montage (un dossier avec son manifeste) et le rejouer dans l'atelier ;
+- `/video-voix` : le casting vocal des personnages ;
+- `/video-animatique` : découper une séquence, faire dire ses répliques, dessiner ses plans-clés ;
+- `/video-plans` : animer les plans depuis leur plan-clé ;
+- `/video-importer` : importer un montage fait ailleurs et le rejouer dans l'atelier ;
 - `/video-status` : faire le point sur un projet.
 
-La fabrication dans l'atelier (voix des personnages, plans-clés, animation, montage) arrive aux jalons suivants.
+Le montage fin, la projection et la sortie (le master, le 9:16) arrivent aux jalons suivants.

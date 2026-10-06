@@ -1,7 +1,7 @@
 {
   "name": "hypermovie",
-  "description": "Turn a story into a film, a series or a teaser. HyperMovie works hand in hand with the video workshop of Studio Entremondes: import a montage, play it in the browser, and (in the next milestones) voice, animate and edit it.",
-  "version": "0.1.0",
+  "description": "Turn a story into a film, a series or a teaser. HyperMovie works hand in hand with the video workshop of Studio Entremondes: cast the characters' voices, cut a sequence into shots, draw their key frames, animate them, and play the whole sequence in the browser.",
+  "version": "0.2.0",
   "author": {
     "name": "Flavien Chervet"
   },
