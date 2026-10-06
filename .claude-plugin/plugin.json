@@ -1,0 +1,18 @@
+{
+  "name": "hypermovie",
+  "description": "Turn a story into a film, a series or a teaser. HyperMovie works hand in hand with the video workshop of Studio Entremondes: import a montage, play it in the browser, and (in the next milestones) voice, animate and edit it.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Flavien Chervet"
+  },
+  "homepage": "https://app.studio-entremondes.fr",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude-code",
+    "film",
+    "animation",
+    "teaser",
+    "montage",
+    "studio-entremondes"
+  ]
+}
