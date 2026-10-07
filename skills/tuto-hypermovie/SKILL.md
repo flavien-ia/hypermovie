@@ -38,7 +38,9 @@ jeton qui a servi, les clés, un projet vidéo, son brief, une scène validée, 
 voix retenue, une séquence entière en animatique, un plan animé validé, un
 montage figé), si elle est « à regarder » et vue, laquelle est courante, et
 pour chacune le texte de l'atelier et celui de Claude. Elle dit aussi si le
-tuto est actif, écarté, ou terminé.
+tuto est actif, écarté, ou terminé. Le film suivi est celui retenu à
+l'activation, sinon le plus récent ; pour faire le point sur un autre film
+sans le retenir : `parcours --projet <id>`.
 
 ## Étape 2 : selon l'argument
 

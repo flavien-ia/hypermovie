@@ -12,17 +12,18 @@
 //
 //   connect --url <url> --token <jeton>    enregistre l'accès et le vérifie
 //   me                                      qui suis-je, quelles clés j'ai
-//   parcours [--activer [--projet ID]] [--arreter] [--vu <etape>]   le tuto vidéo, étape par étape
+//   parcours [--projet ID] [--activer] [--arreter] [--vu <etape>]   le tuto vidéo, étape par étape
 //   projects [--video]                      mes projets (--video : les seuls projets vidéo)
 //   new-video --title T --kind film|serie|teaser [--universe ID]
 //             [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25] [--duration S]
 //                                           créer un projet vidéo (la durée : d'un épisode pour une série)
 //   universe <projet>                       personnages, variantes, décors, styles (et leurs id)
-//   sequences <projet>                      les séquences d'un projet vidéo
+//   sequences <projet> [--trash]            les séquences d'un projet vidéo (--trash : et la corbeille)
 //   sequence <id>                           le montage d'une séquence (plans, sons, fichiers)
 //   import <projet> --manifeste <fichier.hypermovie.json> [--ffmpeg <chemin>] [--essai]
 //                                           importer un montage et ses fichiers
 //   drop-sequence <id>                      mettre une séquence à la corbeille
+//   restore-sequence <id>                   la rendre (trente jours)
 //   new-sequence <projet> --title T [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25]
 //   rename-sequence <id> --title T
 //
@@ -33,6 +34,7 @@
 //   set-plan <planId> [--name N] [--frames N] [--json <fichier>] [champs du découpage]
 //   move-plan <planId> --at INDICE          split-plan <planId> --frame N
 //   duplicate-plan <planId>                 drop-plan <planId>
+//   restore-plan <planId> [--at INDICE]     rendre un plan retiré (au bout par défaut)
 //
 //   Fabriquer (payant, sur les clés de qui appelle) :
 //   key-frame <planId> [--precisions T] [--quality low|medium|high] [--count N]
@@ -70,6 +72,7 @@
 //   set-line <repliqueId> [--character ID|none] [--text T] [--direction D] [--offset S]
 //            [--mouth image|hors-champ|off]
 //   drop-line <repliqueId>                  say <repliqueId> [--no-extend]
+//   restore-line <repliqueId>               restore-sound <sonId>
 //
 //   Les voix de l'univers (le casting, que la personne écoute et choisit) :
 //   voices <projet>
@@ -99,7 +102,9 @@
 //   perimes <projet> [--sequence ID]        replay <planId> --what plan-cle|prise|voix [--line ID]
 //   keep <planId> --what plan-cle|prise|voix [--line ID]       garder tel quel, au journal
 //   replay-all <projet> --quote USD [--sequence ID] [--with-validated]
-//   depenses <projet>                       ce que le projet a coûté, ses plafonds
+//   depenses <projet> [--balances]          ce que le projet a coûté, ses plafonds (et les soldes)
+//   upload-lut <projet> --file <lut.cube> [--name N]          l'étalonnage par une LUT
+//   drop-lut <projet>                       la retirer
 //
 //   L'univers, la banque, le labo :
 //   ambiances <projet>                      set-ambiance <sequenceId> --decor <entryId>
@@ -138,6 +143,7 @@
 //   new-entry <projet> --kind character|decor|style|text --name N [--snippet T] [--parent ID]
 //   set-entry <projet> <entryId> [--name N] [--snippet T] [--mouvement T] [--cadre T] [--color #hex]
 //   ambiance <projet> <entryId> [--description T --duration S]   l'ambiance d'un décor (la faire : payant)
+//   upload-ambiance <projet> <entryId> --file <son> [--name N]   l'ambiance d'un décor, depuis un fichier
 //
 //   Toute autre route de l'API v1 :
 //   call <GET|POST|PATCH|PUT|DELETE> </chemin> [--json <corps.json> | --body '{...}']
@@ -426,7 +432,8 @@ const commandes = {
     if (typeof o.vu === "string") {
       return appel("/parcours", { method: "POST", body: { action: "vu", harnais: "video", etape: o.vu } });
     }
-    return appel("/parcours?harnais=video");
+    // `--projet` seul : l'état de ce film-là, sans le retenir comme celui du tuto.
+    return appel(`/parcours?harnais=video${typeof o.projet === "string" ? `&projet=${encodeURIComponent(o.projet)}` : ""}`);
   },
 
   async projects() {
@@ -457,9 +464,10 @@ const commandes = {
   /** La bibliothèque du projet : personnages (et variantes), décors, styles, avec leurs identifiants. */
   universe: () => appel(`/projects/${arg(0)}/universe`),
 
-  sequences: () => appel(`/projects/${arg(0)}/video`),
+  sequences: () => appel(`/projects/${arg(0)}/video${o.trash ? "?corbeille=1" : ""}`),
   sequence: () => appel(`/video/sequences/${arg(0)}`),
   "drop-sequence": () => appel(`/video/sequences/${arg(0)}`, { method: "DELETE" }),
+  "restore-sequence": () => appel(`/video/sequences/${arg(0)}/restaurer`, { method: "POST" }),
 
   /**
    * Importer un montage : le manifeste, puis chacun de ses fichiers droit sur
@@ -581,6 +589,8 @@ const commandes = {
     appel(`/video/plans/${arg(0)}/couper`, { method: "POST", body: { aImages: Number(exiger("frame")) } }),
   "duplicate-plan": () => appel(`/video/plans/${arg(0)}/dupliquer`, { method: "POST" }),
   "drop-plan": () => appel(`/video/plans/${arg(0)}`, { method: "DELETE" }),
+  "restore-plan": () =>
+    appel(`/video/plans/${arg(0)}/restaurer`, { method: "POST", body: o.at !== undefined ? { indice: Number(o.at) } : {} }),
 
   // --- Fabriquer : le plan-clé, puis la prise -------------------------------------
 
@@ -684,6 +694,8 @@ const commandes = {
     return appel(`/video/repliques/${arg(0)}`, { method: "PATCH", body });
   },
   "drop-line": () => appel(`/video/repliques/${arg(0)}`, { method: "DELETE" }),
+  "restore-line": () => appel(`/video/repliques/${arg(0)}/restaurer`, { method: "POST" }),
+  "restore-sound": () => appel(`/video/sons/${arg(0)}/restaurer`, { method: "POST" }),
   say: () => appel(`/video/repliques/${arg(0)}/dire`, { method: "POST", body: { allonger: !o["no-extend"] } }),
 
   // --- Les voix de l'univers ---------------------------------------------------------
@@ -934,7 +946,18 @@ const commandes = {
         avecValides: Boolean(o["with-validated"]),
       },
     }),
-  depenses: () => appel(`/projects/${arg(0)}/video/depenses`),
+  depenses: () => appel(`/projects/${arg(0)}/video/depenses${o.balances ? "?soldes=1" : ""}`),
+  /** L'étalonnage par une LUT (`.cube`) : envoyée sur le stockage, lue et vérifiée par l'atelier. */
+  async "upload-lut"() {
+    const fichier = resolve(exiger("file"));
+    if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
+    const { key, uploadUrl, contentType } = await appel(`/projects/${arg(0)}/video/lut`, { method: "POST" });
+    const r = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": contentType }, body: readFileSync(fichier) });
+    if (!r.ok) throw new Error(`Envoi refusé par le stockage (${r.status}).`);
+    const nom = typeof o.name === "string" ? o.name : basename(fichier);
+    return appel(`/projects/${arg(0)}/video/lut`, { method: "PUT", body: { key, nom } });
+  },
+  "drop-lut": () => appel(`/projects/${arg(0)}/video/lut`, { method: "DELETE" }),
 
   // --- L'univers, la banque, le labo -------------------------------------------------
   ambiances: () => appel(`/projects/${arg(0)}/video/ambiances`),
@@ -1133,6 +1156,21 @@ const commandes = {
           body: { description: o.description, ...(o.duration !== undefined ? { dureeS: Number(o.duration) } : {}) },
         })
       : appel(`/projects/${arg(0)}/universe/entries/${arg(1)}/ambiance`),
+
+  /** L'ambiance d'un décor depuis un fichier (un son fait ailleurs, dont on a les droits). */
+  async "upload-ambiance"() {
+    const fichier = resolve(exiger("file"));
+    if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
+    const chemin = `/projects/${arg(0)}/universe/entries/${arg(1)}/ambiance/fichier`;
+    const { key, uploadUrl, contentType } = await appel(chemin, { method: "POST", body: { nomFichier: basename(fichier) } });
+    const r = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": contentType }, body: readFileSync(fichier) });
+    if (!r.ok) throw new Error(`Envoi refusé par le stockage (${r.status}).`);
+    const m = mesurer(trouverFfmpeg(), fichier);
+    return appel(chemin, {
+      method: "PUT",
+      body: { key, nom: typeof o.name === "string" ? o.name : basename(fichier), dureeS: m.dureeS ?? null },
+    });
+  },
 
   // --- Toute autre route ---------------------------------------------------------------
   /** `call GET /projects/<id>/video/film`, ou `call POST /video/... --json corps.json`. */
