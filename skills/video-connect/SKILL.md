@@ -21,8 +21,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
 
 Un seul jeton sert aux deux harnais : si HyperBD est déjà relié, son accès est repris tel quel.
 
-- **Ça répond avec un compte** : affiche à qui il appartient, puis propose de garder tel quel ou de relier un autre compte. Si la personne garde, tu as fini.
-- **Ça répond une erreur** : continue à l'étape 1.
+- **Ça répond avec un compte** : affiche à qui il appartient et sur quel atelier (`atelier`). Si l'adresse n'est pas `https://app.studio-entremondes.fr` (un atelier local d'essai, par exemple), dis-le et propose de relier l'atelier en ligne. Sinon, propose de garder tel quel ou de relier un autre compte. Si la personne garde, tu as fini.
+- **Ça répond une erreur** : continue à l'étape 1. Un « fetch failed » veut dire que l'adresse enregistrée ne répond pas (souvent un atelier local éteint, repris de l'accès d'HyperBD) : relier l'atelier en ligne règle la question pour HyperMovie, sans toucher à l'accès d'HyperBD.
 
 ## Étape 1 : obtenir un jeton
 
@@ -49,9 +49,9 @@ L'adresse par défaut est `https://app.studio-entremondes.fr`. Le jeton est vér
 La réponse dit quelles clés sont en place (`cles`), jamais leur valeur. Dis en une ligne ce qu'elles ouvrent :
 
 - **Cloudflare R2** (`r2`) : le stockage, où se rangent images, prises et voix. Indispensable.
-- **OpenAI** (`openai`) : les plans-clés.
-- **ElevenLabs** (`elevenlabs`) : les voix des personnages et les répliques.
-- **BytePlus** (`byteplus`) : l'animation par Seedance 2.5, le modèle par défaut.
-- **fal** (`fal`) : l'animation par MiniMax H3 Max, le secours.
+- **OpenAI** (`openai`) : les plans-clés, et la traduction des répliques.
+- **ElevenLabs** (`elevenlabs`) : les voix des personnages, les répliques, les bruits, les ambiances et la musique.
+- **BytePlus** (`byteplus`) : l'animation par Seedance 2.5, le modèle par défaut (et la retouche, le prolongement, la définitive).
+- **fal** (`fal`) : l'animation par MiniMax H3 Max, le secours ; les lèvres d'un doublage (Kling) et l'agrandissement (Topaz).
 
 Ce qui manque se colle dans **Mon compte** de l'atelier (onglet HyperMovie pour les trois dernières), jamais dans la conversation.

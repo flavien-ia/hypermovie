@@ -414,7 +414,8 @@ const commandes = {
     ecrireAcces(acces);
     return { ok: true, fichier: FICHIER_ACCES, ...moi };
   },
-  me: () => appel("/me"),
+  /** Qui suis-je, et sur quel atelier : l'adresse dit si l'accès vise l'atelier en ligne ou un atelier d'essai. */
+  me: async () => ({ atelier: accesCourant().url, ...(await appel("/me")) }),
 
   /**
    * Le tuto vidéo, en miroir du Guide de l'atelier : ses étapes, dérivées des
