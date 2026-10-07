@@ -1,18 +1,20 @@
 {
   "name": "hypermovie",
-  "description": "Turn a story into a film, a series or a teaser. HyperMovie works hand in hand with the video workshop of Studio Entremondes: cast the characters' voices, cut a sequence into shots, draw their key frames, animate them, and play the whole sequence in the browser.",
-  "version": "0.2.0",
+  "description": "Turn a story into a film, a series or a teaser, with Claude Code and the video workshop of Studio Entremondes: brief, story, art direction of movement, voice casting, animatic, animated shots, sound, editing, review, master and dubbing, guided step by step or run end to end under a budget cap.",
+  "version": "0.3.0",
   "author": {
     "name": "Flavien Chervet"
   },
-  "homepage": "https://app.studio-entremondes.fr",
+  "homepage": "https://app.studio-entremondes.fr/documentation/hypermovie",
   "license": "Apache-2.0",
   "keywords": [
     "claude-code",
     "film",
     "animation",
+    "series",
     "teaser",
     "montage",
+    "dubbing",
     "studio-entremondes"
   ]
 }

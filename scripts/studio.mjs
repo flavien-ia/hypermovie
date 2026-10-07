@@ -12,9 +12,11 @@
 //
 //   connect --url <url> --token <jeton>    enregistre l'accès et le vérifie
 //   me                                      qui suis-je, quelles clés j'ai
-//   projects                                mes projets (tous genres)
+//   parcours [--activer [--projet ID]] [--arreter] [--vu <etape>]   le tuto vidéo, étape par étape
+//   projects [--video]                      mes projets (--video : les seuls projets vidéo)
 //   new-video --title T --kind film|serie|teaser [--universe ID]
-//                                           créer un projet vidéo
+//             [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25] [--duration S]
+//                                           créer un projet vidéo (la durée : d'un épisode pour une série)
 //   universe <projet>                       personnages, variantes, décors, styles (et leurs id)
 //   sequences <projet>                      les séquences d'un projet vidéo
 //   sequence <id>                           le montage d'une séquence (plans, sons, fichiers)
@@ -47,10 +49,26 @@
 //   models                                  le catalogue (durées, définitions, prix)
 //   costs <projet>                          ce que le projet a coûté
 //
+//   Fabriquer autrement (payant, sauf chain, set-nature et les notes) :
+//   storyboard <sequenceId> --plans a,b,c [--refs <fichier.json>] [--precisions T] [--model M] [--quality Q]
+//                                           les plans-clés d'un bloc dans une seule image, découpée (202)
+//   block <sequenceId> --plans a,b,c [--definition 720p|1080p] [--draft] [--direct-sound] [--consigne T]
+//                                           une prise Seedance qui enchaîne les plans d'un bloc (202)
+//   animate-sequence <sequenceId> [--plans a,b,c]       animer les plans prêts, un par un
+//   chain <planId>                          partir de la dernière image de la prise d'avant
+//   set-nature <planId> --json <fichier>    carton, plan calculé, noir, image (le corps de la route)
+//   final <mediaId>                         tirer un brouillon Seedance en définitive (1080p)
+//   extend <mediaId> --duration S [--before] [--consigne T]  prolonger une prise (après, ou avant)
+//   retouch <mediaId> --consigne T [--images a,b]       changer un élément d'une prise
+//   notes <planId>                          add-note <planId> --text T [--at S] [--media ID] [--x X --y Y]
+//   note-done <noteId> [--reopen]           régler une note de travail
+//   recording <sequenceId> --file <son> [--project ID]   un enregistrement entier, réparti en répliques
+//
 //   Le son d'un plan :
 //   lines <sequenceId>                      les répliques de la séquence
 //   add-line <planId> --character <entryId> --text T [--direction D] [--offset S]
 //   set-line <repliqueId> [--character ID|none] [--text T] [--direction D] [--offset S]
+//            [--mouth image|hors-champ|off]
 //   drop-line <repliqueId>                  say <repliqueId> [--no-extend]
 //
 //   Les voix de l'univers (le casting, que la personne écoute et choisit) :
@@ -62,6 +80,67 @@
 //   retain-voice <voiceId>                  drop-voice <voiceId>
 //   set-voice <voiceId> [--name N] [--stability 0-1] [--similarity 0-1] [--speed 0.7-1.2]
 //   lexicon <projet>                        set-lexicon <projet> --file <lexique.json>
+//
+//   Le film entier, ses versions, ses relecteurs :
+//   film <projet> [--episode ID]            le film assemblé (séquences, plans, sons, fichiers)
+//   settings <projet>                       set-settings <projet> --json <réglages.json>
+//   bilan <projet> [--episode ID]           ce qu'on lit avant de figer
+//   montages <projet>                       montage <id>
+//   freeze <projet> [--name N] [--note T] [--episode ID]      figer un montage (V1, V2…)
+//   links <projet>                          drop-link <lienId>
+//   new-link <projet> [--label L] [--montage ID] [--episode ID] [--lang xx] [--password P]
+//   feedback <projet> [--montage ID|courant]                   les retours des relecteurs
+//   feedback-done <projet> --ids a,b,c [--reopen]
+//   subtitles <projet> [--lang xx] [--format srt|vtt|json] [--episode ID] [--out <fichier>]
+//   tirage <projet> [--montage ID] [--episode ID]              de quoi tirer le film avec ffmpeg
+//   upload-master <montageId> --file <master.mp4> [--lufs L] [--peak P]
+//
+//   Le procédural et les coûts :
+//   perimes <projet> [--sequence ID]        replay <planId> --what plan-cle|prise|voix [--line ID]
+//   keep <planId> --what plan-cle|prise|voix [--line ID]       garder tel quel, au journal
+//   replay-all <projet> --quote USD [--sequence ID] [--with-validated]
+//   depenses <projet>                       ce que le projet a coûté, ses plafonds
+//
+//   L'univers, la banque, le labo :
+//   ambiances <projet>                      set-ambiance <sequenceId> --decor <entryId>
+//   bank <projet>                           reuse <planId> --sequence ID --at INDICE
+//   lab <projet>                            test-move <projet> --character ID --image ID --model M [--duration S] [--definition 720p]
+//
+//   Les séries :
+//   episodes <projet>                       new-episode <projet> [--title T]
+//   set-episode <episodeId> [--title T] [--target S] [--synopsis T]    drop-episode <episodeId>
+//   order-episodes <projet> --ids a,b,c     previously <episodeId> [--plans a,b,c] [--max S]
+//
+//   Les langues et le doublage :
+//   translate <sequenceId> --lang xx [--all]                   traduire les répliques
+//   dub <repliqueId> --lang xx              dub-sequence <sequenceId> --lang xx
+//   lips <planId> --audio <voix-calée.wav> [--lang xx]         refaire les lèvres (Kling)
+//
+//   Le stockage, l'adaptation, l'agrandissement :
+//   storage <projet>                        lighten <projet>
+//   trash-list <projet>                     restore <projet> --ids a,b,c
+//   empty-trash <projet> --confirm          définitif, après rapatriement et accord
+//   albums <projet>                         adapt <projet> --album ID (--scene ID | --all)
+//   upscale <mediaId> --target 1080|2160 [--model "Gaia CG"|Proteus|"Gaia 2"]
+//
+//   La Toile et l'univers (les mêmes noms que dans HyperBD) :
+//   nodes <projet> [--ecartes]              node <id>
+//   scenario <projet> --file <lot.json>     poser un lot de blocs et de liens (sans --file : lire)
+//   write-node <id> --file <json>           set-status <id> --status S [--raison R]
+//   promote <id> [--acte]                   reorder-scenes <projet> --file <{ orderedIds }>
+//   drop-node <id>
+//   docs <projet> [--kind K]                les textes du projet (brief, bible, voix...)
+//   doc <id>                                un texte, corps compris
+//   new-doc <projet> --kind K --title T --body-file F.md   (ou --file <json>)
+//   write-doc <id> --body-file F.md [--title T]            (ou --file <json>)
+//   journal <projet> [--limite N]           les décisions, et pourquoi
+//   journal-add <projet> --text T [--decision]             (ou --file <json>) en consigner une
+//   new-entry <projet> --kind character|decor|style|text --name N [--snippet T] [--parent ID]
+//   set-entry <projet> <entryId> [--name N] [--snippet T] [--mouvement T] [--cadre T] [--color #hex]
+//   ambiance <projet> <entryId> [--description T --duration S]   l'ambiance d'un décor (la faire : payant)
+//
+//   Toute autre route de l'API v1 :
+//   call <GET|POST|PATCH|PUT|DELETE> </chemin> [--json <corps.json> | --body '{...}']
 //
 // Options communes : --url <adresse> remplace celle de l'accès enregistré
 // (essayer un atelier lancé en local, par exemple).
@@ -230,6 +309,7 @@ function exiger(nom) {
 }
 
 const lireJson = (chemin) => JSON.parse(readFileSync(resolve(chemin), "utf8"));
+const lireTexte = (chemin) => readFileSync(resolve(chemin), "utf8").replace(/\r\n?/g, "\n");
 
 /** Ce qui est donné parmi les options, sous les noms de l'atelier. */
 function champs(correspondance) {
@@ -274,6 +354,42 @@ async function telecharger(adresse, chemin) {
 const ATTESTATION =
   "J’atteste avoir les droits sur cette voix : ce n’est ni une voix de bibliothèque, ni la voix d’une personne réelle sans son accord écrit.";
 
+/**
+ * Envoyer un fichier sur le stockage du projet (adresse signée), puis
+ * l'inscrire, pour un plan ou pour une piste, sous le rôle voulu.
+ */
+async function envoyerFichierDuProjet(projet, chemin, { role, planId } = {}) {
+  const fichier = resolve(chemin);
+  if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
+  const nom = basename(fichier);
+  const { cle, mime, url } = await appel(`/projects/${projet}/video/fichiers/preparer`, {
+    method: "POST",
+    body: { nom },
+  });
+  const r = await fetch(url, { method: "PUT", headers: { "content-type": mime }, body: readFileSync(fichier) });
+  if (!r.ok) throw new Error(`Envoi refusé par le stockage (${r.status}).`);
+  const m = mesurer(trouverFfmpeg(), fichier);
+  return appel(`/projects/${projet}/video/fichiers`, {
+    method: "POST",
+    body: { cle, nom, role, ...(planId ? { planId } : {}), dureeS: m.dureeS, largeur: m.largeur, hauteur: m.hauteur },
+  });
+}
+
+/** Une liste d'identifiants séparés par des virgules. */
+const liste = (v) =>
+  String(v ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+/** Une adresse avec ses paramètres (ceux qui sont donnés). */
+function avecParametres(chemin, parametres) {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(parametres)) if (typeof v === "string" && v) q.set(k, v);
+  const t = q.toString();
+  return t ? `${chemin}?${t}` : chemin;
+}
+
 /** Fait passer une liste de tâches, quelques-unes à la fois. */
 async function parLots(elements, enMemeTemps, tache) {
   const file = [...elements];
@@ -294,6 +410,25 @@ const commandes = {
   },
   me: () => appel("/me"),
 
+  /**
+   * Le tuto vidéo, en miroir du Guide de l'atelier : ses étapes, dérivées des
+   * données (rien ne s'y coche à la main, sauf un regard), avec pour chacune
+   * le texte de l'atelier et celui de Claude.
+   */
+  parcours: () => {
+    if (o.activer) {
+      return appel("/parcours", {
+        method: "POST",
+        body: { action: "activer", harnais: "video", ...(typeof o.projet === "string" ? { projetId: o.projet } : {}) },
+      });
+    }
+    if (o.arreter) return appel("/parcours", { method: "POST", body: { action: "arreter", harnais: "video" } });
+    if (typeof o.vu === "string") {
+      return appel("/parcours", { method: "POST", body: { action: "vu", harnais: "video", etape: o.vu } });
+    }
+    return appel("/parcours?harnais=video");
+  },
+
   async projects() {
     const { projects } = await appel("/projects");
     return { projects: projects.filter((p) => !o.video || p.kind !== "bd") };
@@ -306,12 +441,15 @@ const commandes = {
     if (!["film", "serie", "teaser"].includes(kind)) {
       throw new Error("--kind vaut film, serie ou teaser.");
     }
+    // Le format, la cadence et la durée visée (d'un épisode pour une série), dès la création.
+    const video = champs({ format: ["format"], fps: ["ips", "nombre"], duration: ["dureeCibleS", "nombre"] });
     return appel("/projects", {
       method: "POST",
       body: {
         title: o.title.trim(),
         kind,
         ...(typeof o.universe === "string" ? { universeId: o.universe } : {}),
+        ...(Object.keys(video).length ? { video } : {}),
       },
     });
   },
@@ -541,7 +679,7 @@ const commandes = {
       }),
     }),
   "set-line": () => {
-    const body = champs({ text: ["texte"], direction: ["didascalie"], offset: ["decalageS", "nombre"] });
+    const body = champs({ text: ["texte"], direction: ["didascalie"], offset: ["decalageS", "nombre"], mouth: ["bouche"] });
     if (typeof o.character === "string") body.personnageId = o.character === "none" ? null : o.character;
     return appel(`/video/repliques/${arg(0)}`, { method: "PATCH", body });
   },
@@ -602,6 +740,7 @@ const commandes = {
   async "upload-voice"() {
     const projet = arg(0);
     const fichier = resolve(exiger("file"));
+    if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
     if (!o.attest) {
       throw new Error(`La personne doit d'abord accepter : « ${ATTESTATION} » Puis relancer avec --attest.`);
     }
@@ -645,6 +784,365 @@ const commandes = {
   lexicon: () => appel(`/projects/${arg(0)}/universe/lexique`),
   "set-lexicon": () =>
     appel(`/projects/${arg(0)}/universe/lexique`, { method: "PUT", body: { entrees: lireJson(exiger("file")) } }),
+
+  // --- Fabriquer autrement : par blocs, retoucher, prolonger, tirer en définitive ----------
+  storyboard: () =>
+    appel(`/video/sequences/${arg(0)}/storyboard`, {
+      method: "POST",
+      body: {
+        planIds: liste(exiger("plans")),
+        ...(typeof o.refs === "string" ? { refs: lireJson(o.refs) } : {}),
+        ...champs({ precisions: ["precisions"], model: ["modele"], quality: ["qualite"] }),
+      },
+    }),
+  block: () =>
+    appel(`/video/sequences/${arg(0)}/bloc`, {
+      method: "POST",
+      body: {
+        planIds: liste(exiger("plans")),
+        ...champs({
+          definition: ["definition"],
+          consigne: ["consigne"],
+          draft: ["brouillon", "drapeau"],
+          "direct-sound": ["sonDirect", "drapeau"],
+        }),
+      },
+    }),
+  "animate-sequence": () =>
+    appel(`/video/sequences/${arg(0)}/animer`, {
+      method: "POST",
+      body: typeof o.plans === "string" ? { planIds: liste(o.plans) } : {},
+    }),
+  chain: () => appel(`/video/plans/${arg(0)}/enchainer`, { method: "POST" }),
+  "set-nature": () => appel(`/video/plans/${arg(0)}/nature`, { method: "POST", body: lireJson(exiger("json")) }),
+  final: () => appel(`/video/fichiers/${arg(0)}/definitive`, { method: "POST" }),
+  extend: () =>
+    appel(`/video/fichiers/${arg(0)}/prolonger`, {
+      method: "POST",
+      body: { sens: o.before ? "avant" : "apres", dureeS: Number(exiger("duration")), ...champs({ consigne: ["consigne"] }) },
+    }),
+  retouch: () =>
+    appel(`/video/fichiers/${arg(0)}/retoucher`, {
+      method: "POST",
+      body: { consigne: exiger("consigne"), ...(typeof o.images === "string" ? { imageIds: liste(o.images) } : {}) },
+    }),
+  notes: () => appel(`/video/plans/${arg(0)}/commentaires`),
+  "add-note": () =>
+    appel(`/video/plans/${arg(0)}/commentaires`, {
+      method: "POST",
+      body: {
+        texte: exiger("text"),
+        instantS: Number(o.at ?? 0),
+        ...(typeof o.media === "string" ? { mediaId: o.media } : {}),
+        ...(o.x !== undefined && o.y !== undefined ? { x: Number(o.x), y: Number(o.y) } : {}),
+      },
+    }),
+  "note-done": () => appel(`/video/commentaires/${arg(0)}`, { method: "PATCH", body: { resolu: !o.reopen } }),
+  /** Un enregistrement entier (des comédiens d'une traite) : l'atelier le transcrit et pose chaque réplique. */
+  async recording() {
+    let projet = typeof o.project === "string" ? o.project : null;
+    if (!projet) {
+      const seq = await appel(`/video/sequences/${arg(0)}`);
+      const premier = seq.plans?.[0]?.id;
+      if (premier) projet = (await appel(`/video/plans/${premier}`)).projectId ?? null;
+    }
+    if (!projet) throw new Error("Il faut --project <projet>.");
+    const media = await envoyerFichierDuProjet(projet, exiger("file"), { role: "voix" });
+    return appel(`/video/sequences/${arg(0)}/enregistrement`, { method: "POST", body: { mediaId: media.id } });
+  },
+
+  // --- Le film entier, ses versions, ses relecteurs -----------------------------------
+  film: () => appel(avecParametres(`/projects/${arg(0)}/video/film`, { episode: o.episode })),
+  settings: () => appel(`/projects/${arg(0)}/video/reglages`),
+  "set-settings": () => appel(`/projects/${arg(0)}/video/reglages`, { method: "PATCH", body: lireJson(exiger("json")) }),
+  bilan: () => appel(avecParametres(`/projects/${arg(0)}/video/montages/bilan`, { episode: o.episode })),
+  montages: () => appel(`/projects/${arg(0)}/video/montages`),
+  montage: () => appel(`/video/montages/${arg(0)}`),
+  freeze: () =>
+    appel(`/projects/${arg(0)}/video/montages`, {
+      method: "POST",
+      body: { ...champs({ name: ["nom"], note: ["note"] }), ...(typeof o.episode === "string" ? { episodeId: o.episode } : {}) },
+    }),
+  links: () => appel(`/projects/${arg(0)}/video/liens`),
+  "new-link": () =>
+    appel(`/projects/${arg(0)}/video/liens`, {
+      method: "POST",
+      body: {
+        ...champs({ label: ["label"], lang: ["langue"], password: ["password"] }),
+        ...(typeof o.montage === "string" ? { montageId: o.montage } : {}),
+        ...(typeof o.episode === "string" ? { episodeId: o.episode } : {}),
+      },
+    }),
+  "drop-link": () => appel(`/video/liens/${arg(0)}`, { method: "DELETE" }),
+  feedback: () => appel(avecParametres(`/projects/${arg(0)}/video/retours`, { montage: o.montage })),
+  "feedback-done": () =>
+    appel(`/projects/${arg(0)}/video/retours`, { method: "PATCH", body: { ids: liste(exiger("ids")), traite: !o.reopen } }),
+  async subtitles() {
+    const format = typeof o.format === "string" ? o.format : "srt";
+    const chemin = avecParametres(`/projects/${arg(0)}/video/sous-titres`, { langue: o.lang, format, episode: o.episode });
+    if (format === "json") return appel(chemin);
+    const { url, token } = accesCourant();
+    const r = await fetch(`${url.replace(/\/$/, "")}/api/v1${chemin}`, { headers: { authorization: `Bearer ${token}` } });
+    const texte = await r.text();
+    if (!r.ok) throw new Error(texte.slice(0, 300));
+    const sortie = resolve(typeof o.out === "string" ? o.out : `sous-titres${o.lang ? `.${o.lang}` : ""}.${format}`);
+    writeFileSync(sortie, texte);
+    return { fichier: sortie, octets: Buffer.byteLength(texte) };
+  },
+  tirage: () => appel(avecParametres(`/projects/${arg(0)}/video/tirage`, { montage: o.montage, episode: o.episode })),
+  /** Poser un master tiré hors de l'atelier (par ffmpeg) sur son montage figé. */
+  async "upload-master"() {
+    const montage = arg(0);
+    const fichier = resolve(exiger("file"));
+    if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
+    const octets = statSync(fichier).size;
+    const { key, uploadUrl, contentType } = await appel(`/video/montages/${montage}/master`, { method: "POST", body: { octets } });
+    const r = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": contentType }, body: readFileSync(fichier) });
+    if (!r.ok) throw new Error(`Envoi refusé par le stockage (${r.status}).`);
+    const m = mesurer(trouverFfmpeg(), fichier);
+    return appel(`/video/montages/${montage}/master`, {
+      method: "PUT",
+      body: {
+        key,
+        dureeS: m.dureeS ?? 0,
+        largeur: m.largeur ?? 1920,
+        hauteur: m.hauteur ?? 1080,
+        lufs: o.lufs !== undefined ? Number(o.lufs) : null,
+        creteDbfs: o.peak !== undefined ? Number(o.peak) : null,
+      },
+    });
+  },
+
+  // --- Le procédural et les coûts --------------------------------------------------
+  perimes: () => appel(avecParametres(`/projects/${arg(0)}/video/perimes`, { sequence: o.sequence })),
+  replay: () =>
+    appel(`/video/plans/${arg(0)}/rejouer`, {
+      method: "POST",
+      body: { quoi: exiger("what"), ...(typeof o.line === "string" ? { repliqueId: o.line } : {}) },
+    }),
+  keep: () =>
+    appel(`/video/plans/${arg(0)}/garder`, {
+      method: "POST",
+      body: { quoi: exiger("what"), ...(typeof o.line === "string" ? { repliqueId: o.line } : {}) },
+    }),
+  "replay-all": () =>
+    appel(`/projects/${arg(0)}/video/perimes`, {
+      method: "POST",
+      body: {
+        devisUsd: Number(exiger("quote")),
+        ...(typeof o.sequence === "string" ? { sequenceId: o.sequence } : {}),
+        avecValides: Boolean(o["with-validated"]),
+      },
+    }),
+  depenses: () => appel(`/projects/${arg(0)}/video/depenses`),
+
+  // --- L'univers, la banque, le labo -------------------------------------------------
+  ambiances: () => appel(`/projects/${arg(0)}/video/ambiances`),
+  "set-ambiance": () => appel(`/video/sequences/${arg(0)}/ambiance`, { method: "POST", body: { entryId: exiger("decor") } }),
+  bank: () => appel(`/projects/${arg(0)}/video/banque`),
+  async reuse() {
+    const plan = await appel(`/video/plans/${arg(0)}`);
+    const projet = plan.projectId ?? plan.plan?.projectId ?? exiger("project");
+    return appel(`/projects/${projet}/video/banque`, {
+      method: "POST",
+      body: { planId: arg(0), sequenceId: exiger("sequence"), indice: Number(o.at ?? 5000) },
+    });
+  },
+  lab: () => appel(`/projects/${arg(0)}/video/labo`),
+  "test-move": () =>
+    appel(`/projects/${arg(0)}/video/labo`, {
+      method: "POST",
+      body: {
+        entryId: exiger("character"),
+        imageId: exiger("image"),
+        modele: exiger("model"),
+        dureeS: Number(o.duration ?? 5),
+        definition: typeof o.definition === "string" ? o.definition : "720p",
+        ...champs({ consigne: ["consigne"] }),
+      },
+    }),
+
+  // --- Les séries ---------------------------------------------------------------------
+  episodes: () => appel(`/projects/${arg(0)}/video/episodes`),
+  "new-episode": () => appel(`/projects/${arg(0)}/video/episodes`, { method: "POST", body: champs({ title: ["titre"] }) }),
+  "set-episode": () =>
+    appel(`/video/episodes/${arg(0)}`, {
+      method: "PATCH",
+      body: champs({ title: ["titre"], target: ["dureeCibleS", "nombre"], synopsis: ["synopsis"] }),
+    }),
+  "drop-episode": () => appel(`/video/episodes/${arg(0)}`, { method: "DELETE" }),
+  "order-episodes": () => appel(`/projects/${arg(0)}/video/episodes`, { method: "PUT", body: { ids: liste(exiger("ids")) } }),
+  async previously() {
+    if (typeof o.plans !== "string") return appel(`/video/episodes/${arg(0)}/precedemment`);
+    return appel(`/video/episodes/${arg(0)}/precedemment`, {
+      method: "POST",
+      body: { planIds: liste(o.plans), ...(o.max !== undefined ? { dureeMaxS: Number(o.max) } : {}) },
+    });
+  },
+
+  // --- Les langues et le doublage ------------------------------------------------------
+  translate: () =>
+    appel(`/video/sequences/${arg(0)}/traduire`, { method: "POST", body: { langue: exiger("lang"), tout: Boolean(o.all) } }),
+  dub: () => appel(`/video/repliques/${arg(0)}/doubler`, { method: "POST", body: { langue: exiger("lang") } }),
+  /** Doubler toutes les répliques traduites d'une séquence qui ne le sont pas encore (une à une). */
+  async "dub-sequence"() {
+    const langue = exiger("lang");
+    const { repliques } = await appel(`/video/sequences/${arg(0)}/repliques`);
+    const resultats = [];
+    for (const r of repliques ?? []) {
+      const t = r.traductions?.[langue];
+      const aJour = t?.texte?.trim() && (t.source === undefined || t.source === r.texte);
+      const doublee = t?.sonId && t?.voixMediaId && (!t.texteDit || t.texteDit === t.texte);
+      if (!r.personnageId || !aJour || doublee) continue;
+      try {
+        const d = await appel(`/video/repliques/${r.id}/doubler`, { method: "POST", body: { langue } });
+        resultats.push({ repliqueId: r.id, dureeS: d.dureeS, depasseS: d.depasseS, transcription: d.transcription });
+      } catch (e) {
+        resultats.push({ repliqueId: r.id, erreur: e.message });
+        break;
+      }
+    }
+    return { langue, doublees: resultats.filter((r) => !r.erreur).length, resultats };
+  },
+  /** Refaire les lèvres d'un plan sur sa voix calée (un son de toute la durée de la prise). */
+  async lips() {
+    const planId = arg(0);
+    const plan = await appel(`/video/plans/${planId}`);
+    const projet = plan.projectId ?? plan.plan?.projectId ?? exiger("project");
+    const media = await envoyerFichierDuProjet(projet, exiger("audio"), { role: "audio-levres", planId });
+    return appel(`/video/plans/${planId}/levres`, {
+      method: "POST",
+      body: { langue: typeof o.lang === "string" ? o.lang : null, audioMediaId: media.id },
+    });
+  },
+
+  // --- Le stockage, l'adaptation, l'agrandissement -------------------------------------------
+  storage: () => appel(`/projects/${arg(0)}/video/stockage`),
+  lighten: () => appel(`/projects/${arg(0)}/video/stockage/alleger`, { method: "POST" }),
+  "trash-list": () => appel(`/projects/${arg(0)}/video/stockage/corbeille`),
+  restore: () =>
+    appel(`/projects/${arg(0)}/video/stockage/corbeille`, { method: "POST", body: { restaurer: liste(exiger("ids")) } }),
+  async "empty-trash"() {
+    if (!o.confirm) throw new Error("Définitif : relancer avec --confirm, après accord de la personne.");
+    return appel(`/projects/${arg(0)}/video/stockage/corbeille`, { method: "POST", body: { vider: true } });
+  },
+  albums: () => appel(`/projects/${arg(0)}/video/adaptation`),
+  /** Adapter une scène d'un album, ou toutes celles qui ne le sont pas encore (`--all`), une à une. */
+  async adapt() {
+    const projet = arg(0);
+    const albumId = exiger("album");
+    if (typeof o.scene === "string") {
+      return appel(`/projects/${projet}/video/adaptation`, { method: "POST", body: { albumId, sceneId: o.scene } });
+    }
+    if (!o.all) throw new Error("Il faut --scene <id> ou --all.");
+    const { albums } = await appel(`/projects/${projet}/video/adaptation`);
+    const album = (albums ?? []).find((a) => a.id === albumId);
+    if (!album) throw new Error("Cet album n'est pas adaptable depuis ce film (même univers, droit de lecture).");
+    const faites = [];
+    for (const sc of album.scenes.filter((x) => !x.adapteeEn)) {
+      faites.push({ scene: sc.titre, ...(await appel(`/projects/${projet}/video/adaptation`, { method: "POST", body: { albumId, sceneId: sc.id } })) });
+    }
+    return { adaptees: faites.length, scenes: faites };
+  },
+  upscale: () =>
+    appel(`/video/fichiers/${arg(0)}/agrandir`, {
+      method: "POST",
+      body: { cible: Number(exiger("target")), ...(typeof o.model === "string" ? { modele: o.model } : {}) },
+    }),
+
+  // --- La Toile ---------------------------------------------------------------------
+  nodes: () => appel(`/projects/${arg(0)}/nodes${o.ecartes ? "?ecartes=1" : ""}`),
+  node: () => appel(`/nodes/${arg(0)}`),
+  /** Poser un lot de blocs et de liens d'un coup (sans `--file` : lire la Toile). */
+  scenario: () =>
+    o.file
+      ? appel(`/projects/${arg(0)}/scenario`, { method: "POST", body: lireJson(String(o.file)) })
+      : appel(`/projects/${arg(0)}/nodes${o.ecartes ? "?ecartes=1" : ""}`),
+  "write-node": () => appel(`/nodes/${arg(0)}`, { method: "PATCH", body: lireJson(exiger("file")) }),
+  "set-status": () =>
+    appel(`/nodes/${arg(0)}/status`, {
+      method: "POST",
+      body: { status: typeof o.status === "string" ? o.status : "valide", ...(typeof o.raison === "string" ? { raison: o.raison } : {}) },
+    }),
+  promote: () => appel(`/nodes/${arg(0)}/promote`, { method: "POST", body: { type: o.acte ? "acte" : "scene" } }),
+  "reorder-scenes": () => appel(`/projects/${arg(0)}/nodes/reorder`, { method: "POST", body: lireJson(exiger("file")) }),
+  "drop-node": () => appel(`/nodes/${arg(0)}`, { method: "DELETE" }),
+
+  // --- Les textes du projet, le journal (le même cœur que dans HyperBD) ------------------
+  docs: () => appel(`/projects/${arg(0)}/docs${typeof o.kind === "string" ? `?kind=${o.kind}` : ""}`),
+  doc: () => appel(`/docs/${arg(0)}`),
+  /**
+   * Un texte du projet : un JSON complet (`--file`), ou un Markdown (`--body-file`)
+   * avec son genre et son titre. Une bible s'écrit en Markdown, pas en JSON échappé.
+   */
+  "new-doc": () => {
+    if (typeof o.file === "string") return appel(`/projects/${arg(0)}/docs`, { method: "POST", body: lireJson(o.file) });
+    if (typeof o["body-file"] !== "string" || typeof o.kind !== "string") {
+      throw new Error("Il faut --file <JSON>, ou --kind <genre> --body-file <texte.md> [--title T].");
+    }
+    return appel(`/projects/${arg(0)}/docs`, {
+      method: "POST",
+      body: { kind: o.kind, title: typeof o.title === "string" ? o.title : "", body: lireTexte(o["body-file"]) },
+    });
+  },
+  "write-doc": () => {
+    if (typeof o.file === "string") return appel(`/docs/${arg(0)}`, { method: "PATCH", body: lireJson(o.file) });
+    if (typeof o["body-file"] !== "string" && typeof o.title !== "string") {
+      throw new Error("Il faut --file <JSON>, ou --body-file <texte.md> et/ou --title T.");
+    }
+    return appel(`/docs/${arg(0)}`, {
+      method: "PATCH",
+      body: {
+        ...(typeof o["body-file"] === "string" ? { body: lireTexte(o["body-file"]) } : {}),
+        ...(typeof o.title === "string" ? { title: o.title } : {}),
+      },
+    });
+  },
+  journal: () => appel(`/projects/${arg(0)}/journal${o.limite ? `?limite=${o.limite}` : ""}`),
+  /** Le journal ne se réécrit pas : une entrée posée y reste. */
+  "journal-add": () =>
+    appel(`/projects/${arg(0)}/journal`, {
+      method: "POST",
+      body:
+        typeof o.file === "string"
+          ? lireJson(o.file)
+          : { body: exiger("text"), kind: o.decision ? "decision" : "note" },
+    }),
+
+  // --- L'univers : écrire ses entrées ---------------------------------------------------
+  "new-entry": () =>
+    appel(`/projects/${arg(0)}/universe/entries`, {
+      method: "POST",
+      body: {
+        kind: exiger("kind"),
+        name: exiger("name"),
+        ...champs({ snippet: ["promptSnippet"] }),
+        ...(typeof o.parent === "string" ? { parentId: o.parent } : {}),
+      },
+    }),
+  "set-entry": () =>
+    appel(`/projects/${arg(0)}/universe/entries/${arg(1)}`, {
+      method: "PATCH",
+      body: champs({ name: ["name"], snippet: ["promptSnippet"], mouvement: ["mouvement"], cadre: ["cadreAnimation"], color: ["bubbleColor"] }),
+    }),
+  /** L'ambiance d'un décor : la lire, ou la faire faire (`--description`, payant : un bruitage en boucle). */
+  ambiance: () =>
+    typeof o.description === "string"
+      ? appel(`/projects/${arg(0)}/universe/entries/${arg(1)}/ambiance`, {
+          method: "POST",
+          body: { description: o.description, ...(o.duration !== undefined ? { dureeS: Number(o.duration) } : {}) },
+        })
+      : appel(`/projects/${arg(0)}/universe/entries/${arg(1)}/ambiance`),
+
+  // --- Toute autre route ---------------------------------------------------------------
+  /** `call GET /projects/<id>/video/film`, ou `call POST /video/... --json corps.json`. */
+  async call() {
+    const methode = String(arg(0) ?? "GET").toUpperCase();
+    const chemin = String(arg(1) ?? "");
+    if (!chemin.startsWith("/")) throw new Error("Le chemin commence par / et s'entend sous /api/v1.");
+    const body = typeof o.json === "string" ? lireJson(o.json) : typeof o.body === "string" ? JSON.parse(o.body) : undefined;
+    return appel(chemin, { method: methode, ...(body !== undefined ? { body } : {}) });
+  },
 };
 
 const fn = commandes[commande];

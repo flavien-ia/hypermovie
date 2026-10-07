@@ -23,7 +23,7 @@ Une version 18 ou plus : c'est bon. Sinon, installe-le comme le fait `/start-hyp
 
 ## Étape 2 : ffmpeg
 
-HyperMovie a besoin de ffmpeg pour regarder les prises et mesurer les sons. Vérifie :
+HyperMovie a besoin de ffmpeg pour regarder les prises (les rushes), mesurer les sons et tirer un film sur la machine. Vérifie :
 
 ```bash
 ffmpeg -version 2>/dev/null | head -1
@@ -35,7 +35,7 @@ S'il manque, **demande l'accord** avant d'installer quoi que ce soit, en disant 
 - macOS : `brew install ffmpeg`
 - Linux : le gestionnaire de paquets du système (`sudo apt install ffmpeg`)
 
-Sans accord, continue : l'import d'un montage marche quand même, il saura juste moins de choses sur les sons.
+Sans accord, continue : tout ce qui se fait dans l'atelier marche quand même ; Claude regardera moins bien les prises, et le master se tirera dans l'atelier.
 
 ## Étape 3 : l'atelier
 
@@ -43,17 +43,23 @@ Invoque `video-connect`. Si HyperBD est déjà relié sur cette machine, son acc
 
 ## Étape 4 : le stockage et les clés
 
-Les fichiers d'un film (prises, images, sons) se rangent sur le stockage Cloudflare R2 de la personne. Si la réponse de l'étape 3 dit que R2 manque, explique-le en une phrase et renvoie vers **Mon compte** de l'atelier. Dis aussi, en une ligne, ce que ses autres clés ouvrent : OpenAI pour les plans-clés, ElevenLabs pour les voix, BytePlus (Seedance) ou fal (MiniMax) pour animer.
+Les fichiers d'un film (prises, images, sons) se rangent sur le stockage Cloudflare R2 de la personne. Si la réponse de l'étape 3 dit que R2 manque, explique-le en une phrase et renvoie vers **Mon compte** de l'atelier. Dis aussi, en une ligne par clé, ce que les autres ouvrent : **OpenAI** pour les plans-clés et les traductions, **ElevenLabs** pour les voix, les bruits et la musique, **BytePlus** pour Seedance 2.5 (l'animation par défaut, la retouche, le prolongement), **fal** pour MiniMax (le secours), Kling (refaire les lèvres d'un doublage) et Topaz (agrandir les prises du master). Aucune n'est payée par l'atelier : chacun paie avec les siennes, et rien ne part sans un devis et un oui.
 
 ## Étape 5 : la suite
 
-Dis ce qu'on peut faire aujourd'hui :
+Propose d'abord l'accompagnement : « Veux-tu que je t'accompagne pour ton
+premier film ? Je te dirai quoi faire ici, et quoi aller voir dans
+l'atelier. » Oui : `/tuto-hypermovie --activer`.
 
-- `/new-video` : créer un film, une série ou un teaser ;
-- `/video-voix` : le casting vocal des personnages ;
-- `/video-animatique` : découper une séquence, faire dire ses répliques, dessiner ses plans-clés ;
-- `/video-plans` : animer les plans depuis leur plan-clé ;
-- `/video-importer` : importer un montage fait ailleurs et le rejouer dans l'atelier ;
-- `/video-status` : faire le point sur un projet.
+Puis, en quelques lignes, le chemin d'un film :
 
-Le montage fin, la projection et la sortie (le master, le 9:16) arrivent aux jalons suivants.
+- **la fondation** : `/new-video` (film, série ou teaser), `/video-brief` ;
+- **le récit** : `/video-univers`, `/video-personnages`, `/video-scenario`, ou `/video-adapter` (un album de BD de l'univers) ;
+- **le style** : `/video-da` (le mouvement), `/video-design` (les personnages et les décors) ;
+- **les voix et le découpage** : `/video-voix`, `/video-decoupage` ;
+- **l'animatique** : `/video-animatique` (le film entier en images fixes, avant le premier centime d'animation) ;
+- **les plans, le son, le montage** : `/video-plans`, `/video-son`, `/video-montage` ;
+- **la sortie** : `/video-audit`, `/video-master`, `/video-doublage` ;
+- **le pilotage** : `/video-production` (tout, de bout en bout), `/video-status`, `/update-hypermovie`.
+
+Un montage fait ailleurs s'importe avec `/video-importer`.

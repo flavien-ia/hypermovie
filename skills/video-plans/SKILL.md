@@ -52,7 +52,7 @@ Pour chaque plan à animer :
 - **La façon** : depuis le plan-clé (`depart`) ; jusqu'à une image de sortie (`depart-sortie`, après `validate <planId> <mediaId> --exit`) ; ou, pour un plan parlé, **avec la réplique en référence** (`reference`, Seedance seulement, la réplique déjà dite).
 - **Le nombre de prises** : une par défaut ; deux pour un plan difficile.
 
-Le coût d'un plan = prix à la seconde × durée × nombre de prises (par exemple Seedance en 720p, 5 s : environ 1,16 $ la prise). Présente le tableau et le total ; attends l'accord.
+Le coût d'un plan = prix à la seconde × durée × nombre de prises (par exemple Seedance en 720p, 5 s : environ 1,16 $ la prise). Présente le tableau et le total, au regard de ce qui reste sous les plafonds du projet (`depenses <projet>`) ; attends l'accord. Les plafonds arrêtent avant la dépense : seule la personne les relève.
 
 ## Étape 3 : animer
 
@@ -66,7 +66,14 @@ La réponse donne les `generationIds` et les réglages réellement partis (ramen
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" wait <generationId> ... --every 30 --max 900
 ```
 
-Une prise en erreur porte sa conduite (`erreur.conduite`) : un refus de sécurité se reformule (ou se dessine autrement), un crédit épuisé arrête tout (dis-le), une limite de débit se réessaie plus tard.
+Une prise en erreur porte sa conduite (`erreur.conduite`) : un refus de sécurité se reformule (ou se dessine autrement), un crédit épuisé arrête tout (dis-le), une limite de débit se réessaie plus tard (`templates/refus.md`).
+
+**Plusieurs plans d'un coup**, avec l'accord sur le total :
+
+- `animate-sequence <sequenceId> [--plans a,b,c]` : chaque plan prêt, avec ses propres réglages ;
+- `block <sequenceId> --plans a,b,c [--definition 720p]` : une seule prise Seedance (30 s au plus) qui enchaîne les plans d'un bloc, chacun jouant son passage. Les raccords y gagnent ; un plan déjà validé ne bouge pas.
+
+**Un raccord dans le mouvement** : `chain <planId>` fait partir le plan de la dernière image de la prise d'avant.
 
 ## Étape 4 : regarder
 
@@ -74,13 +81,13 @@ Une prise en erreur porte sa conduite (`erreur.conduite`) : un refus de sécurit
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" fetch-plan <planId> --out "<dossier>/plan-<n>"
 ```
 
-Pour juger une prise sans la voir défiler, tires-en trois images (le début, le milieu, la fin) avec ffmpeg et regarde-les : les visages tiennent-ils, le trait dérive-t-il, l'action est-elle la bonne ?
+Regarde chaque prise comme un rush, par `_rushes` : ce qui se mesure (un noir, une image figée, une coupe que le modèle a glissée au milieu, le son), une planche-contact, et le raccord avec les plans voisins ; puis un juge en aveugle rend une décision (valider, retoucher, retourner).
 
 ```bash
-ffmpeg -v error -ss <s> -i "<prise.mp4>" -frames:v 1 "<image.png>"
+node "${CLAUDE_SKILL_DIR}/../../scripts/rushes.mjs" "<prise.mp4>" --out "<dossier>/rushes" --images 12 [--avant "<prise d'avant>"] [--apres "<prise d'après>"]
 ```
 
-La personne, elle, regarde la séquence dans l'atelier : c'est son avis qui tranche.
+La personne, elle, regarde la séquence dans l'atelier : c'est son avis qui tranche. Une remarque à un instant de la prise se pose en note de travail (`add-note <planId> --text "…" --at <s>`), et se règle une fois traitée (`note-done <noteId>`).
 
 ## Étape 5 : valider
 
@@ -98,6 +105,16 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-plan <planId> --json "<f
 
 avec `{ "source": { "type": "video", "entreeS": 0.5 } }`. Les prises écartées restent dans la fenêtre « Prises » du plan ; `trash <mediaId>` en jette une (jamais celle que le plan joue).
 
+## Étape 5 bis : reprendre une prise sans la refaire
+
+Chacune se paie, sur devis :
+
+- **retoucher** un élément (ajouter, retirer, remplacer), la prise gardant sa durée et son cadre : `retouch <mediaId> --consigne "<ce qui change>" [--images <ids>]` (Seedance, prises de 4 à 30 s) ;
+- **prolonger** une prise trop courte, après ou avant : `extend <mediaId> --duration <s> [--before] [--consigne "…"]` ;
+- **tirer en définitive** un brouillon Seedance (1080p, la même prise, sans la refaire, dans les sept jours) : `final <mediaId>`.
+
+Chaque reprise arrive comme une prise de plus du plan ; on la valide comme les autres. L'agrandissement vers le 4K se fait à la sortie, sur les seules prises retenues (`/video-master`).
+
 ## Étape 6 : le point
 
-Les plans animés, ceux qui restent, ce qui a coûté (`costs <projet>`, partie `video`), et l'adresse de la séquence dans l'atelier.
+Les plans animés, ceux qui restent, ce qui a coûté (`depenses <projet>`), et l'adresse de la séquence dans l'atelier. Si un ingrédient a changé depuis (un personnage retouché, une réplique réécrite), `perimes <projet>` le dit, avec le coût de la reprise : rejouer ou garder tel quel, c'est la personne qui choisit (`/video-audit`).

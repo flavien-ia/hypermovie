@@ -1,7 +1,7 @@
 ---
 name: new-video
 description: Crée un projet vidéo dans l'atelier du Studio Entremondes : un film, une série (une saison) ou un teaser, avec un titre de travail et un univers neuf ou réutilisé (celui d'une BD existante, par exemple). Utiliser quand la personne dit « /new-video », « nouveau film », « on fait un teaser », « nouvelle série », « je veux faire la bande-annonce de… ».
-argument-hint: "[titre de travail] [--kind film|serie|teaser] [--univers <id>]"
+argument-hint: "[titre de travail] [--kind film|serie|teaser] [--univers <id>] [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25] [--duration S]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
 
@@ -26,7 +26,7 @@ En cas d'erreur : « Il faut d'abord relier l'atelier : tape `/video-connect`. �
 S'il n'est pas donné, demande : **film, série ou teaser ?**
 
 - **Film** : une œuvre d'un seul tenant.
-- **Série** : une saison, qui contiendra des épisodes.
+- **Série** : une saison, qui contiendra des épisodes (la durée visée est alors celle d'un épisode).
 - **Teaser** : une bande-annonce de 40 à 60 secondes, montée sur une musique, pour donner envie d'une œuvre (souvent sans voix).
 
 ## Étape 2 : le titre de travail
@@ -43,10 +43,30 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" projects
 
 Si un projet existant porte l'univers voulu (une BD dont on fait le teaser, par exemple), propose de le réutiliser : son `universeId` est dans la liste. Sinon, l'atelier ouvre un univers neuf au nom du projet.
 
-## Étape 4 : créer
+## Étape 4 : l'écran, la cadence, la durée
+
+Seulement ce qui n'est pas donné, et avec la valeur par défaut en tête :
+
+- **le format de l'écran** : 16:9 (le défaut, l'écran large), 9:16 (le
+  vertical des réseaux), 1:1, ou 2.39:1 (le scope du cinéma) ;
+- **la cadence** : 24 images par seconde (le défaut, le cinéma) ou 25 (la
+  télévision européenne) ;
+- **la durée visée** (en secondes ; d'un épisode pour une série) : elle sert
+  de cible au montage et de base au devis. Le brief peut la poser plus tard.
+
+Tout se change ensuite dans les réglages du film.
+
+## Étape 5 : créer
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-video --title "<titre>" --kind <film|serie|teaser> [--universe <universeId>]
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-video --title "<titre>" --kind <film|serie|teaser> [--universe <universeId>] [--format 16:9] [--fps 24] [--duration <secondes>]
 ```
 
-Donne l'adresse du projet : `https://app.studio-entremondes.fr/projet/<slug>`. La suite : `/video-voix` pour les voix des personnages, `/video-animatique` pour découper une première séquence et dessiner ses plans-clés, `/video-plans` pour l'animer ; ou `/video-importer` pour un montage fait ailleurs.
+Donne l'adresse du projet : `https://app.studio-entremondes.fr/projet/<slug>`.
+Sur une série, les épisodes s'ajoutent avec le scénario (`/video-scenario`
+écrit leurs fiches), ou un à un (`new-episode <projet> --title "<titre>"`).
+
+La suite : `/video-brief` (ce qu'on raconte, à qui, et ce que ça coûtera),
+puis le récit (`/video-scenario`, ou `/video-adapter` pour un album de
+l'univers) ; ou `/video-importer` pour un montage fait ailleurs. Pour être
+guidé pas à pas : `/tuto-hypermovie`.

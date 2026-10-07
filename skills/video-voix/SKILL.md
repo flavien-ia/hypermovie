@@ -37,6 +37,21 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" voices <projet>
 
 La première commande donne les personnages (leur `id`, leur description, leurs variantes) ; la seconde, les voix déjà rangées (`entryId` = le personnage ou la variante, `etat` : `retenue` ou `candidate`). Fais la liste de ceux qui parlent dans le scénario et qui n'ont pas de voix retenue. Si un personnage est nommé en argument, commence par lui.
 
+## Étape 1 bis : la bible de voix
+
+Avant le timbre, la manière de parler : le niveau de langue (et d'où il vient),
+le rythme, ce que chacun ne dit jamais, ses tics, ce qui le trahit. Elle se
+remplit avec la personne, à partir de `${CLAUDE_SKILL_DIR}/../../templates/bible-voix-squelette.md`,
+se fait juger par `_juge` (grille `voix` : chaque réplique d'échantillon, sans
+le nom, doit trahir qui parle), puis devient un texte du projet, que le
+découpage et les dialogues relisent :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-doc <projet> --kind voix --title "Bible de voix" --body-file bible-voix.md
+```
+
+Un teaser sans voix s'en passe.
+
 ## Étape 2 : décrire la voix
 
 Pour chaque personnage, écris une description de voix de deux ou trois phrases, à partir de sa fiche et du scénario : **l'âge, le registre (grave, médium, aigu), le timbre (clair, voilé, rauque), l'accent, la manière de parler (le débit, ce qu'elle retient)**. Pas son apparence : sa voix. Montre-la à la personne et ajuste avec elle.

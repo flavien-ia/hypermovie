@@ -1,0 +1,26 @@
+{
+  "name": "hypermovie",
+  "owner": {
+    "name": "Flavien Chervet"
+  },
+  "description": "Distribution of the HyperMovie plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "hypermovie",
+      "source": "./",
+      "version": "0.3.0",
+      "description": "Turn a story into a film, a series or a teaser: story, voices, animatic, shots, sound, editing and master, with Claude Code and the Studio Entremondes video workshop.",
+      "author": {
+        "name": "Flavien Chervet"
+      },
+      "homepage": "https://app.studio-entremondes.fr/documentation/hypermovie",
+      "license": "Apache-2.0",
+      "keywords": [
+        "claude-code",
+        "film",
+        "animation",
+        "series"
+      ]
+    }
+  ]
+}

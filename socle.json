@@ -1,0 +1,29 @@
+{
+  "description": "Le cœur commun d'HyperBD et d'HyperMovie (§7.2 du plan HyperMovie) : écrit une fois, embarqué par chaque plugin, comparé par scripts/verifier.mjs quand le dépôt d'HyperBD est à côté (../hyperbd, ou la variable HYPERBD_DIR). Rien n'est partagé à l'exécution.",
+  "source": "hyperbd",
+  "identiques": [
+    "templates/angles-divergence.md",
+    "templates/juges/originalite.md",
+    "templates/juges/fidelite.md"
+  ],
+  "adaptes": [
+    { "fichier": "templates/registre-tropes.md", "ecart": 2, "pourquoi": "le titre d'une section (le piège des récits de commande)" },
+    { "fichier": "templates/juges/_commun.md", "ecart": 4, "pourquoi": "le nom du plugin" },
+    { "fichier": "templates/juges/dramaturgie.md", "ecart": 4, "pourquoi": "des minutes au lieu des pages" },
+    { "fichier": "templates/juges/coherence.md", "ecart": 2, "pourquoi": "le film au lieu de l'album" },
+    { "fichier": "templates/juges/incarnation.md", "ecart": 2, "pourquoi": "le film au lieu de la bande dessinée" },
+    { "fichier": "templates/juges/voix.md", "ecart": 11, "pourquoi": "des répliques dites au lieu de bulles lettrées" },
+    { "fichier": "templates/bible-voix-squelette.md", "ecart": 34, "pourquoi": "la voix entendue (débit, souffle) en plus de la voix écrite" }
+  ],
+  "fonctions": [
+    { "fichier": "scripts/studio.mjs", "nom": "opts", "ecart": 0, "pourquoi": "les options de ligne de commande" },
+    { "fichier": "scripts/studio.mjs", "nom": "appel", "ecart": 12, "pourquoi": "l'adresse de l'atelier remplaçable par --url" }
+  ],
+  "derives": [
+    { "fichier": "skills/_juge/SKILL.md", "pourquoi": "la même procédure, avec les grilles du film" },
+    { "fichier": "skills/_toile/SKILL.md", "pourquoi": "la même Toile, avec des budgets en secondes" },
+    { "fichier": "templates/refus.md", "pourquoi": "les refus des modèles vidéo et des voix" },
+    { "fichier": "scripts/update/update-hypermovie.mjs", "pourquoi": "la mise à jour vérifiée, à l'identique" },
+    { "fichier": "scripts/empaqueter.mjs", "pourquoi": "l'archive, à l'identique" }
+  ]
+}

@@ -2,26 +2,49 @@
 
 Le harnais vidéo du Studio Entremondes : faire un film, une série ou un teaser avec Claude Code, main dans la main avec l'atelier vidéo (app.studio-entremondes.fr).
 
-HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul jeton d'accès sert aux deux (celui d'HyperBD est repris s'il existe).
+**Version 0.3.0.** Toute la chaîne, du brief au master doublé.
 
-## Où on en est : le jalon M2, la table de montage complète
+HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul jeton d'accès sert aux deux (celui d'HyperBD est repris s'il existe). Ils partagent un cœur, écrit une fois et embarqué par chacun (`socle.json`) : le client de l'atelier, les juges et leur format, la méthode d'écriture, la mise à jour vérifiée.
 
-L'atelier ouvre les projets film, série et teaser. Dans la vue Séquence, la bande se monte à la main (ajouter un plan, le tirer, régler sa durée, couper, dupliquer, annuler) et chaque plan monte une échelle : **écrit** (sa place, sa durée, son découpage), **plan-clé** (une image dessinée avec les personnages et les décors de l'univers, comme une case de BD), **animé** (une prise faite depuis ce plan-clé), **son** (ses répliques, dites par la voix de leur personnage et posées sur la piste Voix). La séquence est donc toujours une animatique, qui se change en film plan par plan. Les voix appartiennent aux personnages, dans l'univers ; un montage fait ailleurs s'importe toujours depuis son manifeste.
+## S'installer
 
-| Commande | Ce qu'elle fait |
+1. Télécharger l'archive depuis la page de documentation de l'atelier (`/documentation/hypermovie`), et la déposer dans Claude Desktop (Personnaliser, Plugins, Téléverser).
+2. Taper `/start-hypermovie` dans Claude Code : Node.js, ffmpeg (avec votre accord), le jeton d'accès, le tour des clés.
+3. Taper `/tuto-hypermovie --activer` pour être accompagné pas à pas jusqu'au premier montage figé, en miroir du Guide de l'atelier.
+
+## Les commandes
+
+| Temps | Commandes | Ce qui s'y passe |
+|---|---|---|
+| Fondation | `/start-hypermovie`, `/video-connect`, `/new-video`, `/video-brief` | la machine, le jeton, les clés ; le projet (film, série ou teaser, format, cadence, durée) ; le brief et son devis |
+| Récit | `/video-univers`, `/video-personnages`, `/video-scenario`, `/video-adapter` | la Toile avec des durées ; la bible, les arcs et les épisodes d'une série ; ou l'adaptation d'un album de l'univers |
+| Direction artistique | `/video-da`, `/video-design` | le style du mouvement sur une scène étalon, le banc des modèles, le cadre d'animation ; les personnages et les décors, leurs tests de mouvement |
+| Voix et découpage | `/video-voix`, `/video-decoupage` | la bible de voix et le casting vocal ; le découpage technique et les dialogues, plan par plan |
+| Animatique | `/video-animatique` | les plans-clés, les voix, le calage : le film entier en images fixes |
+| Plans | `/video-plans` | animer, regarder les rushes, retoucher, prolonger, valider, sous budget |
+| Son | `/video-son` | les lèvres, les bruits, les ambiances, la musique, les niveaux |
+| Montage | `/video-montage` | les coupes, le rythme, les cartons, les génériques, le précédemment |
+| Relecture et sortie | `/video-audit`, `/video-master`, `/video-doublage` | la continuité, les périmés, le montage figé, les liens de visionnage, l'agrandissement, le master, les langues |
+| Pilotage | `/video-production`, `/video-status`, `/tuto-hypermovie`, `/update-hypermovie` | de bout en bout sous un plafond, avec quatre signatures ; l'état ; le tuto ; la mise à jour |
+
+Un montage fait ailleurs s'importe avec `/video-importer`. Les helpers internes : `_juge` (les grilles, en aveugle), `_toile` (écrire sur la Toile), `_rushes` (regarder une prise), `_oreille` (mesurer un son).
+
+## Les clés
+
+Elles se collent dans Mon compte de l'atelier, jamais dans la conversation : Cloudflare R2 (le stockage), OpenAI (les plans-clés, les traductions), ElevenLabs (les voix, les bruits, la musique), BytePlus (Seedance 2.5, l'animation par défaut, la retouche, le prolongement) et fal (MiniMax en secours, Kling pour les lèvres d'un doublage, Topaz pour l'agrandissement). Chacun paie avec les siennes ; le stockage reste celui du propriétaire du projet. Rien de payant ne part sans un devis et un oui.
+
+## Les scripts
+
+| Script | Rôle |
 |---|---|
-| `/start-hypermovie` | la machine (Node, ffmpeg), l'atelier, le stockage et les clés |
-| `/video-connect` | relier un compte de l'atelier |
-| `/new-video` | créer un film, une série ou un teaser |
-| `/video-voix` | le casting vocal des personnages, et le lexique de prononciation |
-| `/video-animatique` | découper une séquence, faire dire ses répliques, dessiner ses plans-clés |
-| `/video-plans` | animer les plans depuis leur plan-clé, regarder, valider |
-| `/video-importer` | importer un montage et ses fichiers |
-| `/video-status` | faire le point sur un projet vidéo |
-
-Les clés se collent dans Mon compte de l'atelier, jamais dans la conversation : Cloudflare R2 (le stockage), OpenAI (les plans-clés), ElevenLabs (les voix), BytePlus (Seedance 2.5, l'animation par défaut) ou fal (MiniMax H3 Max, le secours). Chacun paie avec les siennes ; le stockage reste celui du propriétaire du projet.
-
-Les jalons suivants (montage figé, projection et sortie ; série et langues) sont décrits dans le plan HyperMovie.
+| `scripts/studio.mjs` | le client de l'atelier : du JSON, toujours, y compris pour dire non |
+| `scripts/video-lint.mjs` | le contrôle mécanique d'un film (durées, cadence de parole, sous-titres) |
+| `scripts/rushes.mjs` | regarder une prise : mesures, planche-contact, raccords |
+| `scripts/oreille.mjs` | mesurer un son : sonie, crête, silences, débit |
+| `scripts/conformer.mjs` | tirer un film avec ffmpeg (mixage à -14 LUFS, LUT, sous-titres), ou la voix calée d'un plan |
+| `scripts/verifier.mjs` | la vérification statique du plugin, socle compris |
+| `scripts/empaqueter.mjs` | l'archive à téléverser |
+| `scripts/update/update-hypermovie.mjs` | la mise à jour vérifiée (empreinte SHA-256) |
 
 ## Le manifeste de montage
 
@@ -58,3 +81,12 @@ Format `hypermovie-montage/1`, un fichier `*.hypermovie.json` posé dans le doss
 - Le master : le gain du mixage entier et son fondu de sortie.
 
 Le schéma de référence est celui de l'atelier (`src/lib/video-montage.ts` d'app-studio-entremondes) : l'import est refusé s'il ne le suit pas.
+
+## Avant chaque version
+
+```bash
+node scripts/verifier.mjs
+node scripts/empaqueter.mjs
+```
+
+Le vérificateur contrôle les manifestes, les skills, les commandes citées, la typographie, l'aide du client, les juges, et le socle partagé avec HyperBD quand son dépôt est à côté. La sécurité du plugin est décrite dans `SECURITY.md`.

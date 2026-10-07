@@ -1,8 +1,8 @@
 ---
 name: video-status
-description: Fait le point sur un projet vidéo de l'atelier (film, série, teaser) : ses séquences, leur durée, leurs plans et leurs sons, et ce qui manque. Utiliser quand la personne dit « /video-status », « où en est le film », « fais le point sur le teaser », ou avant de reprendre le travail.
-argument-hint: "[projet] (nom d'adresse ou titre ; par défaut le seul projet vidéo, ou on demande)"
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
+description: Fait le point sur un projet vidéo de l'atelier (film, série, teaser) - ses séquences et leur durée, l'échelle de ses plans (écrits, plans-clés, animés, validés), ses sons, ses épisodes sur une série, ce qui est périmé, ce qu'il a coûté au regard de ses plafonds, ses montages figés et leurs retours, son stockage, et ce qui vient ensuite. Utiliser quand la personne dit « /video-status », « où en est le film », « fais le point sur le teaser », « combien ça a coûté », ou avant de reprendre le travail.
+argument-hint: "[projet] [--episode N] (nom d'adresse ou titre ; par défaut le seul projet vidéo, ou on demande)"
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
 
 # Où en est le film
@@ -12,6 +12,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne.
 - Un point d'étape se lit d'un coup d'œil : des chiffres, une phrase, pas un tableau de bord.
+- Rien ne se lit en local : tout l'état vient de l'atelier, à chaque fois.
 
 ## Étape 0 : l'atelier répond ?
 
@@ -27,29 +28,68 @@ En cas d'erreur, invoque `video-connect`. Ne poursuis pas sans lien.
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" projects --video
 ```
 
-Un seul projet vidéo : c'est lui. Plusieurs, avec un argument : celui qui correspond. Plusieurs, sans argument : demande lequel.
-
-## Étape 2 : les séquences
+Un seul projet vidéo : c'est lui. Plusieurs, avec un argument : celui qui correspond. Plusieurs, sans argument : demande lequel. Sur une série, l'épisode nommé, sinon la saison entière :
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequences <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" episodes <projet>
 ```
 
-Chaque séquence donne son titre, son nombre de plans et sa durée en images (`images` divisé par `reglages.ips` donne les secondes). Pour le détail d'une séquence (ses plans, leurs sources, ses sons et leurs effets) :
+## Étape 2 : le film et son bilan
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" film <projet> [--episode <episodeId>]
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" bilan <projet> [--episode <episodeId>]
+```
+
+Le film donne les séquences dans l'ordre, leurs plans et leurs sons ; le bilan
+compte l'échelle des plans : **écrits** (un découpage, pas encore d'image),
+**plans-clés** (une image fixe en mouvement), **animés** (une prise), **validés**
+(la prise retenue), les séquences au son validé (cadenassées), les répliques
+sans voix. Pour le détail d'une séquence :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequence <sequenceId>
 ```
 
-## Étape 3 : ce qui tourne, ce qui a coûté
+## Étape 3 : ce qui tourne, ce qui est périmé
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" generations <sequenceId>
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" costs <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" perimes <projet>
 ```
 
-La première dit les plans-clés, prises et voix qui tournent dans la séquence (et ceux qui ont fini dans le quart d'heure, avec leurs erreurs) ; la seconde, ce que le projet a coûté (la partie `video` : plans-clés, prises, voix).
+Ce qui tourne (et ce qui a fini dans le quart d'heure, avec ses erreurs) ; ce
+dont un ingrédient a changé depuis la génération (un personnage retouché, un
+texte modifié, une voix changée), avec la cause et le coût de la reprise.
 
-## Étape 4 : le point
+## Étape 4 : ce qui a coûté, ce qui pèse
 
-En quelques lignes : combien de séquences, la durée totale, le nombre de plans ; par séquence, l'échelle de ses plans d'après leur source : **écrits** (`vide` : un découpage, pas encore d'image), **plans-clés** (`image` : une image fixe en mouvement), **animés** (`video`, ou `noir`) ; combien de sons et sur quelles pistes (les voix posées sont sur la piste `voix`) ; ce qui tourne ; le coût vidéo. Termine par ce qui vient ensuite (`/video-animatique` pour les plans écrits, `/video-plans` pour animer) et l'adresse du projet dans l'atelier.
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" depenses <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" storage <projet>
+```
+
+Les dépenses par poste (images, prises et lèvres, voix, bruits, musique,
+traductions, transcriptions, agrandissement) et par séquence, au regard des
+plafonds du projet ; le stockage : ce que pèse
+le film, et ce qu'un allègement libérerait.
+
+## Étape 5 : les versions et les retours
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" montages <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" feedback <projet>
+```
+
+Les montages figés (V1, V2…), leur master s'il est tiré, et les retours des
+relecteurs encore à traiter.
+
+## Étape 6 : le point
+
+En quelques lignes : la durée du film (et l'écart à la durée visée), les
+séquences, l'échelle des plans, ce qui tourne, ce qui est périmé, le coût et
+ce qui reste sous les plafonds, les montages et les retours. Termine par ce
+qui vient ensuite, selon l'échelon le plus bas : `/video-decoupage` ou
+`/video-animatique` pour des plans écrits, `/video-plans` pour animer,
+`/video-son` pour le son, `/video-montage` puis `/video-master` pour sortir ;
+et l'adresse du projet dans l'atelier.

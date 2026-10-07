@@ -18,6 +18,8 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 L'échelle d'un plan : **écrit** (une place, une durée, son découpage), **plan-clé** (une image validée), **animé** (une prise validée), **son** (ses répliques dites et posées). L'animatique, c'est la séquence entière au niveau plan-clé, avec ses voix : on la regarde, on la corrige, et seulement ensuite on anime (`/video-plans`). C'est là que se gagnent le rythme et le coût.
 
+Une séquence adaptée d'un album de l'univers (`/video-adapter`) arrive déjà en animatique : ses plans portent les cases de l'album pour images, et ses répliques les bulles. On la reprend ici pour la regarder, couper, redessiner ce qui doit l'être, et faire dire les répliques. Le découpage plan par plan d'une scène se fait aussi avec `/video-decoupage`.
+
 ## Étape 0 : l'atelier et les clés
 
 ```bash
@@ -86,6 +88,12 @@ Le coût : une image en qualité moyenne coûte quelques centimes ; par défaut 
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" key-frame <planId> --refs "<refs.json>" --precisions "<précisions>" --quality medium --count 2
+```
+
+Pour un bloc de plans qui se passent au même endroit, à la même heure, préfère le **storyboard** : les plans-clés de deux à douze plans dessinés dans une seule image en grille (même lumière, mêmes costumes, mêmes décors), puis découpés, une case par plan. Une image au lieu de douze, et des raccords qui tiennent :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" storyboard <sequenceId> --plans <a,b,c> --refs "<refs.json>" --precisions "<précisions>"
 ```
 
 Chaque appel rend un `generationId`. Attends-les ensemble (une à trois minutes) :

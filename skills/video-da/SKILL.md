@@ -1,0 +1,65 @@
+---
+name: video-da
+description: La direction artistique du mouvement d'un film - trois pistes de style ET de mouvement produites en vrai sur une scène étalon (un plan-clé et une prise courte en brouillon chacune), le banc des modèles sur un même plan, le choix d'un profil d'animation robuste, puis le verrouillage du cadre d'animation. La DA est une décision d'ingénierie : on choisit le style qui absorbe les limites des modèles. Utiliser quand la personne dit « /video-da », « quel style d'animation », « fais le banc d'essai », « teste les modèles ».
+argument-hint: "[projet] [scène étalon]"
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé OpenAI (plans-clés) et BytePlus ou fal (prises)."
+---
+
+# La direction artistique du mouvement
+
+## Communication
+
+- Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- Montre, ne décris pas : chaque piste se regarde (plan-clé et prise).
+- **Tout se paie** : annonce le devis de chaque piste et du banc, attends un oui.
+
+La leçon de Nathalie sur HELO vaut ici mot pour mot : on a choisi l'aquarelle
+déstructurée parce qu'elle absorbait les limites de l'IA ; on choisit un style
+d'animation pour la même raison.
+
+## Étape 0 : la scène étalon
+
+Une scène représentative et exigeante (un dialogue, un mouvement, un décor du
+film), choisie avec la personne. Ses plans sont découpés (`/video-decoupage`)
+et ses personnages ont leurs références.
+
+## Étape 1 : trois pistes contrastées
+
+Lis `templates/profils-animation.md`. Propose trois pistes qui diffèrent
+vraiment (pas trois variantes d'un même style), chacune : un profil
+d'animation, une matière, une palette, une façon de bouger, sa note de
+robustesse. Pose-les sur la Toile en lot.
+
+Pour chaque piste, sur le même plan de la scène étalon :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" key-frame <planId> --precisions "<la piste>" --quality medium --count 2
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" animate <planId> --model seedance-2.5 --duration 5 --definition 480p --count 1
+```
+
+Une prise courte en brouillon (480p) suffit pour juger le mouvement.
+
+## Étape 2 : le banc des modèles
+
+Sur le plan retenu, une prise par modèle (`models` donne le catalogue) : c'est
+le banc d'essai de l'atelier. Regarde-les côte à côte dans l'atelier (fenêtre
+Prises, comparer), et par `_rushes`. Au banc d'octobre 2026, Seedance 2.5 tient
+le mieux le style et redit une réplique en référence ; MiniMax H3 Max dérive
+après 3 ou 4 secondes.
+
+## Étape 3 : juger, choisir, verrouiller
+
+Par `_juge` avec la grille `animation` (tenue, robustesse, singularité, coût),
+sur les plans-clés et les planches-contact des prises. La personne choisit.
+
+Verrouille le choix :
+
+- le **cadre d'animation** sur la planche de style (ce qu'on ne veut jamais
+  voir) : `set-entry <projet> <styleId> --cadre "…"` ;
+- les **négatifs** (ce qui revient et qu'on refuse : un zoom avant lent, une
+  lumière qui pulse) ;
+- le **modèle par défaut** et la **définition de travail** (brouillon 480p, puis
+  définitive 1080p sur les plans validés).
+
+La suite : `/video-design` (planches multi-vues, tests de mouvement),
+`/video-decoupage`.
