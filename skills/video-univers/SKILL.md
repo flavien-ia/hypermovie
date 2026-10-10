@@ -32,8 +32,30 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-entry <projet> --kind ch
 
 Le `snippet` compte plus qu'il n'en a l'air : ce sont les traits redonnés au
 modèle à CHAQUE génération. Les images de référence ne suffisent pas à tenir un
-personnage ; les redire en mots est ce qui le tient. Les images s'ajoutent dans
-la fiche, dans l'atelier.
+personnage ; les redire en mots est ce qui le tient.
+
+Un personnage ou un décor est une fiche mère (l'identité, en mots) et des
+**variantes** (le concret : un costume, un âge, l'intérieur et l'extérieur d'un
+même lieu). Les images vivent dans les variantes ; une fiche neuve naît avec sa
+variante « Par défaut ». Un même lieu vu sous plusieurs angles est UN décor à
+plusieurs variantes (`new-entry … --parent <id de la mère>`), pas plusieurs
+décors. Un objet récurrent (une montre, un sac) est un décor. Une image déjà
+faite (model sheet, décor peint) se verse sans rien générer :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" add-image <projet> <entryId> --file "<image>" [--star]
+```
+
+## Étape 0 bis : le prompt d'univers
+
+Les lois du monde, ses contraintes, son positionnement, écrits comme une
+consigne à coller dans une IA (l'onglet « Prompt » de l'univers). Il vaut pour
+toutes les œuvres de l'univers.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe-prompt <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-universe-prompt <projet> --body-file prompt-univers.md
+```
 
 ## Étape 1 : la manière de bouger
 

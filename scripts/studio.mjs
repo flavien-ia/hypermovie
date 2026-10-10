@@ -142,6 +142,8 @@
 //   journal-add <projet> --text T [--decision]             (ou --file <json>) en consigner une
 //   new-entry <projet> --kind character|decor|style|text --name N [--snippet T] [--parent ID]
 //   set-entry <projet> <entryId> [--name N] [--snippet T] [--mouvement T] [--cadre T] [--color #hex]
+//   add-image <projet> <entryId> --file <image> [--star]   une image de référence existante (une fiche mère la range dans sa 1re variante)
+//   universe-prompt <projet>                set-universe-prompt <projet> --body-file F.md   le prompt d'univers
 //   ambiance <projet> <entryId> [--description T --duration S]   l'ambiance d'un décor (la faire : payant)
 //   upload-ambiance <projet> <entryId> --file <son> [--name N]   l'ambiance d'un décor, depuis un fichier
 //
@@ -1149,6 +1151,33 @@ const commandes = {
       method: "PATCH",
       body: champs({ name: ["name"], snippet: ["promptSnippet"], mouvement: ["mouvement"], cadre: ["cadreAnimation"], color: ["bubbleColor"] }),
     }),
+  /**
+   * Une image de référence déjà faite, versée dans une fiche (gratuit : un dépôt, aucune génération).
+   * Donnée à une fiche mère (personnage, décor), l'atelier la range dans sa première variante.
+   */
+  async "add-image"() {
+    const fichier = resolve(exiger("file"));
+    if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
+    const ext = fichier.split(".").pop().toLowerCase();
+    const contentType = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" }[ext];
+    if (!contentType) throw new Error("Une image PNG, JPEG ou WebP.");
+    const base = `/projects/${arg(0)}/universe/entries/${arg(1)}`;
+    const { key, uploadUrl } = await appel(`${base}/upload`, { method: "POST", body: { contentType, ext } });
+    const r = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": contentType }, body: readFileSync(fichier) });
+    if (!r.ok) throw new Error(`Envoi refusé par le stockage (${r.status}).`);
+    const { image } = await appel(`${base}/images`, { method: "POST", body: { key } });
+    if (o.star && !image.isDefault) await appel(`/projects/${arg(0)}/universe/images/${image.id}/default`, { method: "POST" });
+    return { image: { id: image.id, entryId: image.entryId, etoilee: Boolean(o.star) || image.isDefault } };
+  },
+
+  /** Le prompt d'univers : les lois du monde, écrites comme une consigne à donner à une IA. */
+  "universe-prompt": () => appel(`/projects/${arg(0)}/universe/prompt`),
+  "set-universe-prompt": () =>
+    appel(`/projects/${arg(0)}/universe/prompt`, {
+      method: "PUT",
+      body: { prompt: readFileSync(resolve(exiger("body-file")), "utf8").trim() },
+    }),
+
   /** L'ambiance d'un décor : la lire, ou la faire faire (`--description`, payant : un bruitage en boucle). */
   ambiance: () =>
     typeof o.description === "string"
