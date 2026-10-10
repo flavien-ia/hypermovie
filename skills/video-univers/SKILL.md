@@ -46,6 +46,12 @@ faite (model sheet, décor peint) se verse sans rien générer :
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" add-image <projet> <entryId> --file "<image>" [--star]
 ```
 
+La **carte du monde** a sa catégorie (`--kind carte`) : où sont les lieux les
+uns par rapport aux autres, les trajets, les distances. Elle tient les plans
+d'établissement et les voyages cohérents d'un épisode à l'autre. Écris d'abord
+son tracé en mots (la description de la fiche), fais-le valider, puis seulement
+l'image.
+
 ## Étape 0 bis : le prompt d'univers
 
 Les lois du monde, ses contraintes, son positionnement, écrits comme une

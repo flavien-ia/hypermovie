@@ -17,7 +17,7 @@
 //   new-video --title T --kind film|serie|teaser [--universe ID]
 //             [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25] [--duration S]
 //                                           créer un projet vidéo (la durée : d'un épisode pour une série)
-//   universe <projet>                       personnages, variantes, décors, styles (et leurs id)
+//   universe <projet>                       personnages, variantes, décors, cartes du monde, styles (et leurs id)
 //   sequences <projet> [--trash]            les séquences d'un projet vidéo (--trash : et la corbeille)
 //   sequence <id>                           le montage d'une séquence (plans, sons, fichiers)
 //   import <projet> --manifeste <fichier.hypermovie.json> [--ffmpeg <chemin>] [--essai]
@@ -140,7 +140,7 @@
 //   write-doc <id> --body-file F.md [--title T]            (ou --file <json>)
 //   journal <projet> [--limite N]           les décisions, et pourquoi
 //   journal-add <projet> --text T [--decision]             (ou --file <json>) en consigner une
-//   new-entry <projet> --kind character|decor|style|text --name N [--snippet T] [--parent ID]
+//   new-entry <projet> --kind character|decor|carte|style|text --name N [--snippet T] [--parent ID]   (carte : la carte du monde)
 //   set-entry <projet> <entryId> [--name N] [--snippet T] [--mouvement T] [--cadre T] [--color #hex]
 //   add-image <projet> <entryId> --file <image> [--star]   une image de référence existante (une fiche mère la range dans sa 1re variante)
 //   universe-prompt <projet>                set-universe-prompt <projet> --body-file F.md   le prompt d'univers
