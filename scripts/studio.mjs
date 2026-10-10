@@ -144,6 +144,7 @@
 //   set-entry <projet> <entryId> [--name N] [--snippet T] [--mouvement T] [--cadre T] [--color #hex]
 //   add-image <projet> <entryId> --file <image> [--star]   une image de référence existante (une fiche mère la range dans sa 1re variante)
 //   universe-prompt <projet>                set-universe-prompt <projet> --body-file F.md   le prompt d'univers
+//   cover <projet>                          set-cover <projet> --image ID | --output ID | --none   la couverture du projet
 //   ambiance <projet> <entryId> [--description T --duration S]   l'ambiance d'un décor (la faire : payant)
 //   upload-ambiance <projet> <entryId> --file <son> [--name N]   l'ambiance d'un décor, depuis un fichier
 //
@@ -1169,6 +1170,26 @@ const commandes = {
     if (o.star && !image.isDefault) await appel(`/projects/${arg(0)}/universe/images/${image.id}/default`, { method: "POST" });
     return { image: { id: image.id, entryId: image.entryId, etoilee: Boolean(o.star) || image.isDefault } };
   },
+
+  /**
+   * La couverture du projet (la carte dans l'atelier) : la lire, ou la choisir parmi une image
+   * de l'univers (`--image`), une variante de planche (`--output`), ou revenir à l'automatique (`--none`).
+   */
+  cover: () => appel(`/projects/${arg(0)}/cover`),
+  "set-cover": () =>
+    appel(`/projects/${arg(0)}/cover`, {
+      method: "PUT",
+      body:
+        typeof o.image === "string"
+          ? { universeImageId: o.image }
+          : typeof o.output === "string"
+            ? { outputId: o.output }
+            : o.none
+              ? { aucune: true }
+              : (() => {
+                  throw new Error("set-cover <projet> --image <universeImageId> | --output <outputId> | --none");
+                })(),
+    }),
 
   /** Le prompt d'univers : les lois du monde, écrites comme une consigne à donner à une IA. */
   "universe-prompt": () => appel(`/projects/${arg(0)}/universe/prompt`),
