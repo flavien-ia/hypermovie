@@ -3,6 +3,19 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
+## v0.4.0 (11 octobre 2026)
+
+### Nouveautés
+- **Le prompt d'univers** : `/video-univers` lit et écrit les lois du monde (l'onglet « Prompt » de l'univers), écrites comme une consigne à donner à une IA.
+- **La carte du monde** : une catégorie à part dans l'univers, pour la géographie, les trajets et les distances. On écrit son tracé en mots, on le fait valider, puis seulement l'image.
+- **Verser une image de référence déjà faite** (model sheet, décor peint) dans une fiche, sans rien générer. Donnée à une fiche, elle va dans sa variante, là où l'atelier la montre.
+- **La couverture d'un projet** se lit et se choisit depuis le harnais, parmi les images de l'univers ou les planches du projet.
+- **L'étalonnage par une LUT**, l'ambiance d'un décor depuis un son qu'on a déjà, et rendre ce qui a été retiré (une séquence, un plan, une réplique, un son).
+
+### Améliorations
+- `/video-univers` explique les variantes : un lieu vu sous plusieurs angles est un décor à plusieurs variantes, un objet récurrent est un décor, et les images vivent dans les variantes.
+- La connexion dit sur quel atelier on travaille : un accès repris d'HyperBD qui vise un atelier local se voit, et se remplace par l'atelier en ligne. Les clés disent tout ce qu'elles ouvrent, et les soldes chez les fournisseurs se lisent.
+
 ## v0.3.1 (11 octobre 2026)
 
 ### Nouveautés
