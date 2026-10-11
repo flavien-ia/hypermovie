@@ -50,6 +50,8 @@
 //   like <mediaId> [--no]                   trash <mediaId>
 //   models                                  le catalogue (durées, définitions, prix)
 //   costs <projet>                          ce que le projet a coûté
+//   archive <projet> [--out F.zip]          tout le projet (lignes, fichiers, univers) dans un .zip,
+//                                           réimportable dans l'atelier (« Importer un projet »)
 //
 //   Fabriquer autrement (payant, sauf chain, set-nature et les notes) :
 //   storyboard <sequenceId> --plans a,b,c [--refs <fichier.json>] [--precisions T] [--model M] [--quality Q]
@@ -678,6 +680,25 @@ const commandes = {
   trash: () => appel(`/video/fichiers/${arg(0)}`, { method: "DELETE" }),
   models: () => appel("/video/modeles"),
   costs: () => appel(`/projects/${arg(0)}/costs`),
+
+  /**
+   * L'archive complète du projet (lignes, fichiers, univers) dans un .zip, à
+   * garder sur cette machine : la même que « Exporter le projet » de
+   * l'atelier, réimportable par « Importer un projet ». Réservé au
+   * propriétaire. L'avancement s'écrit sur stderr.
+   */
+  async archive() {
+    const { exporterProjet } = await import("./archive-projet.mjs");
+    const { resolve } = await import("node:path");
+    const sortie = resolve(typeof o.out === "string" ? o.out : `${arg(0)}-archive.zip`);
+    return exporterProjet({
+      appel,
+      projet: arg(0),
+      sortie,
+      onProgres: (t) => process.stderr.write(`${t}
+`),
+    });
+  },
 
   // --- Le son d'un plan -------------------------------------------------------------
 

@@ -3,6 +3,11 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
+## v0.3.1 (11 octobre 2026)
+
+### Nouveautés
+- **L'archive complète d'un film** : `studio.mjs archive <projet> [--out film.zip]` range tout le projet (séquences, plans, prises, voix, répliques, montages) et tous ses fichiers, avec son univers, dans un .zip sur votre machine. La même archive que « Exporter le projet » dans l'atelier, qui s'y remet par « Importer un projet », en projet neuf.
+
 ## v0.3.0 (7 octobre 2026)
 
 ### Nouveautés

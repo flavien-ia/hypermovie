@@ -2,6 +2,7 @@
   "description": "Le cœur commun d'HyperBD et d'HyperMovie (§7.2 du plan HyperMovie) : écrit une fois, embarqué par chaque plugin, comparé par scripts/verifier.mjs quand le dépôt d'HyperBD est à côté (../hyperbd, ou la variable HYPERBD_DIR). Rien n'est partagé à l'exécution.",
   "source": "hyperbd",
   "identiques": [
+    "scripts/archive-projet.mjs",
     "templates/angles-divergence.md",
     "templates/juges/originalite.md",
     "templates/juges/fidelite.md"

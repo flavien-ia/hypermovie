@@ -1,7 +1,7 @@
 {
   "name": "hypermovie",
   "description": "Turn a story into a film, a series or a teaser, with Claude Code and the video workshop of Studio Entremondes: brief, story, art direction of movement, voice casting, animatic, animated shots, sound, editing, review, master and dubbing, guided step by step or run end to end under a budget cap.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Flavien Chervet"
   },
