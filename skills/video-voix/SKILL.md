@@ -16,7 +16,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 ## Les règles du studio
 
-- **Des voix à nous.** Jamais une voix de bibliothèque, jamais le clone d'une personne réelle. Une voix se crée en la décrivant, ou depuis un fichier dont la personne a les droits (sa propre création, par exemple une voix déjà conçue pour le projet).
+- **Des voix à nous.** Jamais une voix de bibliothèque, jamais le clone d'une personne réelle. Une voix se crée en la décrivant, depuis un fichier dont la personne a les droits (sa propre création, par exemple une voix déjà conçue pour le projet), ou en branchant une voix de son propre compte ElevenLabs (règle des projets du studio : jamais une voix de bibliothèque).
 - Une voix appartient au **personnage** et le suit dans tous les films et séries de l'univers. Une variante (une tenue, un âge) hérite de la voix du personnage, sauf si elle a la sienne.
 - Le lexique de l'univers dit comment les noms propres se prononcent (« HELO » se dit « Hélo »). Chaque réplique y passe avant d'être dite.
 
@@ -88,6 +88,19 @@ Un fichier de dix à trente secondes, une seule voix, sans musique :
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" upload-voice <projet> --character <entryId> --name "<nom>" --file "<fichier son>" --attest
 ```
 
+Le fichier devient l'étalon, sur le stockage du propriétaire de l'univers : rien n'est envoyé à ElevenLabs à ce moment-là. La voix se clone dans le compte ElevenLabs de qui la fait parler, au premier essai (sans crédit, mais elle occupe une place de voix personnalisée de son abonnement).
+
+### Ou depuis son compte ElevenLabs
+
+Une voix que la personne a déjà dans son compte (« My Voices », « Copy voice ID ») ; une voix de la bibliothèque publique doit d'abord y être ajoutée. Vérifier, puis brancher, sans rien dépenser :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" link-voice <projet> --id <identifiant ElevenLabs> --check
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" link-voice <projet> --character <entryId> --name "<nom>" --id <identifiant ElevenLabs>
+```
+
+Son extrait d'écoute devient l'étalon ; chez elle, la voix parle telle quelle, sans clonage.
+
 ## Étape 4 : l'essayer
 
 Fais-lui dire une vraie réplique du scénario, avec sa didascalie :
@@ -103,6 +116,46 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-voice <voiceId> --stabil
 ```
 
 Une stabilité basse fait jouer la voix davantage ; haute, elle reste égale. Une réplique d'un seul mot passe mal : préfère une phrase.
+
+`set-voice` relit la voix avant d'écrire : ce que tu ne donnes pas garde sa valeur, **effet compris**. `--name "<nom>"` la renomme. `voice <voiceId>` la montre telle qu'elle est (réglages, effet, et `voixElevenLabs`, son identifiant dans le compte ElevenLabs de la personne si elle l'a déjà fait parler).
+
+### L'effet
+
+Un effet se pose sur chaque réplique dite par la voix (un robot, une fillette, un géant). Six curseurs, neutres par défaut :
+
+| Option | Ce qu'elle change | Bornes | Neutre |
+|---|---|---|---|
+| `--pitch` | la hauteur | 0,5 à 2 | 1 |
+| `--formants` | la taille de voix (le timbre) | 0,7 à 1,5 | 1 |
+| `--intonation` | l'ampleur de la mélodie | 0 à 2 | 1 |
+| `--robot` | le robot (mélange) | 0 à 1 | 0 |
+| `--robot-note` | la note du robot, en Hz | 60 à 250 | 131,25 |
+| `--echo` | l'écho | 0 à 1 | 0 |
+
+Fais-le **écouter avant de le poser**, c'est gratuit (rien chez ElevenLabs) : sur le dernier essai si tu as son brut (`try-voice` l'écrit à côté, en `.brut.mp3`), sinon sur les vingt premières secondes de l'étalon.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" listen-voice <voiceId> --pitch 1.4 --formants 1.2 --on "<dossier>/essai-<nom>.brut.mp3" --out "<dossier>/ecoute-<nom>.mp3"
+```
+
+Quand la personne valide, pose-le (`--no-effect` le retire). Changer l'effet rend « périmées » les répliques déjà dites avec cette voix : dis-le avant.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-voice <voiceId> --pitch 1.4 --formants 1.2
+```
+
+Les **préréglages** sont propres à la personne, dans cet univers. Les lister, en garder un (depuis des curseurs, ou depuis l'effet d'une voix), le poser sur une voix (il y est copié : le retirer ensuite ne change le son d'aucune voix), le retirer :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" voice-presets <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" save-voice-preset <projet> --name "Fillette" --from-voice <voiceId>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-voice <voiceId> --preset "Fillette" --project <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" drop-voice-preset <projet> --preset <id>
+```
+
+### La corbeille
+
+`drop-voice <voiceId>` met une candidate à la corbeille, à la demande de la personne : rien n'est effacé, ni la voix ni son étalon. `voice-trash <projet>` liste la corbeille, `restore-voice <voiceId>` rend une voix, parmi les candidates.
 
 ## Étape 5 : le lexique
 

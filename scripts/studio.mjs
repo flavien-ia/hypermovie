@@ -82,8 +82,16 @@
 //   keep-voice <projet> --casting <dossier>/casting.json --choice N [--name N]
 //   upload-voice <projet> --character <entryId> --name N --file <son> --attest
 //   try-voice <voiceId> --text T [--direction D] [--out <fichier.mp3>]
-//   retain-voice <voiceId>                  drop-voice <voiceId>
+//   link-voice <projet> --character <entryId> --name N --id <id ElevenLabs> [--check]
+//   voice <voiceId>                         une voix : réglages, effet, identifiant ElevenLabs
+//   retain-voice <voiceId>                  drop-voice <voiceId> (à la corbeille)
+//   voice-trash <projet>                    restore-voice <voiceId>
 //   set-voice <voiceId> [--name N] [--stability 0-1] [--similarity 0-1] [--speed 0.7-1.2]
+//             [--pitch 0.5-2] [--formants 0.7-1.5] [--intonation 0-2] [--robot 0-1]
+//             [--robot-note 60-250] [--echo 0-1] [--no-effect] [--preset <nom|id> --project <projet>]
+//   listen-voice <voiceId> [curseurs d'effet] [--on <essai.brut.mp3>] [--out <fichier.mp3>]   gratuit
+//   voice-presets <projet>                  drop-voice-preset <projet> --preset <id>
+//   save-voice-preset <projet> --name N [curseurs d'effet | --from-voice <voiceId>]
 //   lexicon <projet>                        set-lexicon <projet> --file <lexique.json>
 //
 //   Le film entier, ses versions, ses relecteurs :
@@ -359,6 +367,26 @@ async function telecharger(adresse, chemin) {
   if (!r.ok) throw new Error(`Téléchargement refusé (${r.status}) : ${chemin}`);
   writeFileSync(chemin, Buffer.from(await r.arrayBuffer()));
   return chemin;
+}
+
+/** Les curseurs d'effet d'une voix, option du harnais vers champ de l'atelier (bornes dans lib/effets-voix.ts). */
+const CURSEURS_EFFET = {
+  pitch: "hauteur",
+  formants: "formants",
+  intonation: "intonation",
+  robot: "robot",
+  "robot-note": "robotHz",
+  echo: "echo",
+};
+const EFFET_NEUTRE = { hauteur: 1, formants: 1, intonation: 1, robot: 0, robotHz: 131.25, echo: 0 };
+
+/** L'effet donné en options, posé sur `base` (les curseurs absents gardent sa valeur) ; `null` si aucun n'est donné. */
+function effetDesOptions(base) {
+  const donnes = Object.entries(CURSEURS_EFFET).filter(([option]) => o[option] !== undefined && o[option] !== true);
+  if (!donnes.length) return null;
+  const effet = { ...EFFET_NEUTRE, ...(base ?? {}) };
+  for (const [option, champ] of donnes) effet[champ] = Number(o[option]);
+  return effet;
 }
 
 /** La phrase que la personne accepte avant qu'une voix téléversée n'entre dans l'univers (la même que l'atelier). */
@@ -801,23 +829,101 @@ const commandes = {
       body: { texte: exiger("text"), ...champs({ direction: ["didascalie"] }) },
     });
     const fichier = await telecharger(r.audio, resolve(typeof o.out === "string" ? o.out : `essai-${arg(0).slice(0, 8)}.mp3`));
-    return { fichier, dureeS: r.dureeS, transcription: r.transcription };
+    // Le brut (avant effet) se garde à côté : `listen-voice --on` le retraite sans repayer la synthèse.
+    const brut = r.brut ? await telecharger(r.brut, fichier.replace(/\.mp3$/i, "") + ".brut.mp3") : null;
+    return { fichier, brut, dureeS: r.dureeS, transcription: r.transcription };
   },
+
+  /**
+   * Brancher une voix du compte ElevenLabs de la personne (son identifiant, « Copy
+   * voice ID » dans My Voices). `--check` dit seulement si elle y est. Rien n'est dépensé.
+   */
+  "link-voice": () => {
+    const projet = arg(0);
+    const voixExterneId = exiger("id");
+    if (o.check) {
+      return appel(`/projects/${projet}/universe/voix/brancher`, { method: "POST", body: { voixExterneId, verifier: true } });
+    }
+    return appel(`/projects/${projet}/universe/voix/brancher`, {
+      method: "POST",
+      body: { entryId: exiger("character"), nom: exiger("name"), voixExterneId },
+    });
+  },
+  voice: () => appel(`/voix/${arg(0)}`),
   "retain-voice": () => appel(`/voix/${arg(0)}/retenir`, { method: "POST" }),
   "drop-voice": () => appel(`/voix/${arg(0)}`, { method: "DELETE" }),
+  "voice-trash": () => appel(`/projects/${arg(0)}/universe/voix/corbeille`),
+  "restore-voice": () => appel(`/voix/${arg(0)}/restaurer`, { method: "POST" }),
 
-  /** Régler le jeu d'une voix : ce qui n'est pas donné reprend la valeur de l'atelier. */
-  "set-voice": () => {
+  /**
+   * Régler une voix : son nom, son jeu, son effet. L'atelier remplace les
+   * réglages en entier : on relit la voix d'abord, et ce qui n'est pas donné
+   * garde sa valeur, effet compris. `--no-effect` le retire ; `--preset` pose
+   * un préréglage de la personne (copié dans la voix), retouchable par les curseurs.
+   */
+  async "set-voice"() {
+    const voiceId = arg(0);
     const body = champs({ name: ["nom"] });
-    if (o.stability !== undefined || o.similarity !== undefined || o.speed !== undefined) {
+    const jeu = o.stability !== undefined || o.similarity !== undefined || o.speed !== undefined;
+    const curseurs = Object.keys(CURSEURS_EFFET).some((c) => o[c] !== undefined);
+    if (jeu || curseurs || o["no-effect"] || o.preset) {
+      const v = await appel(`/voix/${voiceId}`);
+      let effet = v.reglages.effet ?? null;
+      if (o.preset) {
+        const { prereglages } = await appel(`/projects/${exiger("project")}/universe/voix/prereglages`);
+        const p = prereglages.find((x) => x.id === o.preset || x.nom === o.preset);
+        if (!p) throw new Error(`Pas de préréglage « ${o.preset} » : voir voice-presets.`);
+        effet = p.effet;
+      }
+      if (o["no-effect"]) effet = null;
+      effet = effetDesOptions(effet) ?? effet;
       body.reglages = {
-        stabilite: Number(o.stability ?? 0.5),
-        similarite: Number(o.similarity ?? 0.85),
-        vitesse: Number(o.speed ?? 1),
+        stabilite: o.stability !== undefined ? Number(o.stability) : v.reglages.stabilite,
+        similarite: o.similarity !== undefined ? Number(o.similarity) : v.reglages.similarite,
+        vitesse: o.speed !== undefined ? Number(o.speed) : v.reglages.vitesse,
+        // Un effet au neutre ne s'enregistre pas : l'atelier le retire de lui-même.
+        ...(effet ? { effet } : {}),
       };
     }
-    return appel(`/voix/${arg(0)}`, { method: "PATCH", body });
+    if (!Object.keys(body).length) throw new Error("Rien à régler : --name, le jeu ou les curseurs d'effet.");
+    await appel(`/voix/${voiceId}`, { method: "PATCH", body });
+    return appel(`/voix/${voiceId}`);
   },
+
+  /**
+   * Écouter un effet avant de le poser, sans rien dépenser chez ElevenLabs : les
+   * curseurs donnés s'ajoutent à l'effet de la voix. Sur l'essai brut `--on`
+   * (écrit par try-voice), sinon sur les vingt premières secondes de l'étalon.
+   */
+  async "listen-voice"() {
+    const voiceId = arg(0);
+    const v = await appel(`/voix/${voiceId}`);
+    const effet = effetDesOptions(v.reglages.effet) ?? v.reglages.effet ?? EFFET_NEUTRE;
+    const body = { effet };
+    if (typeof o.on === "string") {
+      body.brut = `data:audio/mpeg;base64,${readFileSync(resolve(o.on)).toString("base64")}`;
+    }
+    const r = await appel(`/voix/${voiceId}/ecouter`, { method: "POST", body });
+    const fichier = await telecharger(r.audio, resolve(typeof o.out === "string" ? o.out : `ecoute-${voiceId.slice(0, 8)}.mp3`));
+    return { fichier, effet, surEtalon: r.surEtalon };
+  },
+
+  "voice-presets": () => appel(`/projects/${arg(0)}/universe/voix/prereglages`),
+  async "save-voice-preset"() {
+    const projet = arg(0);
+    let effet = effetDesOptions(null);
+    if (typeof o["from-voice"] === "string") {
+      const v = await appel(`/voix/${o["from-voice"]}`);
+      effet = effetDesOptions(v.reglages.effet) ?? v.reglages.effet ?? null;
+    }
+    if (!effet) throw new Error("Donne les curseurs d'effet, ou --from-voice <voiceId> d'une voix qui a un effet.");
+    return appel(`/projects/${projet}/universe/voix/prereglages`, {
+      method: "POST",
+      body: { nom: exiger("name"), effet },
+    });
+  },
+  "drop-voice-preset": () =>
+    appel(`/projects/${arg(0)}/universe/voix/prereglages/${exiger("preset")}`, { method: "DELETE" }),
   lexicon: () => appel(`/projects/${arg(0)}/universe/lexique`),
   "set-lexicon": () =>
     appel(`/projects/${arg(0)}/universe/lexique`, { method: "PUT", body: { entrees: lireJson(exiger("file")) } }),
