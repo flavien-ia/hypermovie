@@ -13,8 +13,8 @@
 //   node update-hypermovie.mjs download [--plugin-dir DIR]
 //   node update-hypermovie.mjs install  --zip FICHIER [--plugin-dir DIR]
 //
-// Aucun compte, aucune clé : la version publiée se lit sur l'atelier et l'archive se
-// télécharge sans jeton. Tant qu'aucune version n'est publiée, `check` le dit
+// La version publiée se lit sur l'atelier sans compte ; l'archive se télécharge avec le
+// jeton du harnais (HyperMovie n'est ouvert qu'à quelques comptes). Tant qu'aucune version n'est publiée, `check` le dit
 // (`nonPubliee: true`) au lieu de crier à la panne.
 //
 // Sortie (stdout) : un objet JSON unique. Codes : 0 = fait, 1 = erreur, 2 = réseau injoignable.
@@ -256,11 +256,25 @@ async function cmdCheck() {
   });
 }
 
+/** Le jeton enregistré par `/video-connect` (ou repris d'HyperBD), s'il existe. */
+function jetonDuHarnais() {
+  for (const f of [path.join(homedir(), ".hypermovie", "acces.json"), path.join(homedir(), ".hyperbd", "acces.json")]) {
+    try {
+      if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8")).token ?? null;
+    } catch {}
+  }
+  return null;
+}
+
 async function cmdDownload() {
   mkdirSync(DOSSIER_TRAVAIL, { recursive: true });
   let reponse;
   try {
-    reponse = await fetch(TELECHARGEMENT, { headers: { "User-Agent": ENTETES["User-Agent"] } });
+    // HyperMovie ne s'ouvre qu'à quelques comptes : l'atelier veut le jeton du harnais.
+    const jeton = jetonDuHarnais();
+    reponse = await fetch(TELECHARGEMENT, {
+      headers: { "User-Agent": ENTETES["User-Agent"], ...(jeton ? { authorization: `Bearer ${jeton}` } : {}) },
+    });
   } catch (e) {
     return rendre({ ok: false, offline: true, message: `Téléchargement injoignable : ${e.message}` }, 2);
   }
