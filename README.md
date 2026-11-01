@@ -45,6 +45,8 @@ Elles se collent dans Mon compte de l'atelier, jamais dans la conversation : Clo
 | `scripts/verifier.mjs` | la vérification statique du plugin, socle compris |
 | `scripts/empaqueter.mjs` | l'archive à téléverser |
 | `scripts/update/update-hypermovie.mjs` | la mise à jour vérifiée (empreinte SHA-256) |
+| `scripts/plugin-place.mjs` | où vit le plugin, donc ce qu'une mise à jour peut promettre |
+| `scripts/update/recette-place.mjs` | la recette de cette promesse, lancée par le vérificateur |
 
 ## Le manifeste de montage
 

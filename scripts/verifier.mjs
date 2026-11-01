@@ -7,7 +7,7 @@
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -259,6 +259,12 @@ if (!existsSync(join(dossierBd, ".claude-plugin", "plugin.json"))) {
     ok(e <= permis, "fonction du socle, sans dérive", `${nom} (${e} lignes, ${permis} permises)`);
   }
 }
+
+// ── La mise à jour : ce qu'elle promet selon l'endroit où vit le plugin ────
+// Une vraie installation, dans des dossiers jetables (scripts/update/recette-place.mjs).
+const recettePlace = spawnSync(process.execPath, [join(RACINE, "scripts/update/recette-place.mjs")], { encoding: "utf8" });
+if (recettePlace.status !== 0) console.log(recettePlace.stdout + recettePlace.stderr);
+ok(recettePlace.status === 0, "la mise à jour ne promet une sauvegarde que là où elle dure");
 
 console.log(`\n${echecs === 0 ? "STATIQUE : tout tient." : `STATIQUE : ${echecs} échec(s).`}`);
 process.exitCode = echecs ? 1 : 0;

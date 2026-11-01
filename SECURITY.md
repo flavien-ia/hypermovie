@@ -29,7 +29,9 @@ installé est bien ce qui a été publié.
   0600). S'il n'existe pas, l'accès d'HyperBD (`~/.hyperbd/acces.json`) est lu,
   jamais modifié.
 - `~/.hypermovie/updates/` : les archives téléchargées par `/update-hypermovie`,
-  et la sauvegarde de la version précédente à côté du plugin.
+  et la sauvegarde de la version précédente à côté du plugin (sous Claude
+  Desktop, qui efface les dossiers qu'il ne connaît pas, elle ne dure que
+  quelques minutes).
 - Le dossier courant, quand vous demandez de télécharger des prises, de
   regarder des rushes, de tirer un film ou d'écrire des sous-titres, sous le
   nom que vous avez donné ; et un dossier de travail dans le dossier temporaire
