@@ -12,14 +12,26 @@ pas pour ceux qui le développent.
 - **La corbeille des voix** : une voix retirée va à la corbeille et se restaure.
 - **Un garde-fou** : avant de retirer un épisode, une séquence ou un plan, d'envoyer ton jeton à une autre adresse que l'atelier, ou de toucher à la main au fichier d'accès, Claude te demande ton accord. Tout le reste passe sans question.
 - **Une page de documentation par commande**, en français et en anglais.
+- **Le jeton peut se taper dans un terminal** : `/video-connect` te donne une commande qui le demande sans l'afficher, pour qu'il ne passe jamais par la conversation.
+- **Adapter tout un album d'un coup** saute les scènes qui n'ont aucune planche, et te dit lesquelles.
 
 ### Améliorations
 - **La mise à jour vérifie ce qu'elle installe.** `/update-hypermovie` n'installe qu'une archive signée par la clé de publication et dont l'empreinte est confirmée par la release GitHub de sa version. Sinon elle refuse, et dit quoi faire.
 - `/update-hypermovie` ne promet la sauvegarde de l'ancienne version que là où elle dure : sous Claude Desktop, qui efface les dossiers qu'il ne connaît pas, elle le dit.
 - Changer la voix d'un personnage n'efface plus son effet ni son jeu quand tu ne les redonnes pas.
 - Le plugin dit ce qu'il touche : son manifest nomme l'atelier et GitHub, avec le droit qu'il se donne sur chacun.
+- **Une autre adresse que l'atelier est refusée** par le harnais lui-même : il ne confie ton jeton qu'à l'atelier officiel, sauf si tu demandes expressément d'en relier un autre.
+- **Node.js s'installe d'office quand il manque** : `/start-hypermovie` te dit ce qui s'installe, puis le fait. ffmpeg reste proposé, avec ton accord.
+- **Le parcours suit un seul ordre** : le scénario, le découpage de la scène étalon, la direction artistique, le design, puis le découpage du reste. `/video-decoupage` crée la séquence de la scène, `/video-animatique` part du découpage qui existe.
+- **Le budget de `/video-production`** est obligatoire en automatique et devient le plafond du projet. Le tout automatique s'arrête avant le gel du montage, les liens, l'agrandissement payant et le doublage, et te les présente en devis.
+- **L'audit ne dépense rien** : rejouer ce qui est périmé vient après le rapport, sur devis.
+- **Les voix** : une voix de ton propre compte ElevenLabs peut être branchée. Le clone d'une personne réelle reste interdit.
+- Les skills disent ce que l'atelier fait vraiment : ce que bloque le cadenas du son, qu'un master doublé remplace celui d'origine, et que Ctrl+Z dans l'atelier ne défait pas ce que Claude a fait.
+- Le harnais te tutoie, comme l'atelier.
 
 ### Corrections
+- **Les prix du brief sont ceux de l'atelier** : la prise définitive est en 1080p, à environ 0,52 $ la seconde, et le brouillon à environ 0,10 $.
+- Un teaser dure 40 à 60 secondes, partout.
 - Le téléchargement de la mise à jour présente le jeton du harnais : sans lui, l'atelier refusait l'archive aux comptes qui ont HyperMovie.
 
 ## 0.4.0 (2026-10-11)
