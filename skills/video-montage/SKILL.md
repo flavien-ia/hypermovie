@@ -1,7 +1,7 @@
 ---
 name: video-montage
 description: Le montage d'un film dans l'atelier - l'ordre des séquences, les coupes et les points d'entrée des prises (rogner sans rien détruire), les durées, les fondus, les cartons et les génériques, le « précédemment » d'un épisode, le rythme mesuré et jugé. Utiliser quand la personne dit « /video-montage », « monte le film », « resserre le rythme », « ajoute un carton », « le générique ».
-argument-hint: "[projet] [--episode N]"
+argument-hint: "[projet] [--episode ID]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
 

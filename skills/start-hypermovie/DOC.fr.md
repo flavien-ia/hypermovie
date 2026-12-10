@@ -12,13 +12,13 @@ Si HyperBD est déjà relié à l'atelier sur le même ordinateur, son accès es
 
 Claude montre l'avancement sous la forme d'une courte liste à cocher : la machine, l'atelier, le stockage, la suite.
 
-1. **Node.js** : Claude vérifie que Node.js est sur ton ordinateur, en version 18 ou plus. S'il manque, il l'installe (par winget sur Windows, par Homebrew sur macOS), puis vérifie à nouveau.
+1. **Node.js** : Claude vérifie que Node.js est sur ton ordinateur, en version 18 ou plus. S'il manque, il l'installe d'office, sans te demander ton accord, et te dit ce qu'il fait (par winget sur Windows, par Homebrew ou l'installateur officiel sur macOS) ; sur Linux, il te donne la commande à lancer toi-même, puisqu'elle demande ton mot de passe. Si ton ordinateur refuse l'installation (un poste d'entreprise, par exemple), Claude n'insiste pas et te donne le message à envoyer à ton service informatique.
 
 2. **ffmpeg** : HyperMovie s'en sert pour regarder les prises (les rushes), mesurer les sons et tirer un film sur ton ordinateur. S'il manque, Claude te dit à quoi il sert et te demande ton accord avant d'installer quoi que ce soit. Avec ton accord, il l'installe par winget sur Windows, par Homebrew sur macOS, ou par le gestionnaire de paquets de ton système sur Linux.
 
    Sans accord, on continue : tout ce qui se fait dans l'atelier marche quand même. Claude regardera seulement moins bien les prises, et le master se tirera dans l'atelier.
 
-3. **L'atelier** : Claude relie Claude Code à ton atelier, comme le fait `/video-connect`. Si HyperBD est déjà relié sur cet ordinateur, son accès est repris sans rien te demander. Sinon, tu crées un jeton d'accès dans l'atelier et tu le colles dans la conversation : c'est le seul secret qui s'y colle.
+3. **L'atelier** : Claude relie Claude Code à ton atelier, comme le fait `/video-connect`. Si HyperBD est déjà relié sur cet ordinateur, son accès est repris sans rien te demander, et Claude te le dit (à quel compte il appartient, sur quel atelier) ; pour relier un autre compte, ce sera `/video-connect`. Sinon, tu crées un jeton d'accès dans l'atelier, avec ses trois droits (Lire, Écrire, Générer), et tu le colles dans la conversation : c'est le seul secret qui s'y colle, et il reste dans l'historique de la conversation, d'où l'intérêt d'un jeton créé exprès pour Claude Code.
 
 4. **Le stockage et les clés** : les fichiers d'un film (prises, images, sons) se rangent sur ton stockage Cloudflare R2. S'il manque, Claude te l'explique en une phrase et te renvoie vers « Mon compte », dans l'atelier. Il te dit aussi, en une ligne par clé, ce que les autres ouvrent :
    - **OpenAI** : les plans-clés et les traductions ;
@@ -31,7 +31,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher : la machi
 5. **La suite** : Claude te propose de t'accompagner pour ton premier film, en te disant quoi faire dans Claude Code et quoi aller voir dans l'atelier. Si tu dis oui, le mode tuto s'active (c'est `/tuto-hypermovie`). Puis il te montre en quelques lignes le chemin d'un film :
    - la fondation : `/new-video` (film, série ou teaser), `/video-brief` ;
    - le récit : `/video-univers`, `/video-personnages`, `/video-scenario`, ou `/video-adapter` pour partir d'un album de BD de l'univers ;
-   - le style : `/video-da` (le mouvement), `/video-design` (les personnages et les décors) ;
+   - le style : `/video-da` (le mouvement), `/video-design` (les personnages et les décors, leurs tests de mouvement) ;
    - les voix et le découpage : `/video-voix`, `/video-decoupage` ;
    - l'animatique : `/video-animatique`, le film entier en images fixes, avant le premier centime d'animation ;
    - les plans, le son, le montage : `/video-plans`, `/video-son`, `/video-montage` ;

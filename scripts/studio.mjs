@@ -13,7 +13,7 @@
 //   connect [--url <url>] --token <jeton> [--autre-hote]   enregistre l'accès et le vérifie
 //            (--token - : le jeton se lit sur l'entrée standard, masqué dans un terminal)
 //            (https obligatoire ; un hôte autre que app.studio-entremondes.fr
-//            exige --autre-hote, à ne passer que sur demande de la personne)
+//            : il exige --autre-hote, à ne passer que sur demande de la personne)
 //   me                                      qui suis-je, quelles clés j'ai
 //   parcours [--projet ID] [--activer] [--arreter] [--vu <etape>]   le tuto vidéo, étape par étape
 //   projects [--video]                      mes projets (--video : les seuls projets vidéo)
@@ -92,7 +92,7 @@
 //   set-voice <voiceId> [--name N] [--stability 0-1] [--similarity 0-1] [--speed 0.7-1.2]
 //             [--pitch 0.5-2] [--formants 0.7-1.5] [--intonation 0-2] [--robot 0-1]
 //             [--robot-note 60-250] [--echo 0-1] [--no-effect] [--preset <nom|id> --project <projet>]
-//   listen-voice <voiceId> [curseurs d'effet] [--on <essai.brut.mp3>] [--out <fichier.mp3>]   gratuit
+//   listen-voice <voiceId> [curseurs d'effet] [--on <essai.brut.mp3>] [--out <fichier.mp3>]   (gratuit)
 //   voice-presets <projet>                  drop-voice-preset <projet> --preset <id>
 //   save-voice-preset <projet> --name N [curseurs d'effet | --from-voice <voiceId>]
 //   lexicon <projet>                        set-lexicon <projet> --file <lexique.json>
@@ -301,8 +301,8 @@ function accesCourant(acces) {
 }
 
 async function appel(chemin, options = {}) {
-  const { url, token } = accesCourant(options.acces);
-  const reponse = await fetch(`${url.replace(/\/$/, "")}/api/v1${chemin}`, {
+  const { url: base, token } = accesCourant(options.acces);
+  const reponse = await fetch(`${base}/api/v1${chemin}`, {
     method: options.method ?? "GET",
     headers: {
       authorization: `Bearer ${token}`,
@@ -319,8 +319,14 @@ async function appel(chemin, options = {}) {
   }
   if (!reponse.ok) {
     const m = data?.error?.message ?? `HTTP ${reponse.status}`;
-    // Le détail des champs fautifs, pas seulement le message : sans lui, un
-    // agent devine lequel il a mal rempli.
+    /**
+     * Le DÉTAIL, pas seulement le message.
+     *
+     * L'atelier renvoie les champs fautifs (« status : valeur attendue parmi
+     * idee, discute, valide, ecarte ») ; les jeter laissait « Requête
+     * invalide. » tout seul, et un agent n'a plus qu'à deviner lequel des
+     * quarante champs il a mal rempli. Chaque devinette est un aller-retour.
+     */
     const d = data?.error?.details;
     throw new Error(d ? `${m} ${JSON.stringify(d)}` : m);
   }

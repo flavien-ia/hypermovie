@@ -19,8 +19,8 @@ Claude shows progress as a short checklist.
 
 1. **Check**: Claude looks at how your plugin was installed and whether a more recent version exists. Four outcomes:
    - the workshop does not answer: Claude tells you to try again a little later, and stops;
-   - your plugin is tracked by Claude Code: Claude gives you both versions (yours and the published one) and the command to type in Claude Code, then stops. Nothing is downloaded;
-   - your plugin is already up to date: Claude tells you so, with your version number, and stops;
+   - your plugin is already up to date, however it was installed: Claude tells you so, with your version number, and stops;
+   - a new version exists and your plugin is tracked by Claude Code: Claude gives you both versions (yours and the published one) and the command to type in Claude Code, then stops. Nothing is downloaded;
    - a new version exists and your plugin was uploaded by hand: Claude announces its number and yours, and asks whether it should download and install it. It waits for your yes.
 
 2. **Download**: the archive is downloaded, then checked on its own, in two stages.

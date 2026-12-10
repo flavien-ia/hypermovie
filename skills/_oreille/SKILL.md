@@ -11,6 +11,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Dis honnêtement ce que tu ne peux pas savoir : « je ne peux pas juger le jeu ; à toi d'écouter ».
 
 ## 1. Les mots : la transcription de contrôle

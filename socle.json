@@ -14,7 +14,7 @@
     { "fichier": "templates/juges/coherence.md", "ecart": 2, "pourquoi": "le film au lieu de l'album" },
     { "fichier": "templates/juges/incarnation.md", "ecart": 2, "pourquoi": "le film au lieu de la bande dessinée" },
     { "fichier": "templates/juges/voix.md", "ecart": 11, "pourquoi": "des répliques dites au lieu de bulles lettrées" },
-    { "fichier": "templates/bible-voix-squelette.md", "ecart": 34, "pourquoi": "la voix entendue (débit, souffle) en plus de la voix écrite" }
+    { "fichier": "templates/bible-voix-squelette.md", "ecart": 36, "pourquoi": "la voix entendue (débit, souffle) en plus de la voix écrite, et ce que la direction artistique a arrêté au lieu de la bible graphique" }
   ],
   "fonctions": [
     { "fichier": "scripts/studio.mjs", "nom": "opts", "ecart": 0, "pourquoi": "les options de ligne de commande" },

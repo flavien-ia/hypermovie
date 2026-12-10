@@ -1,6 +1,6 @@
 ---
 name: video-univers
-description: Le monde d'un film, d'une série ou d'un teaser dans l'atelier du Studio Entremondes. Reprend l'univers d'une BD existante ou en pose un neuf, puis lui ajoute ce que le film demande en plus du dessin - la manière de bouger des personnages, l'ambiance sonore des décors (en boucle), le cadre d'animation du style, la banque de plans réutilisables. Utiliser quand la personne dit « /video-univers », « l'univers du film », « comment ils bougent », « l'ambiance de ce décor ».
+description: Le monde d'un film, d'une série ou d'un teaser dans l'atelier du Studio Entremondes. Peuple l'univers du projet (celui d'une BD existante, rattaché à la création par /new-video, ou un neuf) de ses personnages, décors, carte du monde et prompt d'univers, puis lui ajoute ce que le film demande en plus du dessin - l'ambiance sonore des décors (en boucle), posée sous les séquences, et la banque de plans réutilisables. La manière de bouger des personnages relève de /video-personnages, le cadre d'animation de /video-da. Utiliser quand la personne dit « /video-univers », « l'univers du film », « l'ambiance de ce décor », « la banque de plans ».
 argument-hint: "[projet]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect). Une clé ElevenLabs pour faire les ambiances."
 ---
@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle du monde (« Eva marche vite, épaules en avant »), jamais d'entrées ni d'identifiants.
 - Une ambiance coûte un peu (un bruitage ElevenLabs) : annonce-le et attends un oui.
 
@@ -25,8 +26,18 @@ HELO y trouve ses personnages, ses décors, ses styles. Un univers, plusieurs
 ## Étape 0 : l'atelier, l'univers
 
 ```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
+```
+
+En cas d'erreur : « Il faut d'abord relier l'atelier : tape `/video-connect`. » Et arrête-toi là.
+
+```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe <projet>
 ```
+
+L'univers du projet a été fixé à sa création, par `/new-video` : celui d'une
+œuvre existante (une BD dont on fait le teaser, par exemple), ou un univers
+neuf au nom du projet. Cette skill ne le change pas : elle le peuple.
 
 Un univers neuf et vide se peuple comme dans HyperBD (personnages et leurs
 variantes, décors, planches de style, textes) :
@@ -68,50 +79,64 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe-prompt <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-universe-prompt <projet> --body-file prompt-univers.md
 ```
 
-## Étape 1 : la manière de bouger
+## Étape 1 : ce qui se règle ailleurs
 
-Pour chaque personnage qui joue : sa démarche, un geste qui lui appartient, ce
-qu'il ne fait jamais. Deux ou trois phrases. Elle part avec chaque prise où il
-figure.
+Deux réglages vivent dans l'univers mais ont chacun leur skill, la seule qui
+les écrit :
+
+- **La manière de bouger** d'un personnage (sa démarche, un geste qui lui
+  appartient, ce qu'il ne fait jamais) : `/video-personnages`. Le test de
+  mouvement qui la juge, dans le labo : `/video-design`.
+- **Le cadre d'animation** de la planche de style (comment ça bouge, ce qu'on
+  ne veut jamais voir) : `/video-da`.
+
+Si l'un manque, dis-le et nomme la skill ; ne l'écris pas ici.
+
+## Étape 2 : l'ambiance des décors
+
+Une ambiance sonore par décor (5 à 30 secondes, faite pour boucler). Deux
+façons de la donner à un décor :
+
+- **La faire faire** (un bruitage ElevenLabs, payant : annonce-le et attends
+  un oui) :
+
+  ```bash
+  node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" ambiance <projet> <decorId> --description "Vent sur un toit, ville lointaine, oiseaux à l'aube" --duration 20
+  ```
+
+- **La verser depuis un fichier** (un son fait ailleurs, dont la personne a les
+  droits ; rien n'est généré, rien n'est payé à ElevenLabs) :
+
+  ```bash
+  node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" upload-ambiance <projet> <decorId> --file "<son>" [--name "<nom>"]
+  ```
+
+L'ambiance d'un décor ne se pose **pas** d'elle-même sous les séquences : on
+la pose sous chaque séquence qui s'y passe (elle est copiée sur la piste
+Ambiance, en boucle, sur toute la durée de la séquence). Les décors qui en ont
+une, puis la pose :
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-entry <projet> <entryId> --mouvement "Marche vite, épaules en avant ; se frotte la nuque quand elle doute ; ne court jamais."
-```
-
-Un **test de mouvement** (dans le labo) anime une de ses images avec cette
-manière de bouger, pour juger avant qu'il joue dans un plan : `/video-design`.
-
-## Étape 2 : le cadre d'animation
-
-Sur la planche de style : comment ça bouge, et ce qu'on ne veut jamais voir.
-Il part avec chaque prise.
-
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-entry <projet> <styleId> --cadre "Animation limitée, poses tenues ; jamais de zoom avant lent, jamais de ralenti, pas de lumière qui pulse."
-```
-
-## Étape 3 : l'ambiance des décors
-
-Une ambiance sonore par décor (5 à 30 secondes, faite pour boucler), qui se
-pose seule sous les séquences qui s'y passent.
-
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" ambiance <projet> <decorId> --description "Vent sur un toit, ville lointaine, oiseaux à l'aube" --duration 20
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" ambiances <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-ambiance <sequenceId> --decor <decorId>
 ```
 
-## Étape 4 : les voix
+## Étape 3 : les voix
 
 Le casting vocal est le travail de `/video-voix` (les voix appartiennent aux
 personnages, dans l'univers). Rappelle-le si des personnages parlent et n'ont
 pas de voix.
 
-## Étape 5 : la banque de plans
+## Étape 4 : la banque de plans
 
-Un plan marqué réutilisable (un établissement de lieu, un générique, un plan de
-coupe) se reprend dans toute séquence du film :
+Un plan mis dans la banque du film (un établissement de lieu, un générique, un
+plan de coupe) se reprend dans toute séquence du film. On l'y met dans
+l'atelier (le menu du plan, « Mettre dans la banque du film »), ou par ses
+réglages, avec un fichier `banque.json` qui contient `{ "reutilisable": true }`
+(`false` l'en retire) :
 
 ```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-plan <planId> --json banque.json
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" bank <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" reuse <planId> --sequence <sequenceId> --at <rang>
 ```

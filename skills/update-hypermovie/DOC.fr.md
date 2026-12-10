@@ -19,8 +19,8 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
 1. **Vérifier** : Claude regarde comment ton plugin a été installé et s'il existe une version plus récente. Quatre issues :
    - l'atelier ne répond pas : Claude te dit de réessayer un peu plus tard, et s'arrête ;
-   - ton plugin est suivi par Claude Code : Claude te donne les deux versions (la tienne et la publiée) et la commande à taper dans Claude Code, puis s'arrête. Rien n'est téléchargé ;
-   - ton plugin est déjà à jour : Claude te le dit, avec le numéro de ta version, et s'arrête ;
+   - ton plugin est déjà à jour, quelle que soit la façon dont il a été installé : Claude te le dit, avec le numéro de ta version, et s'arrête ;
+   - une nouvelle version existe et ton plugin est suivi par Claude Code : Claude te donne les deux versions (la tienne et la publiée) et la commande à taper dans Claude Code, puis s'arrête. Rien n'est téléchargé ;
    - une nouvelle version existe et ton plugin a été téléversé à la main : Claude t'annonce son numéro et celui de la tienne, et te demande s'il la télécharge et l'installe. Il attend ton oui.
 
 2. **Télécharger** : l'archive est téléchargée, puis vérifiée toute seule, en deux temps.

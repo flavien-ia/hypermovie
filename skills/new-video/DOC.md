@@ -36,7 +36,7 @@ You can give everything when you run it, or nothing: Claude only asks for what i
 
    Everything can be changed afterwards in the film's settings.
 
-6. **The creation**: Claude creates the project in the workshop and gives you its address. On a series, episodes are added with the scenario (`/video-scenario` writes their sheets), or one by one.
+6. **The creation**: Claude creates the project in the workshop and gives you its address. If the creation fails, it tells you the error and stops: it does not try again, so as never to create two projects from one request. If the tutorial is on, Claude tells you which step of the path you are at; the step ticks itself once the project exists. On a series, episodes are added with the scenario (`/video-scenario` writes their sheets), or one by one.
 
 7. **What comes next**: Claude announces it. First `/video-brief` (what is being told, to whom, and what it will cost), then the story, with `/video-scenario`, or `/video-adapter` to start from an album of the world. For an edit made elsewhere, it is `/video-importer`. To be guided step by step, `/tuto-hypermovie`.
 

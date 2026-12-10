@@ -1,7 +1,7 @@
 ---
 name: start-hypermovie
-description: Prépare tout, une seule fois, pour travailler avec HyperMovie : vérifie Node.js, propose d'installer ffmpeg (il mesure les prises et les sons), relie Claude Code à l'atelier vidéo (en reprenant l'accès d'HyperBD s'il existe), puis vérifie le stockage. Utiliser quand la personne dit « /start-hypermovie », « installe HyperMovie », « prépare tout pour la vidéo », ou juste après avoir installé le plugin.
-compatibility: "Agent Skills standard (Claude Code ou Codex). Installe ffmpeg avec l'accord de la personne."
+description: Prépare tout, une seule fois, pour travailler avec HyperMovie : installe Node.js s'il manque, propose d'installer ffmpeg (il mesure les prises et les sons), relie Claude Code à l'atelier vidéo (en reprenant l'accès d'HyperBD s'il existe), puis vérifie le stockage. Utiliser quand la personne dit « /start-hypermovie », « installe HyperMovie », « prépare tout pour la vidéo », ou juste après avoir installé le plugin.
+compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js s'il manque, et ffmpeg avec l'accord de la personne."
 ---
 
 # Démarrer : la machine, l'atelier, le stockage
@@ -9,6 +9,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Installe ffmpeg av
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne.
 - Montre l'avancement sous forme d'une courte liste à cocher : la machine, l'atelier, le stockage, la suite.
 - **Un seul secret se colle dans la conversation : le jeton d'accès.** Les clés d'API se collent dans Mon compte, sur l'atelier.
@@ -19,7 +20,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Installe ffmpeg av
 node --version 2>/dev/null
 ```
 
-Une version 18 ou plus : c'est bon. Sinon, installe-le comme le fait `/start-hyperbd` (winget sur Windows, Homebrew sur macOS), puis vérifie à nouveau.
+Une version 18 ou plus : c'est bon. Sinon, suis `${CLAUDE_SKILL_DIR}/NODE.md`, posé à côté de cette skill : Node.js s'installe d'office, **sans demander l'accord**, en disant à la personne en une phrase ce qui se passe. Il couvre Windows, macOS et Linux, et le poste d'entreprise qui refuse l'installation. Puis reprends ici.
 
 ## Étape 2 : ffmpeg
 
@@ -39,7 +40,12 @@ Sans accord, continue : tout ce qui se fait dans l'atelier marche quand même ; 
 
 ## Étape 3 : l'atelier
 
-Invoque `video-connect`. Si HyperBD est déjà relié sur cette machine, son accès est repris sans rien demander.
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
+```
+
+- **Ça répond avec un compte** : l'accès existe, le plus souvent celui d'HyperBD, repris sur cette machine. Garde-le **sans rien demander**, et dis-le : à qui il appartient, sur quel atelier (`atelier`), et que c'est l'accès d'HyperBD qui sert si HyperMovie n'en avait pas à lui. Si l'adresse n'est pas `https://app.studio-entremondes.fr`, dis-le aussi (un atelier local d'essai, par exemple). La personne qui veut un autre compte le fera par `/video-connect`. Vérifie les droits du jeton (`token.scopes`) comme à l'étape 3 de `video-connect`.
+- **Ça répond une erreur** : suis les étapes 1 à 3 de la skill `video-connect` (le jeton, son enregistrement, les clés).
 
 ## Étape 4 : le stockage et les clés
 
@@ -55,7 +61,7 @@ Puis, en quelques lignes, le chemin d'un film :
 
 - **la fondation** : `/new-video` (film, série ou teaser), `/video-brief` ;
 - **le récit** : `/video-univers`, `/video-personnages`, `/video-scenario`, ou `/video-adapter` (un album de BD de l'univers) ;
-- **le style** : `/video-da` (le mouvement), `/video-design` (les personnages et les décors) ;
+- **le style** : `/video-da` (le mouvement), `/video-design` (les personnages et les décors, leurs tests de mouvement) ;
 - **les voix et le découpage** : `/video-voix`, `/video-decoupage` ;
 - **l'animatique** : `/video-animatique` (le film entier en images fixes, avant le premier centime d'animation) ;
 - **les plans, le son, le montage** : `/video-plans`, `/video-son`, `/video-montage` ;

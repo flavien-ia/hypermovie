@@ -11,6 +11,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle de ce que tu poses en termes de récit (« j'ai posé trois pistes de prémisse »), jamais en termes de blocs et d'identifiants.
 
 La Toile est un espace partagé : la personne y travaille à la souris pendant

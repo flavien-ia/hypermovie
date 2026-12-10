@@ -1,7 +1,7 @@
 ---
 name: video-status
 description: Fait le point sur un projet vidéo de l'atelier (film, série, teaser) - ses séquences et leur durée, l'échelle de ses plans (écrits, plans-clés, animés, validés), ses sons, ses épisodes sur une série, ce qui est périmé, ce qu'il a coûté au regard de ses plafonds, ses montages figés et leurs retours, son stockage, et ce qui vient ensuite. Utiliser quand la personne dit « /video-status », « où en est le film », « fais le point sur le teaser », « combien ça a coûté », ou avant de reprendre le travail.
-argument-hint: "[projet] [--episode N] (nom d'adresse ou titre ; par défaut le seul projet vidéo, ou on demande)"
+argument-hint: "[projet] [--episode <épisode>] (nom d'adresse ou titre ; par défaut le seul projet vidéo, ou on demande)"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
 
@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne.
 - Un point d'étape se lit d'un coup d'œil : des chiffres, une phrase, pas un tableau de bord.
 - Rien ne se lit en local : tout l'état vient de l'atelier, à chaque fois.
@@ -33,7 +34,7 @@ En cas d'erreur, invoque `video-connect`. Ne poursuis pas sans lien.
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" projects --video
 ```
 
-Un seul projet vidéo : c'est lui. Plusieurs, avec un argument : celui qui correspond. Plusieurs, sans argument : demande lequel. Sur une série, l'épisode nommé, sinon la saison entière :
+Aucun projet vidéo : dis-le, nomme `/new-video`, qui en crée un, et arrête-toi là. Un seul projet vidéo : c'est lui. Plusieurs, avec un argument : celui qui correspond. Plusieurs, sans argument : demande lequel. Sur une série, l'épisode nommé, sinon la saison entière. Un épisode se désigne par son identifiant, que donne la liste des épisodes ; si la personne le nomme par son titre ou son rang, retrouve-le là :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" episodes <projet>
@@ -48,7 +49,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" bilan <projet> [--episode <e
 
 Le film donne les séquences dans l'ordre, leurs plans et leurs sons ; le bilan
 compte l'échelle des plans : **écrits** (un découpage, pas encore d'image),
-**plans-clés** (une image fixe en mouvement), **animés** (une prise), **validés**
+**plans-clés** (une image fixe du plan, pas encore animée), **animés** (une prise), **validés**
 (la prise retenue), les séquences au son validé (cadenassées), les répliques
 sans voix. Pour le détail d'une séquence :
 

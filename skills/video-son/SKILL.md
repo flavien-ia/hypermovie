@@ -81,7 +81,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" lips <planId> --audio voix.w
 Pas de musique du modèle vidéo : la consigne des prises demande « sans
 musique », et seule la voix de la prise se garde (isolée).
 
-## Étape 4 : les niveaux, le cadenas
+## Étape 4 : les niveaux et le cadenas
 
 Mesure les sons posés par `_oreille` (voix entre -24 et -14 LUFS, ambiances
 plus bas, crête sous -1 dBFS). Quand la personne a écouté et approuvé :

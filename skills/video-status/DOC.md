@@ -6,7 +6,7 @@ Reviews a video project in the workshop (film, series or teaser): its sequences 
 
 When you want to know where your film stands, what it has cost, or before getting back to work after a break. You can also say "where is the film at", "review the teaser" or "how much has it cost".
 
-You can name the project when you run it, by its title or by the name in its address. On a series, you can also name an episode with `--episode`; without it, the review covers the whole season.
+You can name the project when you run it, by its title or by the name in its address. On a series, you can also name an episode with `--episode` (by its title or its rank: Claude finds it in the list of episodes); without it, the review covers the whole season.
 
 The whole state comes from the workshop, read again each time: nothing is read on your computer.
 
@@ -14,7 +14,7 @@ The whole state comes from the workshop, read again each time: nothing is read o
 
 1. **Is the workshop answering?** Claude checks that it has access to your workshop. If not, it goes through `/video-connect`, and does not go on without that link.
 
-2. **The project**: if you have only one video project, that is the one. If you have several and named one, it is the one that matches. If you have several and said nothing, Claude asks you which one. On a series, it takes the episode you named, otherwise the whole season.
+2. **The project**: if you have no video project, Claude tells you so, points you to `/new-video`, which creates one, and stops. If you have only one video project, that is the one. If you have several and named one, it is the one that matches. If you have several and said nothing, Claude asks you which one. On a series, it takes the episode you named, otherwise the whole season.
 
 3. **The film and its tally**: Claude reads the sequences in order, their shots and their sounds. It counts the scale of the shots, from least to most advanced:
    - **written**: a shot breakdown, no image yet;

@@ -1,7 +1,7 @@
 ---
 name: video-production
 description: L'orchestrateur d'un film, d'un épisode ou d'un teaser de bout en bout, sur le patron de /bd-album - mode guidé, --auto ou --full-auto, un budget global qui est un plafond, rien de lu en local (tout se recompose du serveur), et quatre signatures de la personne - le plan de production, l'animatique, la première séquence finie, le film relu. Utiliser quand la personne dit « /video-production », « fais le film », « produis l'épisode 3 », « enchaîne tout ».
-argument-hint: "[projet] [--episode N] [--auto | --full-auto] [--budget USD]"
+argument-hint: "[projet] [--episode ID] [--auto | --full-auto] [--budget USD]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), les clés des étapes à faire (OpenAI, ElevenLabs, BytePlus ou fal) ; ffmpeg."
 ---
 
@@ -78,7 +78,7 @@ L'animatique demande les personnages (et leurs variantes) et les décors de
 l'univers, et une voix pour chaque personnage qui parle : `/video-voix` vient
 dès que ces personnages existent.
 
-Sur une série, `--episode N` produit l'épisode N (la bible et les arcs restent
+Sur une série, `--episode <episodeId>` produit cet épisode (la bible et les arcs restent
 ceux de la saison).
 
 ## Les quatre signatures

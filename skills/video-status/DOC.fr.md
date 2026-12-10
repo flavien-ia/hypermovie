@@ -6,7 +6,7 @@ Fait le point sur un projet vidéo de l'atelier (film, série ou teaser) : ses s
 
 Quand tu veux savoir où en est ton film, ce qu'il a coûté, ou avant de reprendre le travail après une pause. Tu peux aussi dire « où en est le film », « fais le point sur le teaser » ou « combien ça a coûté ».
 
-Tu peux nommer le projet en la lançant, par son titre ou par le nom qui figure dans son adresse. Sur une série, tu peux aussi nommer un épisode avec `--episode` ; sans lui, le point porte sur la saison entière.
+Tu peux nommer le projet en la lançant, par son titre ou par le nom qui figure dans son adresse. Sur une série, tu peux aussi nommer un épisode avec `--episode` (par son titre ou son rang : Claude le retrouve dans la liste des épisodes) ; sans lui, le point porte sur la saison entière.
 
 Tout l'état vient de l'atelier, relu à chaque fois : rien n'est lu sur ton ordinateur.
 
@@ -14,7 +14,7 @@ Tout l'état vient de l'atelier, relu à chaque fois : rien n'est lu sur ton ord
 
 1. **L'atelier répond-il ?** Claude vérifie qu'il a accès à ton atelier. Sinon, il passe par `/video-connect`, et ne poursuit pas sans ce lien.
 
-2. **Le projet** : si tu n'as qu'un projet vidéo, c'est lui. Si tu en as plusieurs et que tu en as nommé un, c'est celui qui correspond. Si tu en as plusieurs sans rien préciser, Claude te demande lequel. Sur une série, il prend l'épisode nommé, sinon la saison entière.
+2. **Le projet** : si tu n'as aucun projet vidéo, Claude te le dit, te renvoie vers `/new-video` qui en crée un, et s'arrête. Si tu n'as qu'un projet vidéo, c'est lui. Si tu en as plusieurs et que tu en as nommé un, c'est celui qui correspond. Si tu en as plusieurs sans rien préciser, Claude te demande lequel. Sur une série, il prend l'épisode nommé, sinon la saison entière.
 
 3. **Le film et son bilan** : Claude lit les séquences dans l'ordre, leurs plans et leurs sons. Il compte l'échelle des plans, du moins avancé au plus avancé :
    - **écrits** : un découpage, pas encore d'image ;

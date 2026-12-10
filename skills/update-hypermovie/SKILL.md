@@ -31,8 +31,8 @@ Lis le JSON :
 
 - `offline: true` : « Je n'arrive pas à joindre l'atelier pour l'instant, réessaie un peu plus tard. » **STOP.**
 - `nonPubliee: true` : aucune version d'HyperMovie n'est encore publiée sur l'atelier ; celle que la personne a est la plus récente qu'elle puisse avoir. **STOP.**
-- `mode: "marketplace"` : la mise à jour appartient à Claude Code. Donne les deux versions, puis la commande de `commandeNative` (`/plugin marketplace update <nom de la marketplace>`), en précisant qu'elle se tape dans Claude Code. **STOP** (rien à télécharger).
-- `updateAvailable: false` : « Ton plugin est déjà à jour (version `localVersion`). » **STOP.**
+- `updateAvailable: false` : « Ton plugin est déjà à jour (version `localVersion`). » **STOP.** Cela vaut aussi pour un plugin suivi par Claude Code : à jour, il ne reçoit pas de commande.
+- `updateAvailable: true` et `mode: "marketplace"` : la mise à jour appartient à Claude Code. Donne les deux versions, puis la commande de `commandeNative` (`/plugin marketplace update <nom de la marketplace>`), en précisant qu'elle se tape dans Claude Code. **STOP** (rien à télécharger).
 - `updateAvailable: true` et `mode: "manuel"` : annonce « Une nouvelle version est disponible : `publishedVersion` (tu as la `localVersion`). Je la télécharge et je l'installe ? » Attends le oui.
 
 ## Étape 2 : télécharger

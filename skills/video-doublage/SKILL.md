@@ -90,7 +90,7 @@ La prise aux lèvres refaites devient la prise du plan dans cette langue ; la
 source ne bouge pas. Le panneau Son de l'atelier fait la même chose, plan par
 plan.
 
-## Étape 4 : juger, regarder
+## Étape 4 : juger et regarder
 
 Par `_juge` : `doublage` (texte, durée, lèvres, adaptation) et `sous-titres`.
 La version doublée se regarde dans l'Aperçu (« Doublée : … ») ; un lien de

@@ -1,7 +1,7 @@
 ---
 name: video-audit
 description: Relit un film ou un épisode avant sa sortie - le contrôle mécanique (video-lint) et le bilan (plans encore écrits, fixes ou non validés), ce qui est périmé (un ingrédient a changé depuis la génération) avec son devis de reprise, la continuité plan à plan (images voisines jugées en aveugle), le son (niveaux, lisibilité des sous-titres), les retours des relecteurs, et le stockage. Ne dépense rien et rend un rapport priorisé ; les reprises viennent après, sur devis. Utiliser quand la personne dit « /video-audit », « relis le film », « qu'est-ce qui cloche », « avant de figer ».
-argument-hint: "[projet] [--episode N]"
+argument-hint: "[projet] [--episode ID]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) ; ffmpeg pour regarder les prises."
 ---
 
@@ -55,7 +55,7 @@ Les niveaux par `_oreille`, la lisibilité des sous-titres (17 signes par
 seconde au plus) par le juge `sous-titres` pour chaque langue, et le doublage
 par le juge `doublage` là où il existe.
 
-## Lot 5 : les retours, le stockage
+## Lot 5 : les retours et le stockage
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" feedback <projet>

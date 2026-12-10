@@ -36,7 +36,7 @@ Tu peux tout donner en la lançant, ou rien : Claude ne te demande que ce qui ma
 
    Tout se change ensuite dans les réglages du film.
 
-6. **La création** : Claude crée le projet dans l'atelier et te donne son adresse. Sur une série, les épisodes s'ajoutent avec le scénario (`/video-scenario` écrit leurs fiches), ou un à un.
+6. **La création** : Claude crée le projet dans l'atelier et te donne son adresse. Si la création échoue, il te dit l'erreur et s'arrête : il ne réessaie pas, pour ne jamais créer deux projets d'une même demande. Si le tuto est actif, Claude te dit à quelle étape du parcours tu en es ; l'étape se coche d'elle-même quand le projet existe. Sur une série, les épisodes s'ajoutent avec le scénario (`/video-scenario` écrit leurs fiches), ou un à un.
 
 7. **La suite** : Claude te l'annonce. D'abord `/video-brief` (ce qu'on raconte, à qui, et ce que ça coûtera), puis le récit, avec `/video-scenario`, ou `/video-adapter` pour partir d'un album de l'univers. Pour un montage fait ailleurs, c'est `/video-importer`. Pour être guidé pas à pas, `/tuto-hypermovie`.
 

@@ -12,13 +12,13 @@ If HyperBD is already linked to the workshop on the same computer, its access is
 
 Claude shows progress as a short checklist: the machine, the workshop, the storage, what comes next.
 
-1. **Node.js**: Claude checks that Node.js is on your computer, in version 18 or later. If it is missing, it installs it (through winget on Windows, through Homebrew on macOS), then checks again.
+1. **Node.js**: Claude checks that Node.js is on your computer, in version 18 or later. If it is missing, it installs it straight away, without asking for your agreement, and tells you what it is doing (through winget on Windows, through Homebrew or the official installer on macOS); on Linux, it gives you the command to run yourself, since it asks for your password. If your computer refuses the installation (a company computer, for example), Claude does not insist and gives you the message to send to your IT team.
 
 2. **ffmpeg**: HyperMovie uses it to look at the takes (the rushes), measure the sounds and render a film on your computer. If it is missing, Claude tells you what it is for and asks for your agreement before installing anything. With your agreement, it installs it through winget on Windows, through Homebrew on macOS, or through your system's package manager on Linux.
 
    Without your agreement, you carry on: everything done in the workshop still works. Claude will simply look at the takes less well, and the master will be rendered in the workshop.
 
-3. **The workshop**: Claude links Claude Code to your workshop, as `/video-connect` does. If HyperBD is already linked on this computer, its access is reused without asking you anything. Otherwise, you create an access token in the workshop and paste it into the conversation: it is the only secret that is pasted there.
+3. **The workshop**: Claude links Claude Code to your workshop, as `/video-connect` does. If HyperBD is already linked on this computer, its access is reused without asking you anything, and Claude tells you so (which account it belongs to, on which workshop); to link another account, use `/video-connect`. Otherwise, you create an access token in the workshop, with its three rights (Read, Write, Generate), and paste it into the conversation: it is the only secret that is pasted there, and it stays in the conversation history, which is why a token created just for Claude Code is best.
 
 4. **The storage and the keys**: a film's files (takes, images, sounds) are stored on your Cloudflare R2 storage. If it is missing, Claude explains it in one sentence and sends you to "Mon compte" (My account), in the workshop. It also tells you, in one line per key, what the others open:
    - **OpenAI**: the key frames and the translations;
@@ -31,7 +31,7 @@ Claude shows progress as a short checklist: the machine, the workshop, the stora
 5. **What comes next**: Claude offers to guide you through your first film, telling you what to do in Claude Code and what to go and look at in the workshop. If you say yes, the tutorial mode is switched on (that is `/tuto-hypermovie`). Then it shows you, in a few lines, the path of a film:
    - the foundation: `/new-video` (film, series or teaser), `/video-brief`;
    - the story: `/video-univers`, `/video-personnages`, `/video-scenario`, or `/video-adapter` to start from a comic album of the world;
-   - the style: `/video-da` (the movement), `/video-design` (the characters and the settings);
+   - the style: `/video-da` (the movement), `/video-design` (the characters and the settings, their movement tests);
    - the voices and the shot breakdown: `/video-voix`, `/video-decoupage`;
    - the animatic: `/video-animatique`, the whole film in still images, before the first cent of animation;
    - the shots, the sound, the edit: `/video-plans`, `/video-son`, `/video-montage`;
