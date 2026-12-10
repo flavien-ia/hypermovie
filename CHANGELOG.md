@@ -3,7 +3,7 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
-## À venir
+## 0.5.0 (2026-12-10)
 
 ### Nouveautés
 - **Tes voix ElevenLabs dans le film** : `/video-voix` branche une voix de ton propre compte ElevenLabs sur un personnage, en plus des voix créées en les décrivant ou depuis un fichier.
