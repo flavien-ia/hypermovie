@@ -21,6 +21,8 @@ Les outils que le harnais touche, le droit qu'il se donne sur chacun et par où 
 
 | Outil | Droit | Voie | Accès | Item du coffre | Hôtes gardés | Commandes gardées |
 |---|---|---|---|---|---|---|
+| github | lecture | api | compte | - | - | update-hypermovie.mjs |
+| studio-entremondes | ecriture | api | compte | - | app.studio-entremondes.fr, *.r2.cloudflarestorage.com | studio.mjs, video-lint.mjs, conformer.mjs, oreille.mjs, rushes.mjs |
 
 ## Interdits
 
@@ -28,3 +30,8 @@ Ce que le harnais ne fait jamais, même si un accès le permettait. Chaque ligne
 
 | Interdit | Hook | Cible | Motif | Réponse |
 |---|---|---|---|---|
+| Retirer un épisode du projet | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sdrop-episode\b` | demander |
+| Retirer une séquence du film | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sdrop-sequence\b` | demander |
+| Retirer un plan du film | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sdrop-plan\b` | demander |
+| Envoyer le jeton à une autre adresse que l'atelier | guard-forbidden | commande | `\bnode\b[^;&\|\n]*studio\.mjs[^;&\|\n]*\s--url[= ]+(?!https://app\.studio-entremondes\.fr(?:[/\s"']\|$))` | demander |
+| Toucher au fichier d'accès à l'atelier sans passer par la connexion | guard-forbidden | chemin | `\.hypermovie[\\/]+acces\.json` | demander |

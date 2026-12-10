@@ -27,7 +27,9 @@ ok(plugin.version === marche.plugins[0].version, "versions en phase", `${plugin.
 const readme = lire(join(RACINE, "README.md"));
 ok(readme.includes(`**Version ${plugin.version}.**`), "le README annonce la version du manifeste", plugin.version);
 const changelog = lire(join(RACINE, "CHANGELOG.md"));
-const derniereEntree = /^## v(\S+)/m.exec(changelog)?.[1];
+// Le titre d'une entrée est celui que l'export écrit : « ## 0.5.0 (2026-12-10) ». Une section
+// « À venir » peut la précéder : elle n'a pas de numéro, l'export la remplace par la version.
+const derniereEntree = /^## (\d+\.\d+\.\d+)(?:\s|$)/m.exec(changelog)?.[1];
 ok(derniereEntree === plugin.version, "la dernière entrée du CHANGELOG est celle de la version", derniereEntree ?? "aucune");
 for (const f of ["LICENSE", "SECURITY.md", "CHANGELOG.md", "socle.json"]) ok(existsSync(join(RACINE, f)), `${f} présent`);
 ok(
@@ -260,11 +262,35 @@ if (!existsSync(join(dossierBd, ".claude-plugin", "plugin.json"))) {
   }
 }
 
+// ── La clé de publication embarquée est celle que publie SECURITY.md ───────
+// /update-hypermovie vérifie la signature de chaque archive contre ce fichier, tel que la
+// version installée le porte : une clé qui dériverait de celle de SECURITY.md ferait
+// refuser toutes les mises à jour, ou en accepter d'une clé que personne n'a annoncée.
+{
+  const fSignataires = join(RACINE, "scripts/update/allowed_signers");
+  ok(existsSync(fSignataires), "la clé publique de publication est dans le dépôt", "scripts/update/allowed_signers");
+  if (existsSync(fSignataires)) {
+    const securite = readFileSync(join(RACINE, "SECURITY.md"), "utf8");
+    const publiee = /^ssh-ed25519 (AAAA[0-9A-Za-z+/=]+) hypervibe-release-signing\r?$/m.exec(securite)?.[1] ?? null;
+    const lignes = readFileSync(fSignataires, "utf8")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith("#"));
+    const m = lignes.length === 1 ? /^hypermovie-release namespaces="file" ssh-ed25519 (AAAA[0-9A-Za-z+/=]+)(?: \S+)?$/.exec(lignes[0]) : null;
+    ok(m !== null, "allowed_signers : une seule clé, principal hypermovie-release, espace « file »", lignes.join(" | ").slice(0, 160));
+    ok(publiee !== null && m?.[1] === publiee, "la clé embarquée est celle de SECURITY.md", publiee ? "" : "aucune clé ssh-ed25519 dans SECURITY.md");
+    // Le principal et l'espace que lit le code sont ceux du fichier.
+    const sig = readFileSync(join(RACINE, "scripts/update/signature.mjs"), "utf8");
+    ok(/PRINCIPAL = "hypermovie-release"/.test(sig) && /ESPACE = "file"/.test(sig), "signature.mjs vérifie le principal et l'espace du fichier");
+  }
+}
+
 // ── La mise à jour : ce qu'elle promet selon l'endroit où vit le plugin ────
-// Une vraie installation, dans des dossiers jetables (scripts/update/recette-place.mjs).
+// Une vraie installation, dans des dossiers jetables (scripts/update/recette-place.mjs),
+// signature comprise : une clé jetable signe, une archive modifiée est refusée.
 const recettePlace = spawnSync(process.execPath, [join(RACINE, "scripts/update/recette-place.mjs")], { encoding: "utf8" });
 if (recettePlace.status !== 0) console.log(recettePlace.stdout + recettePlace.stderr);
-ok(recettePlace.status === 0, "la mise à jour ne promet une sauvegarde que là où elle dure");
+ok(recettePlace.status === 0, "la mise à jour ne promet une sauvegarde que là où elle dure, et n'installe que ce qui est signé");
 
 console.log(`\n${echecs === 0 ? "STATIQUE : tout tient." : `STATIQUE : ${echecs} échec(s).`}`);
 process.exitCode = echecs ? 1 : 0;

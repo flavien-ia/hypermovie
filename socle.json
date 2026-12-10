@@ -25,6 +25,9 @@
     { "fichier": "skills/_toile/SKILL.md", "pourquoi": "la même Toile, avec des budgets en secondes" },
     { "fichier": "templates/refus.md", "pourquoi": "les refus des modèles vidéo et des voix" },
     { "fichier": "scripts/update/update-hypermovie.mjs", "pourquoi": "la mise à jour vérifiée, à l'identique" },
-    { "fichier": "scripts/empaqueter.mjs", "pourquoi": "l'archive, à l'identique" }
+    { "fichier": "scripts/empaqueter.mjs", "pourquoi": "l'archive, à l'identique" },
+    { "fichier": "scripts/update/signature.mjs", "pourquoi": "la vérification de la signature d'une archive, à l'identique" },
+    { "fichier": "scripts/update/recette-place.mjs", "pourquoi": "la recette de la mise à jour, aux adresses d'HyperMovie" },
+    { "fichier": "scripts/publication/signer.mjs", "pourquoi": "les scripts de publication (signature, portages, release, atelier, contrôle), aux adresses d'HyperMovie" }
   ]
 }

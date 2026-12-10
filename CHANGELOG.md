@@ -3,7 +3,26 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
-## v0.4.0 (11 octobre 2026)
+## À venir
+
+### Nouveautés
+- **Tes voix ElevenLabs dans le film** : `/video-voix` branche une voix de ton propre compte ElevenLabs sur un personnage, en plus des voix créées en les décrivant ou depuis un fichier.
+- **Relire une voix** : la voix d'un personnage se relit telle que l'atelier la tient, avec son effet et son jeu.
+- **Les effets de voix** : six curseurs règlent l'effet d'une voix, un effet s'écoute gratuitement avant de le garder, et un réglage se range en préréglage pour resservir.
+- **La corbeille des voix** : une voix retirée va à la corbeille et se restaure.
+- **Un garde-fou** : avant de retirer un épisode, une séquence ou un plan, d'envoyer ton jeton à une autre adresse que l'atelier, ou de toucher à la main au fichier d'accès, Claude te demande ton accord. Tout le reste passe sans question.
+- **Une page de documentation par commande**, en français et en anglais.
+
+### Améliorations
+- **La mise à jour vérifie ce qu'elle installe.** `/update-hypermovie` n'installe qu'une archive signée par la clé de publication et dont l'empreinte est confirmée par la release GitHub de sa version. Sinon elle refuse, et dit quoi faire.
+- `/update-hypermovie` ne promet la sauvegarde de l'ancienne version que là où elle dure : sous Claude Desktop, qui efface les dossiers qu'il ne connaît pas, elle le dit.
+- Changer la voix d'un personnage n'efface plus son effet ni son jeu quand tu ne les redonnes pas.
+- Le plugin dit ce qu'il touche : son manifest nomme l'atelier et GitHub, avec le droit qu'il se donne sur chacun.
+
+### Corrections
+- Le téléchargement de la mise à jour présente le jeton du harnais : sans lui, l'atelier refusait l'archive aux comptes qui ont HyperMovie.
+
+## 0.4.0 (2026-10-11)
 
 ### Nouveautés
 - **Le prompt d'univers** : `/video-univers` lit et écrit les lois du monde (l'onglet « Prompt » de l'univers), écrites comme une consigne à donner à une IA.
@@ -16,12 +35,12 @@ pas pour ceux qui le développent.
 - `/video-univers` explique les variantes : un lieu vu sous plusieurs angles est un décor à plusieurs variantes, un objet récurrent est un décor, et les images vivent dans les variantes.
 - La connexion dit sur quel atelier on travaille : un accès repris d'HyperBD qui vise un atelier local se voit, et se remplace par l'atelier en ligne. Les clés disent tout ce qu'elles ouvrent, et les soldes chez les fournisseurs se lisent.
 
-## v0.3.1 (11 octobre 2026)
+## 0.3.1 (2026-10-11)
 
 ### Nouveautés
 - **L'archive complète d'un film** : `studio.mjs archive <projet> [--out film.zip]` range tout le projet (séquences, plans, prises, voix, répliques, montages) et tous ses fichiers, avec son univers, dans un .zip sur votre machine. La même archive que « Exporter le projet » dans l'atelier, qui s'y remet par « Importer un projet », en projet neuf.
 
-## v0.3.0 (7 octobre 2026)
+## 0.3.0 (2026-10-07)
 
 ### Nouveautés
 - **Toute la chaîne d'un film**, du brief au master doublé : `/video-brief`, `/video-univers`, `/video-personnages`, `/video-scenario`, `/video-adapter`, `/video-da`, `/video-design`, `/video-decoupage`, `/video-son`, `/video-montage`, `/video-audit`, `/video-master`, `/video-doublage`.
@@ -45,14 +64,14 @@ pas pour ceux qui le développent.
 - Le cœur partagé avec HyperBD est déclaré (`socle.json`) et comparé à chaque vérification.
 - `scripts/verifier.mjs` contrôle aussi que chaque commande citée existe, et que l'aide du client dit tout ce qu'il fait.
 
-## v0.2.0 (6 octobre 2026)
+## 0.2.0 (2026-10-06)
 
 ### Nouveautés
 - **Les voix** : le casting vocal des personnages (trois voix décrites, la personne choisit à l'écoute), rangées dans l'univers ; le lexique de prononciation.
 - **L'animatique** : le découpage écrit plan par plan, les répliques dites et posées, les plans-clés dessinés avec les personnages et les décors de l'univers.
 - **Les plans animés** : Seedance 2.5 par défaut, MiniMax H3 Max en secours, la réplique en référence pour un plan parlé.
 
-## v0.1.0 (6 octobre 2026)
+## 0.1.0 (2026-10-06)
 
 ### Nouveautés
 - **Importer un montage** fait ailleurs (le manifeste `hypermovie-montage/1` et ses fichiers) et le rejouer dans l'atelier.

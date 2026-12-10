@@ -84,6 +84,20 @@ Format `hypermovie-montage/1`, un fichier `*.hypermovie.json` posé dans le doss
 
 Le schéma de référence est celui de l'atelier (`src/lib/video-montage.ts` d'app-studio-entremondes) : l'import est refusé s'il ne le suit pas.
 
+## Sécurité
+
+Ce que le plugin touche, ce qu'il ne fait jamais, et comment vérifier qu'une
+archive est bien celle qui a été publiée : [SECURITY.md](SECURITY.md). Les
+versions sont dans [CHANGELOG.md](CHANGELOG.md).
+
+Un garde-fou regarde chaque commande et chaque écriture de fichier de Claude
+avant qu'elle parte. Il ne pose une question que devant trois gestes : retirer
+un épisode, une séquence ou un plan, envoyer le jeton à une autre adresse que
+l'atelier officiel, toucher à la main au fichier d'accès à l'atelier. Tout le
+reste passe sans rien demander. Ces interdits, et les outils que le plugin
+touche avec le droit qu'il se donne sur chacun, sont écrits dans
+[MANIFEST.md](MANIFEST.md).
+
 ## Avant chaque version
 
 ```bash
