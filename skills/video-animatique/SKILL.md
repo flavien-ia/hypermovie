@@ -14,6 +14,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - Montre l'avancement en courte liste à cocher : le découpage, les répliques, les plans-clés, le point.
 - **Rien de payant sans un oui.** Avant de faire dire les répliques et avant de dessiner les plans-clés, annonce le nombre et le coût estimé, et attends l'accord.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Ce qu'on fait
 
 L'échelle d'un plan : **écrit** (une place, une durée, son découpage), **plan-clé** (une image validée), **animé** (une prise validée), **son** (ses répliques dites et posées). L'animatique, c'est la séquence entière au niveau plan-clé, avec ses voix : on la regarde, on la corrige, et seulement ensuite on anime (`/video-plans`). C'est là que se gagnent le rythme et le coût.

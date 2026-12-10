@@ -16,6 +16,11 @@ Un personnage de BD tient sur une case ; un personnage de film doit tenir
 quand il se retourne. Les références d'un film couvrent les angles et le
 mouvement.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 1 : les planches multi-vues
 
 Pour chaque personnage qui joue : une planche face, profil, dos, trois quarts,

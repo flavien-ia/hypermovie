@@ -17,6 +17,11 @@ C'est la création arborescente outillée : une œuvre-univers, plusieurs
 œuvres-objets. Le film et l'album partagent l'univers (personnages, décors,
 styles, voix).
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 0 : le film, l'album
 
 ```bash

@@ -19,6 +19,11 @@ de l'atelier, qui les affiche aussi dans son Guide quand un projet vidéo est
 ouvert. Les deux disent donc la même chose, au même moment, parce qu'ils lisent
 le même état. Le chemin, raconté : `${CLAUDE_SKILL_DIR}/../../templates/tuto.md`.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 0 : l'atelier répond ?
 
 ```bash

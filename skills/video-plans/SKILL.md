@@ -14,6 +14,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - Montre l'avancement en courte liste à cocher, un plan par ligne (écrit, plan-clé, en cours, animé).
 - **Une prise coûte cher.** Annonce le budget (plan par plan et le total) et attends un oui explicite avant chaque lot. Ne relance jamais une prise ratée sans le dire.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Les leçons du banc d'essai
 
 - **Seedance 2.5** (par BytePlus) donne les meilleures prises, et c'est le seul qui redit une réplique en référence, lèvres comprises. Il refuse les visages trop réalistes : un refus se contourne par un plan-clé plus dessiné, pas en insistant.

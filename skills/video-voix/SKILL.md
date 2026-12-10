@@ -14,6 +14,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - **C'est la personne qui choisit une voix, à l'écoute.** Tu proposes, tu fais écouter, tu ne gardes ni ne retiens rien sans son choix explicite.
 - Montre l'avancement en courte liste à cocher, un personnage par ligne.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Les règles du studio
 
 - **Des voix à nous.** Jamais une voix de bibliothèque, jamais le clone d'une personne réelle. Une voix se crée en la décrivant, depuis un fichier dont la personne a les droits (sa propre création, par exemple une voix déjà conçue pour le projet), ou en branchant une voix de son propre compte ElevenLabs (règle des projets du studio : jamais une voix de bibliothèque).

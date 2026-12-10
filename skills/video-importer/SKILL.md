@@ -15,6 +15,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 Un montage, c'est une liste de plans (chacun sa durée en images, sa source, ses fondus) et de sons posés dessus (chacun sa piste, son instant, ses effets). Le manifeste le décrit ; ses fichiers sont désignés par leur chemin **relatif** au dossier du manifeste. L'atelier le rejoue tel quel, sans rien rendre.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 0 : l'atelier répond ?
 
 ```bash
