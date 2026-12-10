@@ -6,6 +6,7 @@
     "name": "Flavien Chervet"
   },
   "homepage": "https://app.studio-entremondes.fr/documentation/hypermovie",
+  "repository": "https://github.com/flavien-ia/hypermovie",
   "license": "Apache-2.0",
   "keywords": [
     "claude-code",
