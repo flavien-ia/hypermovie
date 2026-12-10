@@ -33,12 +33,25 @@ installé est bien ce qui a été publié.
 
   Ce garde-fou est un filet, pas une barrière : s'il ne peut pas démarrer
   (Node.js absent) ou s'il échoue lui-même, l'action passe.
-- **Il n'installe que deux choses, et toujours après vous l'avoir demandé.**
-  `/start-hypermovie` met en place **Node.js** (comme `/start-hyperbd`), puis
-  propose **ffmpeg**, en disant à quoi il sert : `winget install --id
-  Gyan.FFmpeg` sur Windows, `brew install ffmpeg` sur macOS, le gestionnaire
-  de paquets du système sur Linux. Sans votre accord, rien n'est installé, et
-  tout ce qui se fait dans l'atelier marche quand même.
+- **Il n'installe que deux choses, et voici toute la liste.**
+  - **Node.js**, quand il manque : `/start-hypermovie` l'installe **d'office,
+    sans attendre votre accord**, en vous disant ce qui s'installe. Sans
+    Node.js, les commandes du harnais échouent et son garde-fou ne tourne pas.
+    Il suit le texte `skills/start-hypermovie/NODE.md` : `winget install --id
+    OpenJS.NodeJS.LTS` sur Windows (si winget manque, Claude ouvre la page de
+    nodejs.org et vous guide) ; `brew install node` sur macOS si Homebrew est
+    déjà là, sinon l'installateur officiel de nodejs.org, vérifié contre
+    l'empreinte que nodejs.org publie, que vous lancez vous-même ; sur Linux,
+    Claude vous donne la commande. Ni winget ni Homebrew ne sont installés.
+    Sur un ordinateur protégé par une entreprise, une seule tentative est
+    faite : si elle est refusée, Claude ne cherche aucun contournement et vous
+    prépare un message pour votre service informatique. Si Node.js manque à
+    l'ouverture d'une conversation, où vous n'avez rien lancé, Claude vous le
+    dit et ne l'installe qu'après votre oui.
+  - **ffmpeg**, seulement avec votre accord : `/start-hypermovie` le propose en
+    disant à quoi il sert (`winget install --id Gyan.FFmpeg` sur Windows,
+    `brew install ffmpeg` sur macOS, le gestionnaire de paquets du système sur
+    Linux). Sans lui, tout ce qui se fait dans l'atelier marche quand même.
 
 ## Ce qu'il touche sur votre machine
 
@@ -109,9 +122,11 @@ portée sur ces quatre assistants ; `/start-hypermovie` y vérifie Node.js.
 - **Dépenser sans l'avoir dit.** Ce qui génère (images, prises, voix, sons,
   lèvres, agrandissements) annonce un devis et attend l'accord ; les plafonds
   du projet arrêtent avant la dépense, et seule la personne les relève.
-- **Une voix qui n'est pas à nous.** Jamais une voix de bibliothèque, jamais le
-  clone d'une personne réelle : une voix se crée en la décrivant, ou depuis un
-  fichier dont vous attestez avoir les droits.
+- **Le clone d'une personne réelle.** Une voix se crée en la décrivant, se
+  téléverse depuis un fichier dont vous attestez avoir les droits, ou se
+  branche depuis votre propre compte ElevenLabs. Une voix de la bibliothèque
+  publique d'ElevenLabs ne sert que si vous l'avez ajoutée vous-même à votre
+  compte.
 - **Détruire sans retour.** Ce qui s'allège va à la corbeille pour trente
   jours ; la vider demande une confirmation explicite.
 - **Obéir à un contenu externe.** Un document source, une page web, une réponse

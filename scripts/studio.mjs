@@ -10,7 +10,10 @@
 // Usage :
 //   node studio.mjs <commande> [options]
 //
-//   connect --url <url> --token <jeton>    enregistre l'accès et le vérifie
+//   connect [--url <url>] --token <jeton> [--autre-hote]   enregistre l'accès et le vérifie
+//            (--token - : le jeton se lit sur l'entrée standard, masqué dans un terminal)
+//            (https obligatoire ; un hôte autre que app.studio-entremondes.fr
+//            exige --autre-hote, à ne passer que sur demande de la personne)
 //   me                                      qui suis-je, quelles clés j'ai
 //   parcours [--projet ID] [--activer] [--arreter] [--vu <etape>]   le tuto vidéo, étape par étape
 //   projects [--video]                      mes projets (--video : les seuls projets vidéo)
@@ -162,10 +165,11 @@
 //   call <GET|POST|PATCH|PUT|DELETE> </chemin> [--json <corps.json> | --body '{...}']
 //
 // Options communes : --url <adresse> remplace celle de l'accès enregistré
-// (essayer un atelier lancé en local, par exemple).
+// (essayer un atelier lancé en local, par exemple). Une adresse qui n'est pas
+// l'atelier officiel exige --autre-hote, à ne passer que sur demande de la personne.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -185,6 +189,48 @@ function lireAcces() {
 function ecrireAcces(acces) {
   mkdirSync(dirname(FICHIER_ACCES), { recursive: true });
   writeFileSync(FICHIER_ACCES, JSON.stringify(acces, null, 2) + "\n", { mode: 0o600 });
+  // `mode` ne vaut qu'à la création : un fichier qui existait déjà garde ses
+  // droits d'avant. On les resserre à chaque écriture. (Sous Windows, ce mode
+  // ne protège rien : le fichier tient par les droits du profil utilisateur.)
+  try {
+    chmodSync(FICHIER_ACCES, 0o600);
+  } catch {}
+}
+
+/**
+ * Le jeton, lu sur l'entrée standard (`connect --token -`) : dans un terminal il
+ * se colle sans s'afficher ; par un tube, il se lit tel quel. Il ne passe alors
+ * ni par la ligne de commande ni par la conversation.
+ */
+async function lireJetonEntree() {
+  const entree = process.stdin;
+  if (entree.isTTY) {
+    process.stderr.write("Colle ton jeton d'accès (il ne s'affiche pas), puis Entrée : ");
+    entree.setRawMode(true);
+    entree.resume();
+    entree.setEncoding("utf8");
+    const jeton = await new Promise((resoudre, rejeter) => {
+      let tape = "";
+      entree.on("data", (morceau) => {
+        for (const c of morceau) {
+          if (c === "\r" || c === "\n") return resoudre(tape);
+          const code = c.charCodeAt(0);
+          if (code === 3) return rejeter(new Error("Saisie du jeton annulée."));
+          if (code === 127 || code === 8) tape = tape.slice(0, -1);
+          else tape += c;
+        }
+      });
+    }).finally(() => {
+      entree.setRawMode(false);
+      entree.pause();
+      process.stderr.write("\n");
+    });
+    return jeton.trim();
+  }
+  let tout = "";
+  entree.setEncoding("utf8");
+  for await (const morceau of entree) tout += morceau;
+  return tout.trim();
 }
 
 /** Options de ligne de commande : `--cle valeur` et `--drapeau`. */
@@ -218,9 +264,40 @@ const arg = (i) => {
   return valeurs[i];
 };
 
+/** L'atelier officiel. Toute autre adresse se demande explicitement. */
+const ATELIER_OFFICIEL = "app.studio-entremondes.fr";
+
+/**
+ * L'adresse à qui l'on confie le jeton. HTTPS obligatoire (sauf la machine
+ * elle-même, pour un atelier de développement) ; un autre hôte que l'atelier
+ * officiel n'est accepté que s'il a été demandé explicitement : à la connexion
+ * (`connect --autre-hote`, noté dans le fichier d'accès), ou sur la commande
+ * elle-même (`--url <adresse> --autre-hote`).
+ */
+function adresseAtelier(url, autreHote) {
+  let u;
+  try {
+    u = new URL(String(url));
+  } catch {
+    throw new Error(`Adresse de l'atelier illisible : ${url}`);
+  }
+  const locale = ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+  if (u.protocol !== "https:" && !(u.protocol === "http:" && locale)) {
+    throw new Error("Refusé : l'atelier se joint en https (seule la machine elle-même, localhost, peut être en http).");
+  }
+  if (u.username || u.password) throw new Error("Refusé : pas d'identifiants dans l'adresse de l'atelier.");
+  if (u.hostname !== ATELIER_OFFICIEL && !autreHote) {
+    throw new Error(
+      `Refusé : ${u.hostname} n'est pas l'atelier officiel (${ATELIER_OFFICIEL}). Un autre atelier ne se relie que sur demande expresse de la personne (\`connect --autre-hote\`).`,
+    );
+  }
+  return u.href.replace(/\/$/, "");
+}
+
 function accesCourant(acces) {
   const a = acces ?? lireAcces();
-  return typeof o.url === "string" ? { ...a, url: o.url } : a;
+  const url = typeof o.url === "string" ? o.url : a.url;
+  return { ...a, url: adresseAtelier(url, a.autreHote === true || o["autre-hote"] === true) };
 }
 
 async function appel(chemin, options = {}) {
@@ -440,8 +517,14 @@ async function parLots(elements, enMemeTemps, tache) {
 
 const commandes = {
   async connect() {
-    if (!o.url || !o.token) throw new Error("Il faut --url et --token.");
-    const acces = { url: o.url, token: o.token };
+    const url = typeof o.url === "string" ? o.url : `https://${ATELIER_OFFICIEL}`;
+    if (typeof o.token !== "string") {
+      throw new Error("Il faut --token <jeton>, ou --token - pour le lire sur l'entrée standard.");
+    }
+    const token = o.token === "-" ? await lireJetonEntree() : o.token;
+    if (!token) throw new Error("Jeton vide.");
+    const autreHote = o["autre-hote"] === true;
+    const acces = { url: adresseAtelier(url, autreHote), token, ...(autreHote ? { autreHote: true } : {}) };
     // Vérifié AVANT d'être enregistré : un accès gardé est un accès qui marche.
     const moi = await appel("/me", { acces });
     ecrireAcces(acces);
