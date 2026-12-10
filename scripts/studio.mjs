@@ -27,7 +27,7 @@
 //                                           importer un montage et ses fichiers
 //   drop-sequence <id>                      mettre une séquence à la corbeille
 //   restore-sequence <id>                   la rendre (trente jours)
-//   new-sequence <projet> --title T [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25]
+//   new-sequence <projet> --title T [--scene ID] [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25]
 //   rename-sequence <id> --title T
 //
 //   La bande (un plan = une place, une durée, son découpage) :
@@ -656,10 +656,10 @@ const commandes = {
 
   async "new-sequence"() {
     const projet = arg(0);
-    if (!projet) throw new Error("new-sequence <projet> --title <titre> [--format 16:9] [--fps 24].");
+    if (!projet) throw new Error("new-sequence <projet> --title <titre> [--scene <sceneId>] [--format 16:9] [--fps 24].");
     return appel(`/projects/${projet}/video`, {
       method: "POST",
-      body: { titre: exiger("title"), ...champs({ format: ["format"], fps: ["ips", "nombre"] }) },
+      body: { titre: exiger("title"), ...champs({ scene: ["sceneId"], format: ["format"], fps: ["ips", "nombre"] }) },
     });
   },
   "rename-sequence": () =>
@@ -1264,7 +1264,7 @@ const commandes = {
     return appel(`/projects/${arg(0)}/video/stockage/corbeille`, { method: "POST", body: { vider: true } });
   },
   albums: () => appel(`/projects/${arg(0)}/video/adaptation`),
-  /** Adapter une scène d'un album, ou toutes celles qui ne le sont pas encore (`--all`), une à une. */
+  /** Adapter une scène d'un album, ou toutes celles qui ne le sont pas encore et qui ont au moins une planche (`--all`), une à une. */
   async adapt() {
     const projet = arg(0);
     const albumId = exiger("album");
@@ -1275,11 +1275,14 @@ const commandes = {
     const { albums } = await appel(`/projects/${projet}/video/adaptation`);
     const album = (albums ?? []).find((a) => a.id === albumId);
     if (!album) throw new Error("Cet album n'est pas adaptable depuis ce film (même univers, droit de lecture).");
+    // Une scène sans planche n'a rien à adapter : elle donnerait une séquence vide. On la saute, et on le dit.
+    const restantes = album.scenes.filter((x) => !x.adapteeEn);
+    const sautees = restantes.filter((x) => !(x.planches > 0)).map((x) => x.titre);
     const faites = [];
-    for (const sc of album.scenes.filter((x) => !x.adapteeEn)) {
+    for (const sc of restantes.filter((x) => x.planches > 0)) {
       faites.push({ scene: sc.titre, ...(await appel(`/projects/${projet}/video/adaptation`, { method: "POST", body: { albumId, sceneId: sc.id } })) });
     }
-    return { adaptees: faites.length, scenes: faites };
+    return { adaptees: faites.length, scenes: faites, sansPlanche: sautees };
   },
   upscale: () =>
     appel(`/video/fichiers/${arg(0)}/agrandir`, {

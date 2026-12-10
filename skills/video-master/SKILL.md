@@ -1,7 +1,7 @@
 ---
 name: video-master
 description: La sortie d'un film - figer un montage (V1, V2…, ses fichiers protégés de la purge), l'envoyer en visionnage par des liens (un par destinataire, avec mot de passe et langue), lire les retours, agrandir les prises retenues sur devis (Topaz, vers le 1080p ou le 4K), tirer le master (dans l'atelier, ou sur la machine avec ffmpeg : -14 LUFS, la LUT de l'étalonnage) et le poser sur le montage, avec ses sous-titres ; puis proposer d'alléger le stockage. Utiliser quand la personne dit « /video-master », « fige le montage », « envoie le film à… », « tire le master », « passe en 4K ».
-argument-hint: "[projet] [--episode N] [--montage V]"
+argument-hint: "[projet] [--episode ID] [--montage ID]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) ; ffmpeg pour tirer sur la machine ; fal pour l'agrandissement."
 ---
 
@@ -10,8 +10,9 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Figer, envoyer un lien, tirer le master ne coûtent rien ; l'agrandissement se paie (devis, puis oui).
-- Un lien de visionnage part vers une vraie personne : la personne le crée et l'envoie elle-même ; toi, tu le prépares.
+- Un lien de visionnage part vers une vraie personne : tu le crées sur l'accord de la personne (pour qui, quel montage, quelle langue, quel mot de passe), et c'est elle qui l'envoie ; toi, tu ne l'envoies jamais.
 
 ## Rules of use
 
@@ -27,12 +28,23 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" bilan <projet> [--episode <e
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" freeze <projet> --name "Premier montage complet" --note "<ce qui a changé>" [--episode <episodeId>]
 ```
 
+Les montages figés du projet, avec leur identifiant (`--montage`, plus bas,
+l'attend) et leur numéro (V1, V2…) :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" montages <projet>
+```
+
 Un montage figé ne bouge plus ; ses prises, son master, sa LUT sont protégés
 de la purge tant qu'il existe. Au gel, propose d'alléger le stockage
 (`storage <projet>`, puis `lighten <projet>` avec l'accord : les prises ni
 retenues ni aimées vont à la corbeille pour 30 jours, leur recette reste).
 
 ## Étape 2 : montrer
+
+Avec l'accord de la personne sur le destinataire, le montage, la langue et le
+mot de passe, crée le lien, puis donne-lui son adresse : c'est elle qui
+l'envoie.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-link <projet> --label "Le producteur" --montage <montageId> [--lang en] [--password <mot>]
@@ -67,6 +79,16 @@ geste.
 contrôle avant diffusion, le mixage à -14 LUFS, le fichier final, posé sur le
 montage.
 
+L'étalonnage par une **LUT** (un fichier `.cube`) : elle se pose sur le film,
+qui passe alors en mode LUT, et se retire de même (le film revient sans
+étalonnage, ou à ses réglages). Le tirage dans l'atelier comme sur la machine
+l'applique.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" upload-lut <projet> --file <lut.cube> [--name "<nom>"]
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" drop-lut <projet>
+```
+
 **Sur la machine** (ffmpeg), puis posé sur le montage :
 
 ```bash
@@ -78,6 +100,12 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" upload-master <montageId> --
 Le rapport de la conformation dit les cartons et plans calculés approchés
 (composés dans l'atelier, ici leur image ou du noir) : pour un master fidèle
 aux cartons, tire dans l'atelier.
+
+Un montage n'a qu'un master, sans langue : poser un master le remplace comme
+master du montage (l'ancien fichier reste gardé avec le montage, protégé de la
+purge, mais n'est plus son master). Un master doublé (`--langue en`) posé sur
+le même montage prend donc la place de celui d'origine : dis-le à la personne
+avant, et garde sinon le master doublé en fichier, à côté.
 
 ## Étape 5 : les sous-titres
 

@@ -8,12 +8,12 @@ When you want to draw a film from an album already made in the workshop. You can
 
 The adaptation costs nothing: a good reason to start there. The film and the album share the world (the characters, the settings, the styles, the voices): one world, several works.
 
-An album can only be adapted if it shares the film's world. Otherwise, Claude offers you to create the film on the album's world, with `/new-video`.
+An album can only be adapted if it shares the film's world and your workshop account has the right to read it. Otherwise, Claude offers you to create the film on the album's world, with `/new-video`.
 
 ## How it works
 
 1. **The film and the album**: Claude lists the albums this film can adapt.
-2. **The choice of scenes**: the list gives each scene of the album, its number of pages, and those already adapted. Claude offers to adapt everything, or only the scenes you choose. A scene without a page gives an empty sequence: it can be skipped.
+2. **The choice of scenes**: the list gives each scene of the album, its number of pages, and those already adapted. Claude offers to adapt everything, or only the scenes you choose. A scene without a page is skipped: it would give an empty sequence. Claude adapts the scenes one by one.
 
    Each adapted scene says how many shots, images and lines it produced. The key frames are the album's panels, set in the screen format on a background drawn from themselves: they are provisional, to be redrawn in the film's format with `/video-animatique`. A panel whose shape is not known is cropped roughly: Claude checks them.
 3. **The rereading and the translation**: what a comic says by ellipsis, a film must show over time. For each adapted sequence, Claude:
@@ -43,5 +43,5 @@ What is not done:
 ## Prerequisites
 
 - An access to the workshop (otherwise `/start-hypermovie`)
-- A comic album in the same world as the film
+- A comic album in the same world as the film, that your account has the right to read
 - Node.js on your computer (`/start-hypermovie` installs it if it is missing)

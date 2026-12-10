@@ -15,9 +15,9 @@ Ce que tu peux préciser en la lançant :
 
 ## Comment ça se passe
 
-1. **L'état du son** : Claude lit la séquence et ses répliques. Une séquence dont le son est déjà validé est cadenassée : rien n'y bouge plus. Pour la retoucher, c'est toi qui la rouvres dans l'atelier.
-2. **Les voix** : chaque réplique d'un personnage se dit avec sa voix, posée au moment prévu dans son plan. Claude contrôle chaque voix : ce qui a été vraiment dit, sa durée, son niveau. D'autres voies existent : importer un enregistrement (tel quel, ou converti à la voix du personnage), reprendre le son de la prise (isolé et converti), ou dire la séquence d'un bloc, pour un dialogue qui s'enchaîne.
-3. **Les lèvres** : une réplique redite ne colle plus aux lèvres de sa prise. Pour un plan où la bouche est à l'image, Claude monte la voix calée sur la prise, puis fait refaire les lèvres par Kling (chez fal). Le prix : 0,014 $ la seconde, par tranches de 5 secondes, pour une prise de 2 à 10 secondes en 720p au moins. La prise refaite remplace celle du plan, sauf si le plan est validé.
+1. **L'état du son** : Claude lit la séquence et ses répliques. Une séquence dont le son est déjà validé est cadenassée : l'atelier y refuse toute modification, pour Claude comme pour toi (les plans et leurs coupes, les répliques, les sons, la traduction, le doublage, les lèvres). Seuls l'ordre des séquences dans le film et le gel d'un montage restent possibles. Pour la retoucher, c'est toi qui la rouvres dans l'atelier.
+2. **Les voix** : chaque réplique d'un personnage se dit avec sa voix, posée au moment prévu dans son plan. Claude contrôle chaque voix : ce qui a été vraiment dit, sa durée, son niveau. D'autres voies existent, toutes payantes : un enregistrement entier de tes comédiens, que l'atelier transcrit et répartit en répliques (Claude l'importe) ; l'enregistrement d'une seule réplique, tel quel ou converti à la voix du personnage (tu le poses dans le panneau Son de l'atelier) ; reprendre le son de la prise, isolé et ramené au timbre du personnage ; ou dire la séquence d'un bloc, en une génération à plusieurs voix, pour un dialogue qui s'enchaîne.
+3. **Les lèvres** : une réplique redite ne colle plus aux lèvres de sa prise. Pour un plan où la bouche est à l'image, Claude monte la voix calée sur la prise, puis fait refaire les lèvres par Kling (chez fal). Le prix : 0,014 $ la seconde, par tranches de 5 secondes, pour une prise de 2 à 10 secondes en 720p au moins. La prise refaite remplace celle du plan. Sur un plan déjà validé, elle arrive parmi ses prises sans rien remplacer : Claude la valide si tu la préfères.
 4. **Bruitages, ambiances, musique** :
    - l'ambiance du décor, faite une fois pour toutes dans l'univers, posée en boucle sous toute la séquence ;
    - un bruitage ou une ambiance que tu décris, avec sa durée ;
@@ -25,7 +25,7 @@ Ce que tu peux préciser en la lançant :
 
    Pas de musique du modèle vidéo : les prises sont demandées sans musique, et seule la voix de la prise se garde, isolée.
 5. **Les niveaux** : Claude mesure les sons posés : les voix entre -24 et -14 LUFS, les ambiances plus bas, les crêtes sous -1 dBFS. Il te dit ce qu'il mesure ; toi, tu écoutes.
-6. **Le cadenas** : quand tu as écouté et approuvé, Claude valide le son de la séquence, qui se cadenasse. La suite : `/video-montage`.
+6. **Le cadenas** : quand tu as écouté et approuvé, Claude valide le son de la séquence, qui se cadenasse. Ensuite, couper ou retoucher un de ses plans, au montage aussi, demande de la rouvrir. La suite : `/video-montage`.
 
 ## Ce que ça crée pour vous
 

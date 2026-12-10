@@ -13,12 +13,12 @@ A character taken over from an album of the world keeps everything: its sheet, i
 ## How it works
 
 1. **What exists**: Claude rereads the characters of the world (and their variants) and the voices already stored.
-2. **The sheet**: for each protagonist, an inner contradiction (what they want against what they need), their desire and what opposes it, what they keep quiet. The forces of the story are embodied by characters, never handed to a spokesperson. The sheets are placed together on the Canvas (the "Toile"), as proposals, and you are the one who decides. When you adopt a character, it is entered in the world.
+2. **The sheet**: for each protagonist, an inner contradiction (what they want against what they need), their desire and what opposes it, what they keep quiet. The forces of the story are embodied by characters, never handed to a spokesperson. The sheets are placed together on the Canvas (the "Toile"), as proposals, and you are the one who decides. When you adopt a character, it is entered in the world. Only its name and its repeated traits go there; the contradiction, the desire and what they keep quiet stay on the Canvas, in its block.
 3. **What the film adds**:
    - The repeated traits: what the model must find again in every shot (the face, the hair, the silhouette, the colours). Short, concrete, visual.
-   - The variants: a costume, an age, a wound, each with its images. The variant is chosen shot by shot.
-   - The way of moving: the gait, the gesture, what is forbidden to them. It goes with every take.
-   - The voice: its description (the age, the register, the timbre, the accent) prepares the casting of `/video-voix`. Never a library voice, never the clone of a real person: new voices, made for the character.
+   - The variants: a costume, an age, a wound, each with its images. The variant is chosen shot by shot. You make these images in the workshop (the character's sheet); an image already made, Claude can add it to the sheet without spending anything.
+   - The way of moving: the gait, the gesture, what is forbidden to them. It goes with every take. This is where it is written and corrected, even after a movement test from `/video-design`.
+   - The voice: its description (the age, the register, the timbre, the accent) prepares the casting of `/video-voix`. Never the clone of a real person: a new voice, made for the character, or a voice from your own ElevenLabs account, including a voice from the public library that you added there yourself.
 4. **The judgement**: an independent judge, blind, looks at the embodiment (shown rather than told), the originality and, as soon as a bible exists, the coherence with it.
 
 Claude announces what comes next: the character sheets and the movement tests (`/video-design`), then the voices (`/video-voix`).
@@ -34,6 +34,7 @@ You can name the project, and a character, when launching the command.
 What is not done:
 
 - No voice is created: that is `/video-voix`
+- The images of the variants are not generated: you make them in the workshop
 - The multi-view sheets and the movement tests are not done: that is `/video-design`
 
 ## Prerequisites

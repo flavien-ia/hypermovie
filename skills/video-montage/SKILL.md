@@ -11,7 +11,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
 - Parle en secondes, en coupes, en respirations ; jamais en identifiants.
-- Le montage ne coûte rien : il se fait et se défait (Ctrl+Z dans l'atelier).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
+- Le montage ne coûte rien : il se fait et se défait. Ctrl+Z, dans l'atelier,
+  ne défait que les gestes faits dans l'atelier, pas ce que tu fais par l'API :
+  avant de changer un plan, note sa valeur d'avant (`plan <planId>`) pour
+  pouvoir la remettre, et un plan retiré se rend par `restore-plan`.
 
 ## Rules of use
 
@@ -24,6 +28,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" film <projet> [--episode <episodeId>]
 node "${CLAUDE_SKILL_DIR}/../../scripts/video-lint.mjs" --projet <projet> [--episode <episodeId>]
 ```
+
+Une séquence au son validé est **cadenassée** : l'atelier y refuse toute
+écriture, coupes, rognages, fondus, cartons et déplacements de plans compris.
+Pour y toucher, la personne la rouvre dans l'atelier (`/video-son`). L'ordre
+des séquences dans le film, lui, se change toujours.
 
 Le film se regarde dans l'**Aperçu** de l'atelier (le meilleur état, l'animatique
 seule, ou seulement le validé). Les mesures du linter (durée de chaque plan,

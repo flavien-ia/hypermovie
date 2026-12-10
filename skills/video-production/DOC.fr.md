@@ -10,13 +10,13 @@ Trois façons de la mener :
 
 - **Le mode guidé** (par défaut) : chaque commande s'arrête sur ses décisions, et les quatre signatures t'attendent.
 - **Le mode automatique** (`--auto`) : les décisions d'écriture se prennent seules (et se justifient au journal), mais les quatre signatures t'attendent toujours.
-- **Le mode tout automatique** (`--full-auto`) : seule la première signature (le plan de production et son devis) t'attend. Le reste s'enchaîne sous le plafond, et s'arrête au premier refus de clé, de crédit ou de plafond.
+- **Le mode tout automatique** (`--full-auto`) : seule la première signature (le plan de production et son devis) t'attend. Le reste s'enchaîne sous le plafond, et s'arrête au premier refus de clé, de crédit ou de plafond. Il s'arrête aussi avant la sortie : le gel du montage, les liens de visionnage, l'agrandissement payant et le doublage te sont présentés, chacun avec son devis, et attendent ton oui.
 
 Ce que tu peux aussi préciser :
 
 - **Le projet** : le film concerné.
 - **L'épisode** (`--episode`) : sur une série, l'épisode à produire. La bible et les arcs restent ceux de la saison.
-- **Le budget** (`--budget`) : en dollars, pour toute la production. C'est un plafond.
+- **Le budget** (`--budget`) : en dollars, pour toute la production. C'est un plafond. Obligatoire en mode automatique et tout automatique ; en mode guidé, Claude te le demande.
 
 ## Comment ça se passe
 
@@ -25,27 +25,30 @@ Ce que tu peux aussi préciser :
    | Temps | Commandes |
    |---|---|
    | 0. Fondation | `/video-brief` |
-   | 1. Récit | `/video-scenario` (ou `/video-adapter`) |
-   | 2. Direction artistique | `/video-da`, `/video-design` |
-   | 3. Voix et découpage | `/video-voix`, `/video-decoupage` |
-   | 4. Animatique | `/video-animatique` |
-   | 5. Plans | `/video-plans` |
-   | 6. Son | `/video-son` |
-   | 7. Montage | `/video-montage` |
-   | 8. Relecture et sortie | `/video-audit`, `/video-master`, `/video-doublage` |
+   | 1. Univers et personnages | `/video-univers`, `/video-personnages`, `/video-voix` |
+   | 2. Récit | `/video-scenario` (ou `/video-adapter`) |
+   | 3. Scène étalon | `/video-decoupage` de la scène étalon |
+   | 4. Direction artistique | `/video-da` |
+   | 5. Design | `/video-design` |
+   | 6. Découpage | `/video-decoupage` des autres scènes |
+   | 7. Animatique | `/video-animatique` |
+   | 8. Plans | `/video-plans` |
+   | 9. Son | `/video-son` |
+   | 10. Montage | `/video-montage` |
+   | 11. Relecture et sortie | `/video-audit`, `/video-master`, `/video-doublage` |
 
 2. **Les quatre signatures** : Claude te montre où on en est, en courte liste à cocher.
    - Le plan de production : le séquencier, la durée, le nombre de plans, les modèles, le devis (une fourchette, et ce qui la fait varier). On ne commence pas ce qu'on ne peut pas finir.
    - L'animatique : le film entier en images fixes et en voix, dans l'Aperçu de l'atelier. C'est le dernier endroit où changer d'avis ne coûte rien (au banc d'essai, trois animatiques du teaser ont été corrigées avant le premier centime d'animation).
    - La première séquence finie : image, voix et son, sur une vraie séquence. L'estimation se recale sur ce qui a vraiment été dépensé.
    - Le film relu : le montage figé, les retours traités, le master.
-3. **Le budget** : chaque dépense s'annonce. Au plafond, tout s'arrête, et Claude te le dit.
+3. **Le budget** : il devient le plafond du projet dans l'atelier (ce qui est déjà dépensé plus le budget ; un plafond plus bas déjà posé reste). Chaque dépense s'annonce, et Claude tient aussi le compte. Au plafond, tout s'arrête, et Claude te le dit.
 
 **Les garde-fous.**
 
-- Les plafonds du projet (le nombre de tours par plan, le budget d'une séquence, celui du projet) arrêtent avant la dépense. Toi seul les relèves, dans les réglages du film.
-- Trois tours au plus par plan ; au-delà, Claude change de façon de faire (un autre plan-clé, une autre durée, un autre modèle) et te le dit.
-- Une séquence au son validé est cadenassée : elle n'est pas réécrite.
+- Les plafonds du projet (le nombre de tours par plan, le budget d'une séquence, celui du projet) arrêtent avant la dépense. Toi seul les relèves, dans les dépenses du film, dans l'atelier.
+- Trois tours au plus par plan (le plafond par défaut : trois plans-clés et trois prises) ; au-delà, Claude change de façon de faire (un autre plan-clé, une autre durée, un autre modèle) et te le dit.
+- Une séquence au son validé est cadenassée : l'atelier y refuse toute modification (plans, coupes, répliques, sons, traduction, doublage, lèvres) tant que tu ne l'as pas rouverte.
 
 **Quand une génération est refusée.** Un refus de sécurité se reformule ou se dessine autrement, jamais à l'identique. Un crédit épuisé, un plafond de facturation atteint chez le fournisseur ou une clé refusée arrêtent la production : Claude te dit ce qu'il faut faire, et rien n'est perdu de ce qui est déjà fait. Une limite de débit se réessaie plus tard.
 
@@ -53,7 +56,7 @@ Ce que tu peux aussi préciser :
 
 ## Ce que ça crée pour vous
 
-- Tout ce que créent les commandes du parcours, dans l'ordre : le brief, le récit, la direction artistique, les voix et le découpage, l'animatique, les plans animés, le son, le montage, le contrôle, le master et, si tu le demandes, les autres langues
+- Tout ce que créent les commandes du parcours, dans l'ordre : le brief, le récit, la direction artistique, les voix et le découpage, l'animatique, les plans animés, le son, le montage, le contrôle, le master et, si tu le demandes, les autres langues (en tout automatique, la sortie attend ton oui)
 - Le plan de production et son devis, soumis à ta signature
 - Les décisions prises seules en mode automatique, justifiées au journal
 - Le point du budget à chaque dépense

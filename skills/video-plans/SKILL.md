@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne : dis ce que tu fais.
 - Montre l'avancement en courte liste à cocher, un plan par ligne (écrit, plan-clé, en cours, animé).
 - **Une prise coûte cher.** Annonce le budget (plan par plan et le total) et attends un oui explicite avant chaque lot. Ne relance jamais une prise ratée sans le dire.
@@ -26,6 +27,10 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - **Pas de musique du modèle.** Le son du modèle reste coupé (c'est le réglage par défaut) : la voix, l'ambiance et la musique se posent au montage.
 - **Un teaser ne parle pas** : image et musique seules.
 - En 720p d'abord (le brouillon) ; la définitive vient quand le plan est juste.
+- **Trois tours au plus par plan**, puis on change de façon de faire (un autre
+  plan-clé, une autre durée, un autre modèle) et on le dit. C'est aussi le
+  plafond par défaut de l'atelier : trois prises par plan (les prises en
+  erreur ne comptent pas).
 
 ## Étape 0 : l'atelier et les clés
 
@@ -57,7 +62,8 @@ Pour chaque plan à animer :
 - **La façon** : depuis le plan-clé (`depart`) ; jusqu'à une image de sortie (`depart-sortie`, après `validate <planId> <mediaId> --exit`) ; ou, pour un plan parlé, **avec la réplique en référence** (`reference`, Seedance seulement, la réplique déjà dite).
 - **Le nombre de prises** : une par défaut ; deux pour un plan difficile.
 
-Le coût d'un plan = prix à la seconde × durée × nombre de prises (par exemple Seedance en 720p, 5 s : environ 1,16 $ la prise). Présente le tableau et le total, au regard de ce qui reste sous les plafonds du projet (`depenses <projet>`) ; attends l'accord. Les plafonds arrêtent avant la dépense : seule la personne les relève.
+Le coût d'un plan = prix à la seconde × durée × nombre de prises (par exemple Seedance en 720p, 5 s : environ 1,16 $ la prise). Présente le tableau et le total, au regard de ce qui reste sous les plafonds du projet (`depenses <projet>`) ; attends l'accord. Les plafonds (par plan, par séquence, par projet) arrêtent avant la dépense :
+seule la personne les relève, dans les dépenses du film, dans l'atelier.
 
 ## Étape 3 : animer
 

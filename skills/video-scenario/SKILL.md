@@ -1,7 +1,7 @@
 ---
 name: video-scenario
 description: Écrit le récit d'un film, d'une série ou d'un teaser sur la Toile de l'atelier - prémisse, structure, scènes avec leur durée prévue (le budget d'un film est du temps), intérieur ou extérieur, moment, fils du récit ; sur une série, aussi la bible, les arcs de saison et les fiches d'épisodes. Fait juger chaque étape en aveugle. Utiliser quand la personne dit « /video-scenario », « écris le scénario », « la structure du film », « les épisodes de la saison ».
-argument-hint: "[projet] [--episode N]"
+argument-hint: "[projet] [--episode episodeId]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
 
@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle de récit, de scènes, de minutes ; jamais de blocs.
 - Propose toujours plusieurs pistes ensemble, la personne arbitre (par `_toile`).
 
@@ -32,7 +33,8 @@ Sans brief (durée visée, public, distance), `/video-brief` d'abord.
 Trois pistes, chacune sous un angle imposé différent (`templates/angles-divergence.md`),
 posées ensemble sur la Toile. Évite les tropes non choisis
 (`templates/registre-tropes.md`). Fais juger (`_juge` : `originalite`,
-`dramaturgie`) ; greffe le meilleur des écartées dans la gagnante ; les
+`dramaturgie`) : le juge conseille, la personne choisit la prémisse (par
+`_toile`). Greffe le meilleur des écartées dans celle qu'elle a choisie ; les
 écartées dorment à la corbeille avec leur raison.
 
 ## Étape 2 : la structure et les scènes
@@ -58,7 +60,9 @@ une source).
 Sur une série, en plus :
 
 - **la bible** (le concept, le format, le ton, les arcs de la saison) :
-  `set-settings <projet> --json` avec `"bible": "…"` ;
+  écris un fichier JSON `{ "bible": "…" }`, puis
+  `set-settings <projet> --json <fichier.json>` (l'option prend le chemin du
+  fichier, pas le texte) ;
 - **les épisodes**, chacun avec sa fiche (titre, durée visée, synopsis : un
   lieu, une question) :
 
@@ -71,10 +75,13 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-episode <episodeId> --ta
 - **les fils du récit** : l'arc de saison (pour CLOC : la montre) et l'arc de
   chaque épisode, en rangées sur la Toile ; les épisodes s'y voient en bandes.
 
-Avec `--episode N`, travaille l'épisode N seulement.
+Avec `--episode <episodeId>` (l'identifiant que donne `episodes <projet>`),
+travaille cet épisode seulement.
 
 ## Étape 4 : passer au film
 
 Chaque scène tournée devient une ou plusieurs séquences (vue Séquence ; une
-séquence créée depuis une scène prend l'épisode de sa scène). La suite :
-`/video-da` (le style du mouvement), `/video-voix`, `/video-decoupage`.
+séquence créée depuis une scène prend l'épisode de sa scène). La suite, dans
+cet ordre : `/video-decoupage` de la scène étalon, `/video-da` (le style du
+mouvement, essayé sur elle), `/video-design`, puis `/video-decoupage` des
+autres scènes. `/video-voix` dès que les personnages qui parlent existent.

@@ -15,7 +15,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher : le manif
 1. **L'atelier** : Claude vérifie que l'atelier répond. Sinon, il te dit que l'atelier n'est pas encore relié et lance `/video-connect` ; il ne poursuit pas sans lien.
 2. **Le manifeste** : si tu donnes un fichier `.hypermovie.json`, c'est lui. Si tu donnes un dossier, Claude y cherche les manifestes : s'il y en a plusieurs, il te les liste par titre et te demande lequel. Si tu ne donnes rien, il te demande où est le montage.
 
-   Claude vérifie ensuite le manifeste sans rien envoyer : le titre, le nombre de plans et de sons, la durée, le nombre de fichiers et leur poids. Si le manifeste désigne un fichier absent du dossier, Claude te dit lequel et s'arrête. Si ffmpeg manque sur ton ordinateur, l'import marche quand même, mais l'atelier ne connaîtra pas la durée des sons (leur bloc sur la bande) : Claude te propose `/start-hypermovie` pour l'installer, ou continue si tu préfères.
+   Claude vérifie ensuite le manifeste sans rien envoyer : le titre, le nombre de plans et de sons, la durée, le nombre de fichiers et leur poids. Si le manifeste désigne un fichier absent du dossier, Claude te dit lequel et s'arrête. Si ffmpeg manque sur ton ordinateur, l'import marche quand même, mais l'atelier ne connaîtra ni la durée des sons et des prises (leur bloc sur la bande), ni la taille des images et des prises : Claude te propose `/start-hypermovie` pour l'installer, ou continue si tu préfères.
 3. **Le projet** : si tu as nommé un projet, c'est lui. Sinon, Claude te liste tes projets vidéo (film, série, teaser) par titre et te demande lequel. S'il n'y en a aucun, il te propose d'en créer un avec `/new-video` (le genre « teaser » pour une bande-annonce).
 4. **L'envoi** : Claude t'annonce le poids avant de lancer (par exemple « 63 fichiers, 333 Mo, quelques minutes selon la connexion »). Les fichiers partent quatre par quatre, droit sur le stockage du propriétaire du projet. La séquence ne s'inscrit qu'une fois chaque fichier arrivé et vérifié, d'un seul coup : un import interrompu ne laisse jamais une séquence à moitié faite, et il suffit de le relancer.
 
@@ -44,4 +44,4 @@ Ce qui n'est pas fait :
 - Un stockage Cloudflare R2 renseigné dans « Mon compte » par le propriétaire du projet
 - Un dossier avec le manifeste de montage et tous les fichiers qu'il désigne
 - Node.js sur ton ordinateur (`/start-hypermovie` l'installe s'il manque)
-- ffmpeg, conseillé : sans lui, l'atelier ne connaît pas la durée des sons (`/start-hypermovie` propose de l'installer)
+- ffmpeg, conseillé : sans lui, l'atelier ne connaît ni la durée des sons et des prises, ni la taille des images et des prises (`/start-hypermovie` propose de l'installer)

@@ -15,7 +15,7 @@ Claude shows progress as a short checklist: the manifest, the project, the uploa
 1. **The workshop**: Claude checks that the workshop answers. Otherwise, it tells you that the workshop is not linked yet and launches `/video-connect`; it does not go on without a link.
 2. **The manifest**: if you give a `.hypermovie.json` file, that is the one. If you give a folder, Claude looks for the manifests in it: if there are several, it lists them by title and asks you which one. If you give nothing, it asks you where the edit is.
 
-   Claude then checks the manifest without sending anything: the title, the number of shots and sounds, the duration, the number of files and their size. If the manifest points to a file missing from the folder, Claude tells you which one and stops. If ffmpeg is missing on your computer, the import still works, but the workshop will not know the duration of the sounds (their block on the strip): Claude offers `/start-hypermovie` to install it, or goes on if you prefer.
+   Claude then checks the manifest without sending anything: the title, the number of shots and sounds, the duration, the number of files and their size. If the manifest points to a file missing from the folder, Claude tells you which one and stops. If ffmpeg is missing on your computer, the import still works, but the workshop will know neither the duration of the sounds and takes (their block on the strip), nor the size of the images and takes: Claude offers `/start-hypermovie` to install it, or goes on if you prefer.
 3. **The project**: if you named a project, that is the one. Otherwise, Claude lists your video projects (film, series, teaser) by title and asks you which one. If there is none, it offers to create one with `/new-video` (the "teaser" kind for a trailer).
 4. **The upload**: Claude announces the size before launching (for example "63 files, 333 MB, a few minutes depending on the connection"). The files go four at a time, straight to the storage of the project's owner. The sequence is only registered once each file has arrived and been checked, in one go: an interrupted import never leaves a half-made sequence, and relaunching it is enough.
 
@@ -44,4 +44,4 @@ What is not done:
 - A Cloudflare R2 storage set up in "Mon compte" by the project's owner
 - A folder with the edit manifest and all the files it points to
 - Node.js on your computer (`/start-hypermovie` installs it if it is missing)
-- ffmpeg, recommended: without it, the workshop does not know the duration of the sounds (`/start-hypermovie` offers to install it)
+- ffmpeg, recommended: without it, the workshop knows neither the duration of the sounds and takes, nor the size of the images and takes (`/start-hypermovie` offers to install it)

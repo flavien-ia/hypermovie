@@ -1,6 +1,6 @@
 ---
 name: video-decoupage
-description: Le découpage technique d'une séquence, plan par plan, avec ses dialogues dans le même bloc - la durée, la valeur, l'angle, le mouvement de l'appareil, l'action au présent, les répliques et leur bouche (à l'image, hors champ, en voix off), le son, et « pourquoi ce plan » (un plan qui ne sait pas répondre est coupé). Passe le linter vidéo et fait juger la grammaire avant le premier plan-clé. Utiliser quand la personne dit « /video-decoupage », « découpe la séquence », « fais le découpage technique ».
+description: Le découpage technique d'une scène, plan par plan, dans sa séquence (retrouvée, ou créée et rattachée à la scène), avec ses dialogues dans le même bloc - la durée, la valeur, l'angle, le mouvement de l'appareil, l'action au présent, les répliques et leur bouche (à l'image, hors champ, en voix off), le son, et « pourquoi ce plan » (un plan qui ne sait pas répondre est coupé). Passe le linter vidéo et fait juger la grammaire avant le premier plan-clé. Utiliser quand la personne dit « /video-decoupage », « découpe la séquence », « fais le découpage technique ».
 argument-hint: "[projet] [séquence ou scène]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle de plans, de cadres, de répliques ; jamais d'identifiants.
 - Le découpage ne coûte rien : c'est là qu'on prend le temps.
 
@@ -23,7 +24,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ```
 [Contexte de la séquence : lieu, moment, qui, registre]
 
-PLAN 4 · 8 s · plan rapproché · fixe
+PLAN 4 · 8 s · plan rapproché · plongée · fixe
 [Action, en une ou deux phrases, au présent]
 Fillette (douce, à elle-même) : Il faut que j'y arrive…        ← 0..n répliques
 [Son : grésillement de soudure, respiration étouffée]
@@ -48,7 +49,33 @@ Fillette (douce, à elle-même) : Il faut que j'y arrive…        ← 0..n rép
 
 Un écart motivé et consigné n'est pas une faute.
 
+## Étape 0 : la séquence de la scène
+
+Le parcours : le scénario, le découpage de la scène étalon, la direction
+artistique (`/video-da`), le design (`/video-design`), puis le découpage des
+autres scènes. Sans style verrouillé, découpe seulement la scène étalon.
+
+Commence par retrouver la séquence de la scène :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequences <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" nodes <projet>
+```
+
+La première commande donne les séquences, chacune avec sa scène ; la seconde,
+les scènes de la Toile et leur identifiant. Une séquence nommée en argument :
+prends-la. Une scène nommée qui a déjà sa séquence : prends celle-là. Une scène
+sans séquence : crée-la, rattachée à sa scène (elle prend alors l'épisode de
+la scène ; sans format ni cadence, ceux du film) :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-sequence <projet> --title "<titre de la scène>" --scene <sceneId>
+```
+
 ## Étape 1 : écrire la séquence d'un coup
+
+Si le projet a une bible de voix (`docs <projet> --kind voix`, posée par
+`/video-voix`), relis-la avant d'écrire les répliques.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequence <sequenceId>
@@ -69,4 +96,6 @@ Corrige les erreurs (plan plus court que ses répliques, réplique sans
 personnage), pèse les attentions. Puis `_juge` avec la grille `decoupage`
 (grammaire, raccords, robustesse, nécessité), et `voix` pour les dialogues.
 
-La suite : `/video-animatique` (plans-clés et voix : le film en images fixes).
+La suite : pour la scène étalon, `/video-da` ; pour les autres,
+`/video-animatique` (plans-clés et voix : le film en images fixes), qui part
+de ce découpage.

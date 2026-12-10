@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Tu ne peux pas écouter : dis ce que tu mesures, et laisse l'oreille à la personne.
 - Chaque génération se paie (voix, bruit, musique, lèvres) : devis, puis oui.
 
@@ -25,25 +26,43 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequence <sequenceId>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" lines <sequenceId>
 ```
 
-Une séquence au son validé est **cadenassée** : rien n'y bouge plus. Pour la
-retoucher, la personne la rouvre dans l'atelier.
+Une séquence au son validé est **cadenassée** : l'atelier y refuse toute
+écriture, pour toi comme dans l'interface (les plans et leurs coupes, les
+répliques, les sons, la traduction, le doublage, les lèvres, le rejeu de ce
+qui est périmé). Seuls l'ordre des séquences dans le film et le gel d'un
+montage restent possibles. Pour la retoucher, la personne la rouvre dans
+l'atelier (ou, sur sa demande, `son-valide` avec `{"valide":false}`).
 
 ## Étape 1 : les voix
 
 Chaque réplique avec un personnage se dit avec sa voix (`say <repliqueId>`),
 posée au début de son plan plus son écart. Contrôle chaque voix par `_oreille`
-(la transcription, la durée, le niveau). Les autres voies : importer un
-enregistrement (tel quel ou à la voix du personnage), reprendre le son de la
-prise (isolé et converti), dire la séquence d'un bloc (un dialogue qui
-s'enchaîne) : `call POST /video/sequences/<id>/dire`.
+(la transcription, la durée, le niveau). Les autres voies :
+
+- **un enregistrement entier** (des comédiens enregistrés d'une traite) :
+  l'atelier le transcrit (un peu payant), retrouve chaque réplique dans l'ordre
+  et la pose sur son plan ; il rend celles qu'il n'a pas trouvées :
+  `recording <sequenceId> --file <son>` ;
+- **l'enregistrement d'une seule réplique**, tel quel ou à la voix du
+  personnage (le jeu du fichier, le timbre du personnage ; payant) : la
+  personne le pose dans le panneau Son de l'atelier ;
+- **reprendre le son de la prise** : la voix que le modèle vidéo a dite,
+  isolée et ramenée au timbre du personnage (payant), posée calée sur
+  l'image : `call POST /video/repliques/<repliqueId>/reprendre` ;
+- **dire la séquence d'un bloc** (un dialogue qui s'enchaîne, en une
+  génération à plusieurs voix ; payant) : `call POST /video/sequences/<sequenceId>/dire`
+  (sans corps : toutes les répliques ; `--body '{"repliqueIds":[…]}'` pour
+  quelques-unes). Une réplique sans personnage ou sans voix est passée.
 
 ## Étape 2 : les lèvres
 
 Une réplique redite ne colle plus aux lèvres de sa prise. Pour un plan dont la
 bouche est à l'image : monte la voix calée sur la prise, puis fais refaire les
 lèvres (Kling, chez fal ; 0,014 $ la seconde par tranches de 5 s ; une prise de
-2 à 10 s en 720p au moins). La prise refaite remplace la sienne (sauf un plan
-validé).
+2 à 10 s en 720p au moins). La prise refaite remplace celle que le plan jouait.
+Sur un plan validé, elle arrive parmi ses prises sans rien remplacer : pour la
+jouer, valide-la (`validate <planId> <mediaId>`). Dans une autre langue, c'est
+`/video-doublage`.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/conformer.mjs" voix-calee <planId> --out voix.wav
@@ -70,5 +89,8 @@ plus bas, crête sous -1 dBFS). Quand la personne a écouté et approuvé :
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" call PUT /video/sequences/<sequenceId>/son-valide --body '{"valide":true}'
 ```
+
+Dis-le à la personne avant : une fois le son validé, couper, rogner ou
+retoucher un plan de la séquence (au montage aussi) demande de la rouvrir.
 
 La suite : `/video-montage`.

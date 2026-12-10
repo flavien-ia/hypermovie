@@ -1,8 +1,8 @@
 ---
 name: video-animatique
-description: Fait l'animatique d'une séquence dans l'atelier du Studio Entremondes : le découpage écrit plan par plan sur la bande (valeur, angle, action, durée), les répliques dites par la voix des personnages et posées sur la piste Voix, puis le plan-clé de chaque plan, dessiné avec les personnages et les décors de l'univers. La séquence se joue alors en images fixes en mouvement, avec ses voix : le film entier avant d'animer. Utiliser quand la personne dit « /video-animatique », « fais l'animatique », « découpe la séquence », « dessine les plans-clés », « mets la scène en images ».
+description: Fait l'animatique d'une séquence déjà découpée dans l'atelier du Studio Entremondes, à partir de son découpage (fait par /video-decoupage) : les répliques dites par la voix des personnages et posées sur la piste Voix, puis le plan-clé de chaque plan, dessiné avec les personnages et les décors de l'univers. La séquence se joue alors en images fixes en mouvement, avec ses voix : le film entier avant d'animer. Utiliser quand la personne dit « /video-animatique », « fais l'animatique », « dessine les plans-clés », « mets la scène en images ».
 argument-hint: "[projet] [séquence ou scène]"
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé OpenAI (plans-clés) et ElevenLabs (répliques) dans Mon compte."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), et dans Mon compte le stockage R2, une clé OpenAI (plans-clés) et ElevenLabs (répliques)."
 ---
 
 # L'animatique d'une séquence
@@ -10,8 +10,9 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne : dis ce que tu fais.
-- Montre l'avancement en courte liste à cocher : le découpage, les répliques, les plans-clés, le point.
+- Montre l'avancement en courte liste à cocher : le découpage relu, les répliques, les plans-clés, le point.
 - **Rien de payant sans un oui.** Avant de faire dire les répliques et avant de dessiner les plans-clés, annonce le nombre et le coût estimé, et attends l'accord.
 
 ## Rules of use
@@ -23,7 +24,11 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 L'échelle d'un plan : **écrit** (une place, une durée, son découpage), **plan-clé** (une image validée), **animé** (une prise validée), **son** (ses répliques dites et posées). L'animatique, c'est la séquence entière au niveau plan-clé, avec ses voix : on la regarde, on la corrige, et seulement ensuite on anime (`/video-plans`). C'est là que se gagnent le rythme et le coût.
 
-Une séquence adaptée d'un album de l'univers (`/video-adapter`) arrive déjà en animatique : ses plans portent les cases de l'album pour images, et ses répliques les bulles. On la reprend ici pour la regarder, couper, redessiner ce qui doit l'être, et faire dire les répliques. Le découpage plan par plan d'une scène se fait aussi avec `/video-decoupage`.
+Une séquence adaptée d'un album de l'univers (`/video-adapter`) arrive déjà en animatique : ses plans portent les cases de l'album pour images, et ses répliques les bulles. On la reprend ici pour la regarder, couper, redessiner ce qui doit l'être, et faire dire les répliques.
+
+Le découpage plan par plan se fait avant, avec `/video-decoupage` : c'est lui
+qui retrouve ou crée la séquence d'une scène et y écrit les plans et leurs
+répliques. L'animatique part de ce découpage ; elle ne le refait pas.
 
 ## Étape 0 : l'atelier et les clés
 
@@ -39,11 +44,9 @@ En cas d'erreur, invoque `video-connect`. Il faut `cles.r2` (le stockage), `cles
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" sequences <projet>
 ```
 
-Prends la séquence nommée, ou crée-la vide (le format du projet : 16:9 pour un film, 9:16 pour un format vertical) :
-
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-sequence <projet> --title "<titre>" --format 16:9
-```
+Prends la séquence nommée, ou celle de la scène nommée. Si elle n'existe pas
+encore, ou si ses plans n'ont pas de découpage (des plans sans valeur ni
+action, ou aucun plan), arrête-toi et passe par `/video-decoupage` d'abord.
 
 Lis aussi l'univers, pour les identifiants des personnages (et de leurs variantes) et des décors :
 
@@ -51,21 +54,18 @@ Lis aussi l'univers, pour les identifiants des personnages (et de leurs variante
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe <projet>
 ```
 
-## Étape 2 : le découpage
+## Étape 2 : relire le découpage
 
-À partir de la scène (le scénario, ou ce que la personne raconte), écris le découpage plan par plan : pour chacun, **la valeur** (plan d'ensemble, plan moyen, gros plan...), **l'angle**, **le mouvement de l'appareil**, **l'action** au présent en une ou deux phrases, **le son**, **pourquoi ce plan** (un plan qui ne sait pas répondre se coupe), et **sa durée**. Montre-le à la personne sous forme de liste et ajuste avec elle avant de l'écrire.
-
-Puis, plan par plan, dans l'ordre :
-
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" add-plan <sequenceId> --name "<nom court>" --duration <secondes> --valeur "<valeur>" --angle "<angle>" --mouvement "<mouvement>" --action "<action>" --son "<son>" --pourquoi "<pourquoi>"
-```
-
-Gratuit et réversible : `set-plan`, `move-plan`, `drop-plan` corrigent. La séquence se joue déjà dans l'atelier (des cartes grises, chacune son nom).
+Le découpage est déjà sur la bande : `sequence <sequenceId>` le donne, et
+`plan <planId>` le détail d'un plan (sa valeur, son angle, son mouvement, son
+action, son son, son pourquoi, sa durée). Montre-le à la personne sous forme
+de liste, sans le réécrire. Une retouche de détail se fait ici, gratuite et
+réversible : `set-plan`, `move-plan`, `drop-plan`. Une scène à redécouper
+repasse par `/video-decoupage`.
 
 ## Étape 3 : les répliques
 
-Chaque personnage qui parle doit avoir sa voix (sinon `/video-voix` d'abord). Pour chaque réplique, sur son plan :
+Chaque personnage qui parle doit avoir sa voix (sinon `/video-voix` d'abord). Les répliques viennent du découpage (`lines <sequenceId>`) ; s'il en manque une, pose-la sur son plan :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" add-line <planId> --character <entryId du personnage ou de sa variante> --text "<réplique>" --direction "<jeu, court>" --offset <secondes après le début du plan>
@@ -127,4 +127,4 @@ Le mouvement d'une image fixe (l'avance de la caméra, son foyer) se règle dans
 
 ## Étape 6 : le point
 
-Donne l'adresse de la séquence dans l'atelier (`https://app.studio-entremondes.fr/projet/<slug>?sequence=<sequenceId>`), le nombre de plans, la durée, ce qui reste écrit, le coût (`costs <projet>`). Propose de la regarder d'un bout à l'autre avant d'animer ; l'animation, c'est `/video-plans`.
+Donne l'adresse de la séquence dans l'atelier (`https://app.studio-entremondes.fr/projet/<slug>?sequence=<sequenceId>`), le nombre de plans, la durée, ce qui reste écrit, le coût (`depenses <projet>`). Propose de la regarder d'un bout à l'autre avant d'animer ; l'animation, c'est `/video-plans`.

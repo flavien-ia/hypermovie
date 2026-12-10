@@ -6,7 +6,7 @@ Edits the film in the workshop: the order of the sequences, the cuts and the ent
 
 When the sequences exist and you want to assemble them into a film, or tighten an edit. You can also ask for it in your own words: "edit the film", "tighten the rhythm", "add a title card", "the credits".
 
-Editing costs nothing: it can be done and undone (Ctrl+Z in the workshop). Claude talks to you in seconds, cuts and breathing room, never in identifiers.
+Editing costs nothing: it can be done and undone. Ctrl+Z, in the workshop, undoes your own actions, not what Claude did: to go back on one of its cuts, ask it, it notes the previous value so it can put it back. Claude talks to you in seconds, cuts and breathing room, never in identifiers.
 
 What you can specify when you launch it:
 
@@ -22,6 +22,8 @@ What you can specify when you launch it:
    - the part of the take the shot plays, in seconds within the take: trimming destroys nothing;
    - a shot split in two, or moved;
    - fades to black or to white, at the start or end of a shot, with their duration.
+
+   A sequence with validated sound is padlocked: nothing in it is cut, trimmed or moved until you reopen it. The order of the sequences can always be changed.
 3. **Title cards, credits, previously**:
    - a title card (a composed text, a date, a place) or credits are placed from the workshop's fan menu, with "+ Carton" and "+ Générique";
    - the previously of an episode is assembled from the validated shots of past episodes, each one shortened. Claude can compose it on its own, or with the shots you choose and a maximum duration per shot.

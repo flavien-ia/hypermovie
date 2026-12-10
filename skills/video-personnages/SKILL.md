@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle des personnages comme des gens, jamais comme des entrées.
 - Propose en lot sur la Toile, la personne arbitre (par `_toile`).
 
@@ -34,7 +35,9 @@ Pour chaque protagoniste : **une contradiction interne** (ce qu'il veut contre
 ce dont il a besoin), son désir et ce qui s'y oppose, ce qu'il tait. Pour les
 forces du récit : incarnées par des personnages, jamais confiées à un
 porte-parole. Les fiches se posent sur la Toile en proposition (blocs
-`personnage`), puis s'inscrivent dans l'univers quand la personne les adopte :
+`personnage`), puis s'inscrivent dans l'univers quand la personne les adopte.
+Seuls le nom et les traits redits entrent dans l'univers ; la contradiction, le
+désir et ce qu'il tait restent sur la Toile, dans le bloc du personnage :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-entry <projet> --kind character --name "<nom>" --snippet "<traits visuels, en mots>"
@@ -45,12 +48,20 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-entry <projet> --kind ch
 - **Les traits redits** (`snippet`) : ce que le modèle doit retrouver à chaque
   plan (visage, coiffure, silhouette, couleurs). Court, concret, visuel.
 - **Les variantes** : un costume, un âge, une blessure (`--parent <entryId>`),
-  chacune avec ses images ; on choisit la variante plan par plan.
-- **La manière de bouger** (`set-entry … --mouvement`) : démarche, geste,
-  interdit. Elle part avec chaque prise.
+  chacune avec ses images ; on choisit la variante plan par plan. Le harnais
+  ne génère pas ces images : la personne les fait dans l'atelier (la fiche du
+  personnage). Une image déjà faite se verse sans rien dépenser :
+  `add-image <projet> <entryId> --file <image> [--star]` (`--star` en fait
+  celle qui sert par défaut).
+- **La manière de bouger** (`set-entry <projet> <entryId> --mouvement "…"`) :
+  démarche, geste, interdit. Elle part avec chaque prise. C'est ici qu'elle
+  s'écrit et se corrige, y compris après un test de mouvement de
+  `/video-design`.
 - **La voix** : sa description (âge, registre, timbre, accent) prépare le
-  casting de `/video-voix`. Jamais une voix de bibliothèque, jamais le clone
-  d'une personne réelle : des voix neuves, faites pour le personnage.
+  casting de `/video-voix`. Jamais le clone d'une personne réelle. Une voix
+  neuve, faite pour le personnage, ou une voix du propre compte ElevenLabs de
+  la personne, bibliothèque publique comprise si elle l'y a ajoutée
+  elle-même.
 
 ## Étape 3 : juger
 

@@ -8,12 +8,12 @@ Quand tu veux tirer un film d'un album déjà fait dans l'atelier. Tu peux aussi
 
 L'adaptation ne coûte rien : c'est une bonne raison de commencer par là. Le film et l'album partagent l'univers (les personnages, les décors, les styles, les voix) : un même monde, plusieurs œuvres.
 
-Un album n'est adaptable que s'il partage l'univers du film. Sinon, Claude te propose de créer le film sur l'univers de l'album, avec `/new-video`.
+Un album n'est adaptable que s'il partage l'univers du film et que ton compte de l'atelier a le droit de le lire. Sinon, Claude te propose de créer le film sur l'univers de l'album, avec `/new-video`.
 
 ## Comment ça se passe
 
 1. **Le film et l'album** : Claude liste les albums que ce film peut adapter.
-2. **Le choix des scènes** : la liste donne chaque scène de l'album, son nombre de planches, et celles qui sont déjà adaptées. Claude te propose de tout adapter, ou seulement les scènes que tu choisis. Une scène sans planche donne une séquence vide : on peut la passer.
+2. **Le choix des scènes** : la liste donne chaque scène de l'album, son nombre de planches, et celles qui sont déjà adaptées. Claude te propose de tout adapter, ou seulement les scènes que tu choisis. Une scène sans planche est sautée : elle donnerait une séquence vide. Claude adapte les scènes une à une.
 
    Chaque scène adaptée dit combien de plans, d'images et de répliques elle a donnés. Les plans-clés sont les cases de l'album, posées au format de l'écran sur un fond tiré d'elles-mêmes : ils sont provisoires, à redessiner au format du film avec `/video-animatique`. Une case dont la forme n'est pas connue est recadrée à peu près : Claude les vérifie.
 3. **La relecture et la traduction** : ce qu'une BD dit par ellipse, un film doit le montrer dans la durée. Pour chaque séquence adaptée, Claude :
@@ -43,5 +43,5 @@ Ce qui n'est pas fait :
 ## Prérequis
 
 - Un accès à l'atelier (sinon `/start-hypermovie`)
-- Un album de bande dessinée dans le même univers que le film
+- Un album de bande dessinée dans le même univers que le film, que ton compte a le droit de lire
 - Node.js sur ton ordinateur (`/start-hypermovie` l'installe s'il manque)

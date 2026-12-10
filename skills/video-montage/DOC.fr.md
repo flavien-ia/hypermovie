@@ -6,7 +6,7 @@ Monte le film dans l'atelier : l'ordre des séquences, les coupes et les points 
 
 Quand les séquences existent et que tu veux les assembler en film, ou resserrer un montage. Tu peux aussi le demander avec tes mots : « monte le film », « resserre le rythme », « ajoute un carton », « le générique ».
 
-Le montage ne coûte rien : il se fait et se défait (Ctrl+Z dans l'atelier). Claude te parle en secondes, en coupes et en respirations, jamais en identifiants.
+Le montage ne coûte rien : il se fait et se défait. Ctrl+Z, dans l'atelier, défait tes propres gestes, pas ce que Claude a fait : pour revenir sur une de ses coupes, demande-le-lui, il note la valeur d'avant pour pouvoir la remettre. Claude te parle en secondes, en coupes et en respirations, jamais en identifiants.
 
 Ce que tu peux préciser en la lançant :
 
@@ -22,6 +22,8 @@ Ce que tu peux préciser en la lançant :
    - le passage de la prise que le plan joue, en secondes dans la prise : on rogne sans rien détruire ;
    - un plan coupé en deux, ou déplacé ;
    - les fondus au noir ou au blanc, à l'entrée ou à la sortie d'un plan, avec leur durée.
+
+   Une séquence au son validé est cadenassée : rien ne s'y coupe, ne s'y rogne ni ne s'y déplace tant que tu ne l'as pas rouverte. L'ordre des séquences, lui, se change toujours.
 3. **Cartons, génériques, précédemment** :
    - un carton (un texte composé, une date, un lieu) ou un générique se posent dans l'éventail de l'atelier, par « + Carton » et « + Générique » ;
    - le précédemment d'un épisode s'assemble à partir des plans validés des épisodes passés, chacun raccourci. Claude peut le composer seul, ou avec les plans que tu choisis et une durée maximale par plan.

@@ -1,6 +1,6 @@
 ---
 name: video-da
-description: La direction artistique du mouvement d'un film - trois pistes de style ET de mouvement produites en vrai sur une scène étalon (un plan-clé et une prise courte en brouillon chacune), le banc des modèles sur un même plan, le choix d'un profil d'animation robuste, puis le verrouillage du cadre d'animation. La DA est une décision d'ingénierie : on choisit le style qui absorbe les limites des modèles. Utiliser quand la personne dit « /video-da », « quel style d'animation », « fais le banc d'essai », « teste les modèles ».
+description: La direction artistique du mouvement d'un film - trois pistes de style ET de mouvement produites en vrai sur une scène étalon (deux plans-clés et une prise courte en brouillon chacune), le banc des modèles sur un même plan, le choix d'un profil d'animation robuste, puis le verrouillage du cadre d'animation. La DA est une décision d'ingénierie : on choisit le style qui absorbe les limites des modèles. Utiliser quand la personne dit « /video-da », « quel style d'animation », « fais le banc d'essai », « teste les modèles ».
 argument-hint: "[projet] [scène étalon]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé OpenAI (plans-clés) et BytePlus ou fal (prises)."
 ---
@@ -10,7 +10,8 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
-- Montre, ne décris pas : chaque piste se regarde (plan-clé et prise).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
+- Montre, ne décris pas : chaque piste se regarde (ses deux plans-clés et sa prise).
 - **Tout se paie** : annonce le devis de chaque piste et du banc, attends un oui.
 
 La leçon de Nathalie sur HELO vaut ici mot pour mot : on a choisi l'aquarelle
@@ -25,8 +26,12 @@ d'animation pour la même raison.
 ## Étape 0 : la scène étalon
 
 Une scène représentative et exigeante (un dialogue, un mouvement, un décor du
-film), choisie avec la personne. Ses plans sont découpés (`/video-decoupage`)
-et ses personnages ont leurs références.
+film), choisie avec la personne. Le parcours : le scénario, le découpage de
+cette scène étalon (`/video-decoupage`), la direction artistique (ici), le
+design (`/video-design`), puis le découpage des autres scènes. Ses plans sont
+donc déjà découpés, et ses personnages existent dans l'univers
+(`/video-personnages`) ; leurs planches multi-vues viennent après, dans le
+style que tu verrouilles ici.
 
 ## Étape 1 : trois pistes contrastées
 
@@ -66,5 +71,5 @@ Verrouille le choix :
 - le **modèle par défaut** et la **définition de travail** (brouillon 480p, puis
   définitive 1080p sur les plans validés).
 
-La suite : `/video-design` (planches multi-vues, tests de mouvement),
-`/video-decoupage`.
+La suite : `/video-design` (planches multi-vues, tests de mouvement), puis
+`/video-decoupage` des autres scènes.

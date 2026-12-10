@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Montre où on en est des quatre signatures, en courte liste à cocher.
 - **Le budget est un plafond.** Chaque dépense s'annonce ; au plafond, tout s'arrête et on le dit.
 
@@ -26,7 +27,31 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
   justifient au journal), les signatures attendent toujours.
 - **`--full-auto`** : seule la signature 1 (le plan de production et son
   devis) attend ; le reste s'enchaîne sous le plafond, et s'arrête au premier
-  refus de clé, de crédit ou de plafond.
+  refus de clé, de crédit ou de plafond. Il s'arrête aussi, en tout cas,
+  avant la sortie : le gel du montage, les liens de visionnage,
+  l'agrandissement payant et le doublage ne se font pas seuls. Présente-les
+  à la personne, chacun avec son devis, et attends son oui.
+
+## Le budget
+
+`--auto` et `--full-auto` l'exigent : pas de question à chaque dépense, le
+budget donné au lancement vaut accord et plafond, jamais dépassé. En guidé,
+demande-le (un film sans plafond est un défaut, pas une liberté).
+
+Il devient le plafond du projet dans l'atelier. Lis d'abord les réglages
+(`settings <projet>`) et ce que le projet a déjà coûté (`depenses <projet>`),
+puis pose le plafond : ce qui est déjà dépensé plus le budget. Le champ
+`plafonds` se donne entier (les trois valeurs ; garde les deux autres telles
+que `settings` les rend) :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-settings <projet> --json plafonds.json
+```
+
+avec `{ "plafonds": { "projetUsd": <déjà dépensé + budget>, "sequenceUsd": <inchangé>, "toursParPlan": <inchangé> } }`.
+Si le projet a déjà un plafond plus bas, il reste : seule la personne le
+relève. Tiens aussi le compte toi-même (`depenses <projet>` après chaque lot)
+et arrête-toi au budget, même pour une dépense que l'atelier ne compterait pas.
 
 Rien n'est lu en local : à chaque reprise, l'état se recompose du serveur
 (`film`, `bilan`, `perimes`, `depenses`). Une production s'interrompt et
@@ -37,14 +62,21 @@ reprend là où elle en était.
 | Temps | Commandes |
 |---|---|
 | 0. Fondation | `/video-brief` |
-| 1. Récit | `/video-scenario` (ou `/video-adapter`) |
-| 2. Direction artistique | `/video-da`, `/video-design` |
-| 3. Voix et découpage | `/video-voix`, `/video-decoupage` |
-| 4. Animatique | `/video-animatique` |
-| 5. Plans | `/video-plans` (avec `_rushes`) |
-| 6. Son | `/video-son` |
-| 7. Montage | `/video-montage` |
-| 8. Relecture et sortie | `/video-audit`, `/video-master`, `/video-doublage` |
+| 1. Univers et personnages | `/video-univers`, `/video-personnages`, `/video-voix` |
+| 2. Récit | `/video-scenario` (ou `/video-adapter`) |
+| 3. Scène étalon | `/video-decoupage` de la scène étalon |
+| 4. Direction artistique | `/video-da` |
+| 5. Design | `/video-design` |
+| 6. Découpage | `/video-decoupage` des autres scènes |
+| 7. Animatique | `/video-animatique` |
+| 8. Plans | `/video-plans` (avec `_rushes`) |
+| 9. Son | `/video-son` |
+| 10. Montage | `/video-montage` |
+| 11. Relecture et sortie | `/video-audit`, `/video-master`, `/video-doublage` |
+
+L'animatique demande les personnages (et leurs variantes) et les décors de
+l'univers, et une voix pour chaque personnage qui parle : `/video-voix` vient
+dès que ces personnages existent.
 
 Sur une série, `--episode N` produit l'épisode N (la bible et les arcs restent
 ceux de la saison).
@@ -65,7 +97,11 @@ ceux de la saison).
 ## Les garde-fous
 
 - Les plafonds du projet (tours par plan, budget d'une séquence, du projet)
-  arrêtent avant la dépense : ils se relèvent par la personne seulement.
-- Trois tours au plus par plan, puis on change de façon de faire.
-- Une séquence au son validé est cadenassée : on ne la réécrit pas.
+  arrêtent avant la dépense : ils se relèvent par la personne seulement, dans
+  les dépenses du film, dans l'atelier.
+- Trois tours au plus par plan (le plafond par défaut de l'atelier : trois
+  plans-clés et trois prises), puis on change de façon de faire.
+- Une séquence au son validé est cadenassée : l'atelier y refuse toute
+  écriture (plans, coupes, répliques, sons, traduction, doublage, lèvres)
+  tant que la personne ne l'a pas rouverte.
 - Les refus suivent `templates/refus.md`.

@@ -21,6 +21,7 @@ Ce que le banc d'essai a appris :
 - **Pas de musique du modèle** : le son du modèle reste coupé (c'est le réglage par défaut). La voix, l'ambiance et la musique se posent au montage.
 - **Un teaser ne parle pas** : image et musique seules.
 - **En 720p d'abord**, comme un brouillon ; la définitive vient quand le plan est juste.
+- **Trois tours au plus par plan** ; au-delà, Claude change de façon de faire (un autre plan-clé, une autre durée, un autre modèle) et te le dit. C'est aussi le plafond par défaut de l'atelier : trois prises par plan.
 
 ## Comment ça se passe
 
@@ -32,7 +33,7 @@ Ce que le banc d'essai a appris :
    - la façon d'animer : depuis le plan-clé ; jusqu'à une image de sortie choisie ; ou, pour un plan parlé, avec la réplique déjà dite en référence (Seedance seulement) ;
    - le nombre de prises : une par défaut, deux pour un plan difficile.
 
-   Le coût d'un plan, c'est le prix à la seconde multiplié par la durée et par le nombre de prises (par exemple Seedance en 720p, 5 secondes : environ 1,16 $ la prise). Claude te présente le tableau et le total, au regard de ce qui reste sous les plafonds du projet, et attend ton accord. Les plafonds arrêtent avant la dépense, et toi seul les relèves.
+   Le coût d'un plan, c'est le prix à la seconde multiplié par la durée et par le nombre de prises (par exemple Seedance en 720p, 5 secondes : environ 1,16 $ la prise). Claude te présente le tableau et le total, au regard de ce qui reste sous les plafonds du projet, et attend ton accord. Les plafonds (par plan, par séquence, par projet) arrêtent avant la dépense, et toi seul les relèves, dans les dépenses du film, dans l'atelier.
 4. **Animer** : les prises tournent chez le fournisseur, puis l'atelier les copie sur le stockage dès qu'elles sont prêtes (une à dix minutes). Claude peut aussi lancer plusieurs plans d'un coup, avec ton accord sur le total :
    - tous les plans prêts d'une séquence, ou ceux que tu désignes, chacun avec ses propres réglages ;
    - un bloc de plans en une seule prise Seedance (30 secondes au plus), où chaque plan joue son passage : les raccords y gagnent, et un plan déjà validé ne bouge pas ;

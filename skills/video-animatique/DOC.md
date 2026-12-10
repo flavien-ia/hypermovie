@@ -1,10 +1,10 @@
 # /video-animatique
 
-Makes the animatic of a sequence in the workshop: the breakdown written shot by shot, the lines spoken in the characters' voices, then a key frame drawn for each shot. The sequence then plays as still images, with its voices: the whole film before animating.
+Makes the animatic of a sequence already broken down in the workshop: from its breakdown, the lines spoken in the characters' voices, then a key frame drawn for each shot. The sequence then plays as still images, with its voices: the whole film before animating.
 
 ## When to use it
 
-When a scene is written and you want to see it before paying for animation. You can also ask for it in your own words: "make the animatic", "draw the key frames", "put the scene into images".
+When a scene is broken down (`/video-decoupage`) and you want to see it before paying for animation. You can also ask for it in your own words: "make the animatic", "draw the key frames", "put the scene into images".
 
 A shot goes through four states: written (a place, a duration, its breakdown), key frame (a validated image), animated (a validated take), sound (its lines spoken and placed). The animatic brings the whole sequence to the key frame stage, with its voices. You watch it, you correct it, and only then do you animate (`/video-plans`): this is where rhythm and cost are won.
 
@@ -13,14 +13,14 @@ A sequence adapted from an album of the universe (`/video-adapter`) already arri
 What you can specify when you launch it:
 
 - **The project**: the film concerned.
-- **The sequence or the scene**: a sequence that already exists, or a new one, which Claude creates empty in the project's format (16:9 for a film, 9:16 for a vertical format).
+- **The sequence or the scene**: a sequence already broken down, or the scene it comes from. A scene without a sequence, or a sequence without a breakdown, goes through `/video-decoupage` first.
 
 ## How it works
 
 1. **The workshop and the keys**: Claude checks your access and your keys (storage, OpenAI for the key frames, ElevenLabs for the lines). Without access, it has you connect the workshop (`/video-connect`). A missing key is pasted into Mon compte, on the workshop, never into the conversation.
-2. **The sequence**: Claude takes the sequence you named, or creates it. It also reads the project's universe: the characters, their variants and the settings.
-3. **The breakdown**: from the scene (the screenplay, or what you tell it), Claude writes the breakdown shot by shot: the shot size (wide shot, medium shot, close-up...), the angle, the camera movement, the action in the present tense in one or two sentences, the sound, why this shot (a shot that cannot answer is cut) and its duration. It shows it to you as a list and adjusts it with you before placing it in the workshop. It is free and reversible: a shot can be corrected, moved or removed. The sequence already plays in the workshop, as grey cards each carrying the name of its shot.
-4. **The lines**: every character who speaks must have their voice (otherwise `/video-voix` first). Each line is placed on its shot, with a performance note and the moment it falls. Claude announces the cost (a few cents for a whole scene, on your ElevenLabs key) and waits for your agreement before having them spoken. Each voice is placed on the Voix track, at the planned moment in its shot; the shot gets longer if the voice runs over. Claude compares what was actually said with the text: a word that differs is corrected in the lexicon (`/video-voix`), then spoken again. A one-word line works badly: a sentence is better.
+2. **The sequence**: Claude takes the sequence you named, or that of your scene. If it does not exist or is not broken down, it stops and sends you to `/video-decoupage`. It also reads the project's universe: the characters, their variants and the settings.
+3. **The breakdown reread**: Claude shows you as a list the breakdown already in place (for each shot, its size, its angle, its movement, its action, its sound, its reason and its duration), without rewriting it. A small retouch is free and reversible: a shot can be corrected, moved or removed. A scene to break down again goes back through `/video-decoupage`.
+4. **The lines**: every character who speaks must have their voice (otherwise `/video-voix` first). The lines come from the breakdown; if one is missing, Claude places it on its shot, with a performance note and the moment it falls. Claude announces the cost (a few cents for a whole scene, on your ElevenLabs key) and waits for your agreement before having them spoken. Each voice is placed on the Voix track, at the planned moment in its shot; the shot gets longer if the voice runs over. Claude compares what was actually said with the text: a word that differs is corrected in the lexicon (`/video-voix`), then spoken again. A one-word line works badly: a sentence is better.
 5. **The key frames**: for each shot, Claude picks its references from the universe. It casts the variant (the outfit, the age) rather than the character, and the setting. The image starts from the shot's breakdown, plus what is missing (the light, where everyone stands in the frame). No text in the image. By default, two images per shot, in medium quality, a few cents each. Claude announces the total (for example "12 shots, 24 images, about $1") and waits for your agreement. The images are drawn in parallel in the workshop, in one to three minutes.
 
    For a block of shots that take place in the same place at the same time, Claude prefers the storyboard: the key frames of two to twelve shots drawn in a single grid image (same light, same costumes, same settings), then cut up, one cell per shot. One image instead of twelve, and continuity that holds.
@@ -31,18 +31,19 @@ What you can specify when you launch it:
 
 ## What it creates for you
 
-- The sequence in the workshop (created if it did not exist), with its shot-by-shot breakdown
+- The sequence's breakdown, reread with you and retouched if needed
 - The lines placed on their shots, spoken in their character's voice on the Voix track
 - The key frames of each shot, including the one the shot plays
 - A sequence that plays from start to finish as still images, with its voices
 
-What is not done: animating the shots, which is the work of `/video-plans`.
+What is not done: the breakdown itself, which is the work of `/video-decoupage`, and animating the shots, which is the work of `/video-plans`.
 
 ## Prerequisites
 
 - A registered access to the workshop (`/start-hypermovie` or `/video-connect`)
 - Node.js installed on your computer
 - In Mon compte: storage, an OpenAI key (the key frames) and an ElevenLabs key (the lines)
+- A sequence broken down (`/video-decoupage`)
 - The characters, their variants and the settings in the project's universe
 - The voice of each character who speaks (`/video-voix`)
 - Your agreement on the announced cost, before the lines and before the key frames

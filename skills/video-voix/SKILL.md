@@ -1,8 +1,8 @@
 ---
 name: video-voix
-description: Le casting vocal d'un film, d'une série ou d'un teaser dans l'atelier du Studio Entremondes : pour chaque personnage qui parle, trois voix décrites et dites sur une réplique étalon, que la personne écoute et choisit ; ou une voix depuis un fichier dont elle a les droits. La voix retenue entre dans l'univers et suit le personnage dans toutes les œuvres. Règle aussi le lexique de prononciation (les noms propres). Utiliser quand la personne dit « /video-voix », « trouve la voix d'Eva », « casting vocal », « il faut des voix pour les personnages », ou avant de faire dire les répliques.
+description: Le casting vocal d'un film, d'une série ou d'un teaser dans l'atelier du Studio Entremondes : pour chaque personnage qui parle, trois voix décrites et dites sur une réplique étalon, que la personne écoute et choisit ; ou une voix depuis un fichier dont elle a les droits, ou une voix de son propre compte ElevenLabs. La voix retenue entre dans l'univers et suit le personnage dans toutes les œuvres. Pose aussi la bible de voix (la manière de parler de chacun, que le découpage relit) et règle le lexique de prononciation (les noms propres). Utiliser quand la personne dit « /video-voix », « trouve la voix d'Eva », « casting vocal », « il faut des voix pour les personnages », « la bible de voix », « comment ils parlent », ou avant de faire dire les répliques.
 argument-hint: "[projet] [personnage]"
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) et une clé ElevenLabs dans Mon compte."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) et une clé ElevenLabs dans Mon compte pour créer, garder, brancher et faire parler une voix (téléverser une voix depuis un fichier s'en passe)."
 ---
 
 # Le casting vocal
@@ -10,6 +10,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 ## Communication
 
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français).
+- En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne : dis ce que tu fais.
 - **C'est la personne qui choisit une voix, à l'écoute.** Tu proposes, tu fais écouter, tu ne gardes ni ne retiens rien sans son choix explicite.
 - Montre l'avancement en courte liste à cocher, un personnage par ligne.
@@ -21,7 +22,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 
 ## Les règles du studio
 
-- **Des voix à nous.** Jamais une voix de bibliothèque, jamais le clone d'une personne réelle. Une voix se crée en la décrivant, depuis un fichier dont la personne a les droits (sa propre création, par exemple une voix déjà conçue pour le projet), ou en branchant une voix de son propre compte ElevenLabs (règle des projets du studio : jamais une voix de bibliothèque).
+- **Des voix à nous.** Jamais le clone d'une personne réelle. Une voix se crée en la décrivant, depuis un fichier dont la personne a les droits (sa propre création, par exemple une voix déjà conçue pour le projet), ou en branchant une voix de son propre compte ElevenLabs, bibliothèque publique comprise si elle l'y a ajoutée elle-même.
 - Une voix appartient au **personnage** et le suit dans tous les films et séries de l'univers. Une variante (une tenue, un âge) hérite de la voix du personnage, sauf si elle a la sienne.
 - Le lexique de l'univers dit comment les noms propres se prononcent (« HELO » se dit « Hélo »). Chaque réplique y passe avant d'être dite.
 
@@ -31,7 +32,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
 ```
 
-En cas d'erreur, invoque `video-connect`. Regarde `cles.elevenlabs` : sans elle, on ne peut ni décrire une voix ni l'essayer (on peut seulement en téléverser une). Dis-le en une phrase et renvoie vers **Mon compte** de l'atelier (onglet HyperMovie), sans jamais demander la clé dans la conversation.
+En cas d'erreur, invoque `video-connect`. Regarde `cles.elevenlabs`. Sans elle, l'atelier refuse le casting (décrire trois voix), garder une proposition, vérifier ou brancher une voix du compte ElevenLabs, et l'essai d'une voix (la faire parler). Restent possibles : téléverser une voix depuis un fichier, écouter et poser un effet, régler, ranger et rendre les voix, les préréglages et le lexique. Dis-le en une phrase et renvoie vers **Mon compte** de l'atelier (onglet HyperMovie), sans jamais demander la clé dans la conversation.
 
 ## Étape 1 : qui parle ?
 
@@ -48,8 +49,8 @@ Avant le timbre, la manière de parler : le niveau de langue (et d'où il vient)
 le rythme, ce que chacun ne dit jamais, ses tics, ce qui le trahit. Elle se
 remplit avec la personne, à partir de `${CLAUDE_SKILL_DIR}/../../templates/bible-voix-squelette.md`,
 se fait juger par `_juge` (grille `voix` : chaque réplique d'échantillon, sans
-le nom, doit trahir qui parle), puis devient un texte du projet, que le
-découpage et les dialogues relisent :
+le nom, doit trahir qui parle), puis devient un texte du projet, que
+`/video-decoupage` relit avant d'écrire les répliques :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-doc <projet> --kind voix --title "Bible de voix" --body-file bible-voix.md
@@ -97,7 +98,7 @@ Le fichier devient l'étalon, sur le stockage du propriétaire de l'univers : ri
 
 ### Ou depuis son compte ElevenLabs
 
-Une voix que la personne a déjà dans son compte (« My Voices », « Copy voice ID ») ; une voix de la bibliothèque publique doit d'abord y être ajoutée. Vérifier, puis brancher, sans rien dépenser :
+Une voix que la personne a déjà dans son compte (« My Voices », « Copy voice ID »). Une voix de la bibliothèque publique d'ElevenLabs est permise une fois que la personne l'a ajoutée elle-même à son compte. Il faut sa clé ElevenLabs dans Mon compte, même pour vérifier. Vérifier, puis brancher, sans rien dépenser :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" link-voice <projet> --id <identifiant ElevenLabs> --check

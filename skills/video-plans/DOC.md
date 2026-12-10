@@ -21,6 +21,7 @@ What the test bench taught:
 - **No music from the model**: the model's sound stays muted (the default setting). Voice, ambience and music are placed at the edit.
 - **A teaser does not speak**: image and music only.
 - **720p first**, as a draft; the final version comes when the shot is right.
+- **Three rounds at most per shot**; beyond that, Claude changes approach (another key frame, another duration, another model) and tells you. It is also the workshop's default ceiling: three takes per shot.
 
 ## How it works
 
@@ -32,7 +33,7 @@ What the test bench taught:
    - the way of animating: from the key frame; towards a chosen exit image; or, for a speaking shot, with the already spoken line as a reference (Seedance only);
    - the number of takes: one by default, two for a difficult shot.
 
-   The cost of a shot is the price per second multiplied by the duration and by the number of takes (for example Seedance in 720p, 5 seconds: about $1.16 per take). Claude shows you the table and the total, against what remains under the project's ceilings, and waits for your agreement. The ceilings stop things before the spending, and only you can raise them.
+   The cost of a shot is the price per second multiplied by the duration and by the number of takes (for example Seedance in 720p, 5 seconds: about $1.16 per take). Claude shows you the table and the total, against what remains under the project's ceilings, and waits for your agreement. The ceilings (per shot, per sequence, per project) stop things before the spending, and only you can raise them, in the film's spending, in the workshop.
 4. **Animating**: the takes run at the provider, then the workshop copies them to storage as soon as they are ready (one to ten minutes). Claude can also launch several shots at once, with your agreement on the total:
    - all the ready shots of a sequence, or the ones you name, each with its own settings;
    - a block of shots in a single Seedance take (30 seconds at most), where each shot plays its part: continuity benefits, and an already validated shot does not move;
