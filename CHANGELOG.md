@@ -3,6 +3,11 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
+## À venir
+
+### Corrections
+- **Le contrôle du film et la fabrication du master passent aussi par le connecteur.** Sans jeton d'accès enregistré sur l'ordinateur, ces deux commandes répondaient encore qu'il n'y avait aucun accès.
+
 ## 0.6.0 (2026-12-11)
 
 ### Nouveautés

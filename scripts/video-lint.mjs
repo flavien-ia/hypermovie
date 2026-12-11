@@ -33,16 +33,26 @@ const S_PAR_CARACTERE = 0.07;
 /** La durée d'un film peut s'écarter de sa cible dans ces bornes sans qu'on le signale. */
 const TOLERANCE_CIBLE = 0.1;
 
+/**
+ * Branché au connecteur de l'atelier : le jeton de session passé en variable
+ * (outil jeton_session), jamais écrit sur le disque, et pour l'atelier seul.
+ */
+const SESSION = process.env.STUDIO_SESSION?.trim() || null;
+const ATELIER = "https://app.studio-entremondes.fr";
+const SANS_ACCES =
+  "Aucun accès : appeler l'outil jeton_session du connecteur studio-entremondes, puis relancer la même commande précédée de STUDIO_SESSION=<le jeton> (sans jamais l'écrire dans un fichier). Si le connecteur n'est pas branché : `/video-connect`.";
+
 function acces() {
+  if (SESSION) return { url: ATELIER, token: SESSION };
   for (const f of [join(homedir(), ".hypermovie", "acces.json"), join(homedir(), ".hyperbd", "acces.json")]) {
     if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
   }
-  throw new Error("Aucun accès enregistré : lancer `/video-connect`.");
+  throw new Error(SANS_ACCES);
 }
 
 async function appel(chemin) {
   const a = acces();
-  const base = (lire("url") ?? a.url).replace(/\/$/, "");
+  const base = (SESSION ? ATELIER : (lire("url") ?? a.url)).replace(/\/$/, "");
   const r = await fetch(`${base}/api/v1${chemin}`, { headers: { authorization: `Bearer ${a.token}` } });
   const t = await r.text();
   const d = t ? JSON.parse(t) : {};

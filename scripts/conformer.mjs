@@ -48,16 +48,26 @@ for (let i = 0; i < reste.length; i++) {
 
 // --- L'atelier : le même accès que studio.mjs ------------------------------------
 
+/**
+ * Branché au connecteur de l'atelier : le jeton de session passé en variable
+ * (outil jeton_session), jamais écrit sur le disque, et pour l'atelier seul.
+ */
+const SESSION = process.env.STUDIO_SESSION?.trim() || null;
+const ATELIER = "https://app.studio-entremondes.fr";
+const SANS_ACCES =
+  "Aucun accès : appeler l'outil jeton_session du connecteur studio-entremondes, puis relancer la même commande précédée de STUDIO_SESSION=<le jeton> (sans jamais l'écrire dans un fichier). Si le connecteur n'est pas branché : `/video-connect`.";
+
 function lireAcces() {
+  if (SESSION) return { url: ATELIER, token: SESSION };
   for (const f of [join(homedir(), ".hypermovie", "acces.json"), join(homedir(), ".hyperbd", "acces.json")]) {
     if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
   }
-  throw new Error("Aucun accès enregistré. Lancer `/video-connect` pour relier un compte de l'atelier.");
+  throw new Error(SANS_ACCES);
 }
 
 async function appel(chemin) {
   const { url, token } = lireAcces();
-  const r = await fetch(`${(typeof o.url === "string" ? o.url : url).replace(/\/$/, "")}/api/v1${chemin}`, {
+  const r = await fetch(`${(!SESSION && typeof o.url === "string" ? o.url : url).replace(/\/$/, "")}/api/v1${chemin}`, {
     headers: { authorization: `Bearer ${token}` },
   });
   const texte = await r.text();
