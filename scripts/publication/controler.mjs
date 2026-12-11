@@ -36,6 +36,9 @@ const sha = (octets) => createHash("sha256").update(octets).digest("hex");
 
 /** Le jeton du harnais : l'atelier ne sert l'archive d'HyperMovie qu'aux comptes qui l'ont. */
 function jetonDuHarnais() {
+  // Branché au seul connecteur : le jeton de session (outil jeton_session), passé en variable.
+  const session = process.env.STUDIO_SESSION?.trim();
+  if (session) return session;
   for (const f of [path.join(homedir(), ".hypermovie", "acces.json"), path.join(homedir(), ".hyperbd", "acces.json")]) {
     try {
       if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8")).token ?? null;
