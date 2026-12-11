@@ -177,12 +177,24 @@ import { basename, dirname, join, resolve } from "node:path";
 const FICHIER_ACCES = join(homedir(), ".hypermovie", "acces.json");
 const FICHIER_ACCES_BD = join(homedir(), ".hyperbd", "acces.json");
 
+/**
+ * Branché au connecteur de l'atelier : le jeton de session (une heure) que
+ * Claude obtient par l'outil `jeton_session` et passe à chaque appel, en
+ * variable d'environnement. Il n'est jamais écrit sur le disque.
+ */
+function accesDeSession() {
+  const jeton = process.env.STUDIO_SESSION?.trim();
+  return jeton ? { url: `https://${ATELIER_OFFICIEL}`, token: jeton, session: true } : null;
+}
+
 function lireAcces() {
+  const session = accesDeSession();
+  if (session) return session;
   for (const f of [FICHIER_ACCES, FICHIER_ACCES_BD]) {
     if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
   }
   throw new Error(
-    "Aucun accès enregistré. Lancer `/video-connect` pour relier un compte de l'atelier.",
+    "Aucun accès : appeler l'outil jeton_session du connecteur studio-entremondes, puis relancer la même commande précédée de STUDIO_SESSION=<le jeton> (sans jamais l'écrire dans un fichier). Si le connecteur n'est pas branché : `/video-connect`.",
   );
 }
 
@@ -318,6 +330,11 @@ async function appel(chemin, options = {}) {
     throw new Error(`Réponse illisible (${reponse.status}) : ${texte.slice(0, 200)}`);
   }
   if (!reponse.ok) {
+    if (reponse.status === 401 && process.env.STUDIO_SESSION) {
+      throw new Error(
+        "Jeton de session périmé (il dure une heure) ou accès retiré : en redemander un par l'outil jeton_session du connecteur studio-entremondes, puis relancer.",
+      );
+    }
     const m = data?.error?.message ?? `HTTP ${reponse.status}`;
     /**
      * Le DÉTAIL, pas seulement le message.

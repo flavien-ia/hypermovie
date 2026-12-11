@@ -392,8 +392,14 @@ async function cmdCheck() {
   });
 }
 
-/** Le jeton enregistré par `/video-connect` (ou repris d'HyperBD), s'il existe. */
+/**
+ * Le jeton qui ouvre le téléchargement : celui de la session du connecteur
+ * (variable STUDIO_SESSION, jamais écrite sur le disque), sinon celui
+ * enregistré par `/video-connect` (ou repris d'HyperBD), s'il existe.
+ */
 function jetonDuHarnais() {
+  const session = process.env.STUDIO_SESSION?.trim();
+  if (session) return session;
   for (const f of [path.join(homedir(), ".hypermovie", "acces.json"), path.join(homedir(), ".hyperbd", "acces.json")]) {
     try {
       if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8")).token ?? null;

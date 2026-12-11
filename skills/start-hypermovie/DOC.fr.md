@@ -6,7 +6,7 @@ Prépare tout, une seule fois, pour travailler avec HyperMovie : ton ordinateur 
 
 Juste après avoir installé le plugin, avant ton premier film. Tu peux aussi dire « installe HyperMovie » ou « prépare tout pour la vidéo ».
 
-Si HyperBD est déjà relié à l'atelier sur le même ordinateur, son accès est repris : tu n'as pas de nouveau jeton à créer.
+HyperMovie déclare le connecteur « studio-entremondes », le même qu'HyperBD : tu le connectes une fois avec ton compte, sans jeton à créer ni à coller.
 
 ## Comment ça se passe
 
@@ -18,7 +18,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher : la machi
 
    Sans accord, on continue : tout ce qui se fait dans l'atelier marche quand même. Claude regardera seulement moins bien les prises, et le master se tirera dans l'atelier.
 
-3. **L'atelier** : Claude relie Claude Code à ton atelier, comme le fait `/video-connect`. Si HyperBD est déjà relié sur cet ordinateur, son accès est repris sans rien te demander, et Claude te le dit (à quel compte il appartient, sur quel atelier) ; pour relier un autre compte, ce sera `/video-connect`. Sinon, tu crées un jeton d'accès dans l'atelier, avec ses trois droits (Lire, Écrire, Générer), et tu le colles dans la conversation : c'est le seul secret qui s'y colle, et il reste dans l'historique de la conversation, d'où l'intérêt d'un jeton créé exprès pour Claude Code.
+3. **L'atelier** : Claude relie Claude à ton atelier, comme le fait `/video-connect`. Par le connecteur « studio-entremondes » : s'il n'est pas encore branché, Claude te dit comment le connecter une fois (dans Claude Code, `/mcp` ; dans l'application Claude, les connecteurs), tu te connectes avec ton compte, tu laisses les trois droits cochés (Lire, Écrire, Générer) et tu autorises. Si tu préfères une clé d'API : l'accès d'HyperBD est repris s'il existe sur cet ordinateur, sinon tu crées un jeton dans l'atelier, onglet « Connecter Claude », et tu le colles dans la conversation, où il reste dans l'historique, d'où l'intérêt d'un jeton créé exprès pour Claude Code.
 
 4. **Le stockage et les clés** : les fichiers d'un film (prises, images, sons) se rangent sur ton stockage Cloudflare R2. S'il manque, Claude te l'explique en une phrase et te renvoie vers « Mon compte », dans l'atelier. Il te dit aussi, en une ligne par clé, ce que les autres ouvrent :
    - **OpenAI** : les plans-clés et les traductions ;
@@ -44,7 +44,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher : la machi
 
 - Node.js sur ton ordinateur, s'il manquait
 - ffmpeg sur ton ordinateur, s'il manquait et que tu as dit oui
-- L'accès à l'atelier : celui d'HyperBD repris, ou un nouveau jeton enregistré dans ton dossier personnel
+- L'accès à l'atelier : par le connecteur, un accès accordé par ton compte, sans rien d'enregistré sur ton ordinateur ; par un jeton, celui d'HyperBD repris, ou un nouveau jeton enregistré dans ton dossier personnel
 - Un point clair sur ton stockage et sur tes clés
 - Le mode tuto activé, si tu l'as demandé
 
@@ -56,7 +56,7 @@ Ce qui n'est pas fait :
 ## Prérequis
 
 - Le plugin HyperMovie installé
-- Un compte sur l'atelier : le jeton et les clés se règlent dans son « Mon compte »
+- Un compte sur l'atelier : l'accès de Claude et les clés se règlent dans son « Mon compte »
 - Pour produire : un stockage Cloudflare R2, et les clés des services dont tu as besoin, chacune payée sur ton propre compte
 
 Node.js et ffmpeg ne sont pas à installer avant : la commande s'en charge s'ils manquent.

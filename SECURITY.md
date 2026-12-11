@@ -53,9 +53,34 @@ installé est bien ce qui a été publié.
     `brew install ffmpeg` sur macOS, le gestionnaire de paquets du système sur
     Linux). Sans lui, tout ce qui se fait dans l'atelier marche quand même.
 
+## Le connecteur de l'atelier
+
+Le plugin déclare un connecteur, **studio-entremondes**
+(`https://app.studio-entremondes.fr/mcp`, fichier `.mcp.json`), le même
+qu'HyperBD. Vous le connectez une fois avec votre compte de l'atelier, dans
+votre navigateur, en choisissant ce que Claude peut faire (lire, écrire,
+générer) : aucun jeton à copier, rien d'enregistré sur votre ordinateur.
+L'accès se retire d'un clic dans Mon compte, onglet « Connecter Claude ».
+
+Pour son script (les fichiers, les mesures, les commandes qui enchaînent
+plusieurs gestes, la mise à jour), Claude demande au connecteur un **jeton de
+session d'une heure**, avec les mêmes droits, qu'il passe à chaque commande en
+variable d'environnement (`STUDIO_SESSION`). Ce jeton n'est jamais écrit dans un
+fichier ; il passe par la conversation, le temps de sa vie, et cesse de valoir
+dès que l'accès est retiré.
+
+Le connecteur annonce ses retraits (outil `retirer`) comme destructeurs : Claude
+vous demande votre accord avant. Le garde-fou du plugin, lui, ne voit que les
+commandes et les fichiers : un retrait fait par le connecteur ne passe pas par
+lui.
+
+Le jeton d'accès d'avant (`/video-connect`, ci-dessous) reste possible, pour qui
+préfère une clé ou pour un assistant qui ne sait pas brancher un connecteur.
+
 ## Ce qu'il touche sur votre machine
 
-- `~/.hypermovie/acces.json` : l'adresse de l'atelier et le jeton d'accès que
+- `~/.hypermovie/acces.json`, seulement si vous passez par un jeton plutôt que
+  par le connecteur : l'adresse de l'atelier et le jeton d'accès que
   vous avez donné à `/video-connect`, en lecture réservée à votre compte (mode
   0600). S'il n'existe pas, l'accès d'HyperBD (`~/.hyperbd/acces.json`) est lu,
   jamais modifié.
@@ -71,13 +96,13 @@ installé est bien ce qui a été publié.
 ## Ce qu'il fait sur le réseau
 
 - **L'atelier** : `app.studio-entremondes.fr` (ou l'adresse que vous avez
-  donnée à `/video-connect`), avec votre jeton. C'est là que vivent les films,
+  donnée à `/video-connect`), par le connecteur ou avec votre jeton. C'est là que vivent les films,
   leurs plans, leurs sons et leurs versions.
 - **Votre stockage**, par les seules adresses signées que l'atelier lui donne :
   envoyer un fichier (une voix, un enregistrement, un master tiré sur la
   machine), télécharger une prise ou un son pour les regarder.
 - Pour la mise à jour : l'atelier, pour lire la version publiée et télécharger
-  l'archive (avec votre jeton : HyperMovie n'est ouvert qu'à quelques comptes),
+  l'archive (avec votre jeton de session ou votre jeton : HyperMovie n'est ouvert qu'à quelques comptes),
   et `github.com`, sans jeton, pour confirmer son empreinte et télécharger sa
   signature.
 - **Vos clés d'API ne transitent jamais par le plugin.** Elles sont saisies
@@ -140,7 +165,7 @@ la **signature** de l'archive (plus bas, « Archives signées »), puis son
 **empreinte**. Chaque version publiée a une empreinte SHA-256, affichée sur la page de
 téléchargement de l'atelier et dans les notes de la release GitHub
 correspondante ; GitHub calcule aussi la sienne sur l'archive de la release.
-`/update-hypermovie` télécharge l'archive par l'atelier (avec le jeton du harnais :
+`/update-hypermovie` télécharge l'archive par l'atelier (avec l'accès du harnais :
 HyperMovie n'est ouvert qu'à quelques comptes), calcule son empreinte, et
 ne l'installe que si :
 

@@ -64,4 +64,4 @@ What is not done:
 - The workshop and GitHub reachable at the time of the update
 - On your computer, the tool that checks signatures, in a recent enough version (Claude tells you how to install it if it is missing)
 
-The published version is read on the workshop without an account. The archive is downloaded with the harness token, the one `/video-connect` saved: HyperMovie is open to a few accounts only.
+The published version is read on the workshop without an account. The archive is downloaded with the harness access, HyperMovie being open to a few accounts only: the connector's session token, or the one `/video-connect` saved.

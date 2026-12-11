@@ -1,7 +1,7 @@
 ---
 name: update-hypermovie
 description: Met le plugin HyperMovie à jour vers la dernière version publiée. Lit d'abord comment il a été installé : suivi par Claude Code (marketplace), la mise à jour lui appartient et on indique la commande ; téléversé à la main dans Claude Desktop, on télécharge, on vérifie la signature et l'empreinte, on remplace. Utiliser quand la personne dit « /update-hypermovie », « mets à jour HyperMovie », « y a-t-il une nouvelle version ? », ou demande si son plugin est à jour.
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js 18 ou plus et l'outil `ssh-keygen`, qui vérifie la signature de l'archive. La version publiée se lit sur l'atelier sans compte ; l'archive se télécharge avec le jeton du harnais, celui que `/video-connect` a enregistré (HyperMovie n'est ouvert qu'à quelques comptes)."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js 18 ou plus et l'outil `ssh-keygen`, qui vérifie la signature de l'archive. La version publiée se lit sur l'atelier sans compte ; l'archive se télécharge avec l'accès du harnais, le jeton de session du connecteur ou celui que `/video-connect` a enregistré (HyperMovie n'est ouvert qu'à quelques comptes)."
 ---
 
 # Mettre HyperMovie à jour
@@ -40,6 +40,8 @@ Lis le JSON :
 ```bash
 node "$PLUGIN_DIR/scripts/update/update-hypermovie.mjs" download
 ```
+
+HyperMovie n'étant ouvert qu'à quelques comptes, l'atelier veut savoir qui télécharge. Par le connecteur studio-entremondes, demande un jeton de session (outil `jeton_session`) et passe-le en tête de la commande (`STUDIO_SESSION=<jeton> node …`), sans jamais l'écrire dans un fichier ; sans connecteur, le script reprend le jeton enregistré par `/video-connect`.
 
 Le JSON donne `file` (l'archive, dans `~/.hypermovie/updates/`), `signatureFile` (sa signature, rangée à côté), `version`, `files`, `sha256`, `sha256Verified` et `signatureVerified`.
 

@@ -4,19 +4,19 @@ Le harnais vidéo du Studio Entremondes : faire un film, une série ou un teaser
 
 **Version 0.5.0.** Toute la chaîne, du brief au master doublé.
 
-HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul jeton d'accès sert aux deux (celui d'HyperBD est repris s'il existe). Ils partagent un cœur, écrit une fois et embarqué par chacun (`socle.json`) : le client de l'atelier, les juges et leur format, la méthode d'écriture, la mise à jour vérifiée.
+HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul connecteur sert aux deux, « studio-entremondes » : vous le connectez une fois avec votre compte de l'atelier, sans jeton à copier (un jeton d'accès reste possible, et celui d'HyperBD est alors repris s'il existe). Ils partagent un cœur, écrit une fois et embarqué par chacun (`socle.json`) : le client de l'atelier, les juges et leur format, la méthode d'écriture, la mise à jour vérifiée.
 
 ## S'installer
 
 1. Télécharger l'archive depuis la page de documentation de l'atelier (`/documentation/hypermovie`), et la déposer dans Claude Desktop (Personnaliser, Plugins, Téléverser).
-2. Taper `/start-hypermovie` dans Claude Code : Node.js, ffmpeg (avec votre accord), le jeton d'accès, le tour des clés.
+2. Taper `/start-hypermovie` dans Claude Code : Node.js, ffmpeg (avec votre accord), la connexion à l'atelier, le tour des clés.
 3. Taper `/tuto-hypermovie --activer` pour être accompagné pas à pas jusqu'au premier montage figé, en miroir du Guide de l'atelier.
 
 ## Les commandes
 
 | Temps | Commandes | Ce qui s'y passe |
 |---|---|---|
-| Fondation | `/start-hypermovie`, `/video-connect`, `/new-video`, `/video-brief` | la machine, le jeton, les clés ; le projet (film, série ou teaser, format, cadence, durée) ; le brief et son devis |
+| Fondation | `/start-hypermovie`, `/video-connect`, `/new-video`, `/video-brief` | la machine, la connexion à l'atelier, les clés ; le projet (film, série ou teaser, format, cadence, durée) ; le brief et son devis |
 | Récit | `/video-univers`, `/video-personnages`, `/video-scenario`, `/video-adapter` | la Toile avec des durées ; la bible, les arcs et les épisodes d'une série ; ou l'adaptation d'un album de l'univers |
 | Direction artistique | `/video-da`, `/video-design` | le style du mouvement sur une scène étalon, le banc des modèles, le cadre d'animation ; les personnages et les décors, leurs tests de mouvement |
 | Voix et découpage | `/video-voix`, `/video-decoupage` | la bible de voix et le casting vocal ; le découpage technique et les dialogues, plan par plan |

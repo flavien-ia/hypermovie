@@ -64,4 +64,4 @@ Ce qui n'est pas fait :
 - L'atelier et GitHub joignables au moment de la mise à jour
 - Sur ton ordinateur, l'outil qui vérifie les signatures, dans une version assez récente (Claude te dit comment l'installer s'il manque)
 
-La version publiée se lit sur l'atelier sans compte. L'archive se télécharge avec le jeton du harnais, celui que `/video-connect` a enregistré : HyperMovie n'est ouvert qu'à quelques comptes.
+La version publiée se lit sur l'atelier sans compte. L'archive se télécharge avec l'accès du harnais, HyperMovie n'étant ouvert qu'à quelques comptes : le jeton de session du connecteur, ou celui que `/video-connect` a enregistré.

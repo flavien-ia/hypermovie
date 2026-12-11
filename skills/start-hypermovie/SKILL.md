@@ -12,7 +12,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js s
 - En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de chemin interne.
 - Montre l'avancement sous forme d'une courte liste à cocher : la machine, l'atelier, le stockage, la suite.
-- **Un seul secret se colle dans la conversation : le jeton d'accès.** Les clés d'API se collent dans Mon compte, sur l'atelier.
+- **Par le connecteur, aucun secret ne passe par la conversation.** Sans lui, un seul s'y colle : le jeton d'accès. Les clés d'API se collent dans Mon compte, sur l'atelier.
 
 ## Étape 1 : Node.js
 
@@ -40,12 +40,12 @@ Sans accord, continue : tout ce qui se fait dans l'atelier marche quand même ; 
 
 ## Étape 3 : l'atelier
 
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
-```
+HyperMovie déclare le connecteur **studio-entremondes**, le même qu'HyperBD. Appelle son outil `moi`.
 
-- **Ça répond avec un compte** : l'accès existe, le plus souvent celui d'HyperBD, repris sur cette machine. Garde-le **sans rien demander**, et dis-le : à qui il appartient, sur quel atelier (`atelier`), et que c'est l'accès d'HyperBD qui sert si HyperMovie n'en avait pas à lui. Si l'adresse n'est pas `https://app.studio-entremondes.fr`, dis-le aussi (un atelier local d'essai, par exemple). La personne qui veut un autre compte le fera par `/video-connect`. Vérifie les droits du jeton (`token.scopes`) comme à l'étape 3 de `video-connect`.
-- **Ça répond une erreur** : suis les étapes 1 à 3 de la skill `video-connect` (le jeton, son enregistrement, les clés).
+- **Il répond avec un compte** : l'accès existe. Dis à qui il appartient, vérifie ses droits (`token.scopes`) comme à l'étape 3 de `video-connect`, et passe à l'étape 4.
+- **Le connecteur demande une connexion, ou ses outils ne sont pas là** : suis l'étape 0 de la skill `video-connect` (la connexion par le compte, sans rien copier) ; si la personne préfère une clé d'API, ses étapes 0 bis à 3 (l'accès d'HyperBD repris s'il existe, sinon un jeton).
+
+Par le connecteur, le script de l'atelier travaille avec le jeton de session de l'outil `jeton_session`, passé en tête de chaque commande (`STUDIO_SESSION=<jeton> node …`), jamais écrit dans un fichier ni montré ; périmé, redemande-le.
 
 ## Étape 4 : le stockage et les clés
 

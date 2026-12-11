@@ -6,7 +6,7 @@ Gets everything ready, once, to work with HyperMovie: your computer (Node.js and
 
 Right after installing the plugin, before your first film. You can also say "install HyperMovie" or "get everything ready for video".
 
-If HyperBD is already linked to the workshop on the same computer, its access is reused: you have no new token to create.
+HyperMovie declares the "studio-entremondes" connector, the same as HyperBD: you connect it once with your account, with no token to create or paste.
 
 ## How it works
 
@@ -18,7 +18,7 @@ Claude shows progress as a short checklist: the machine, the workshop, the stora
 
    Without your agreement, you carry on: everything done in the workshop still works. Claude will simply look at the takes less well, and the master will be rendered in the workshop.
 
-3. **The workshop**: Claude links Claude Code to your workshop, as `/video-connect` does. If HyperBD is already linked on this computer, its access is reused without asking you anything, and Claude tells you so (which account it belongs to, on which workshop); to link another account, use `/video-connect`. Otherwise, you create an access token in the workshop, with its three rights (Read, Write, Generate), and paste it into the conversation: it is the only secret that is pasted there, and it stays in the conversation history, which is why a token created just for Claude Code is best.
+3. **The workshop**: Claude links Claude to your workshop, as `/video-connect` does. Through the "studio-entremondes" connector: if it is not connected yet, Claude tells you how to connect it once (in Claude Code, `/mcp`; in the Claude app, the connectors), you sign in with your account, keep the three rights ticked (Read, Write, Generate) and authorize. If you prefer an API key: HyperBD's access is reused if it exists on this computer, otherwise you create a token in the workshop, "Connecter Claude" (Connect Claude) tab, and paste it into the conversation, where it stays in the history, which is why a token created just for Claude Code is best.
 
 4. **The storage and the keys**: a film's files (takes, images, sounds) are stored on your Cloudflare R2 storage. If it is missing, Claude explains it in one sentence and sends you to "Mon compte" (My account), in the workshop. It also tells you, in one line per key, what the others open:
    - **OpenAI**: the key frames and the translations;
@@ -44,7 +44,7 @@ Claude shows progress as a short checklist: the machine, the workshop, the stora
 
 - Node.js on your computer, if it was missing
 - ffmpeg on your computer, if it was missing and you said yes
-- The access to the workshop: HyperBD's reused, or a new token saved in your personal folder
+- The access to the workshop: through the connector, an access granted by your account, with nothing saved on your computer; through a token, HyperBD's reused, or a new token saved in your personal folder
 - A clear picture of your storage and your keys
 - The tutorial mode switched on, if you asked for it
 
@@ -56,7 +56,7 @@ What is not done:
 ## Prerequisites
 
 - The HyperMovie plugin installed
-- An account on the workshop: the token and the keys are set in its "Mon compte"
+- An account on the workshop: Claude's access and the keys are set in its "Mon compte"
 - To produce: a Cloudflare R2 storage, and the keys of the services you need, each paid on your own account
 
 Node.js and ffmpeg do not need to be installed beforehand: the command takes care of them if they are missing.
