@@ -2,7 +2,7 @@
 
 Le harnais vidéo du Studio Entremondes : faire un film, une série ou un teaser avec Claude Code, main dans la main avec l'atelier vidéo (app.studio-entremondes.fr).
 
-**Version 0.5.0.** Toute la chaîne, du brief au master doublé.
+**Version 0.6.0.** Toute la chaîne, du brief au master doublé.
 
 HyperMovie est le pendant d'HyperBD, en plugin séparé : chacun s'installe seul. Un seul connecteur sert aux deux, « studio-entremondes » : vous le connectez une fois avec votre compte de l'atelier, sans jeton à copier (un jeton d'accès reste possible, et celui d'HyperBD est alors repris s'il existe). Ils partagent un cœur, écrit une fois et embarqué par chacun (`socle.json`) : le client de l'atelier, les juges et leur format, la méthode d'écriture, la mise à jour vérifiée.
 

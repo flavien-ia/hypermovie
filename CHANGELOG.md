@@ -3,7 +3,7 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
-## À venir
+## 0.6.0 (2026-12-11)
 
 ### Nouveautés
 - **Le connecteur de l'atelier.** HyperMovie se branche à l'atelier par le connecteur « studio-entremondes », le même qu'HyperBD : tu le connectes une fois avec ton compte (dans Claude Code, `/mcp` ; dans l'application Claude, les connecteurs), en choisissant ce que Claude peut faire. Plus de jeton à créer ni à coller, rien d'enregistré sur ton ordinateur, et l'accès se retire d'un clic dans Mon compte, onglet « Connecter Claude ». Le jeton d'accès reste possible si tu le préfères.
