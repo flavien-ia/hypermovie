@@ -8,7 +8,7 @@ Dossier : ~/Dropbox/Travail/ENTREMONDES/HYPERMOVIE/PLUGIN
 
 ## Contrôle propre au harnais
 
-Script : node scripts/verifier.mjs
+Script : node tests/verifier.mjs
 
 ## Construction de l'archive
 

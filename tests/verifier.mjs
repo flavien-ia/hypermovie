@@ -1,5 +1,5 @@
 // Vérification STATIQUE du plugin : tout ce qui se contrôle sans serveur.
-// À lancer avant chaque version : node scripts/verifier.mjs
+// À lancer avant chaque version : node tests/verifier.mjs
 // Chaque contrôle dit ce qu'il vérifie et échoue en nommant le fichier fautif,
 // pas en comptant des erreurs anonymes. Le pendant de celui d'HyperBD, plus le
 // socle : ce que les deux plugins partagent, comparé à la copie d'HyperBD
@@ -137,7 +137,7 @@ for (const [s, t] of textes) {
 ok(appelsKo === 0, "toute commande du client appelée par une skill existe");
 
 // ── 6. Les scripts passent node --check ─────────────────────────────────────
-const scripts = [...fichiers(join(RACINE, "scripts"))].filter((f) => f.endsWith(".mjs"));
+const scripts = [...fichiers(join(RACINE, "scripts")), ...fichiers(join(RACINE, "tests"))].filter((f) => f.endsWith(".mjs"));
 for (const f of scripts) {
   try {
     execFileSync(process.execPath, ["--check", f], { stdio: "pipe" });
@@ -286,9 +286,9 @@ if (!existsSync(join(dossierBd, ".claude-plugin", "plugin.json"))) {
 }
 
 // ── La mise à jour : ce qu'elle promet selon l'endroit où vit le plugin ────
-// Une vraie installation, dans des dossiers jetables (scripts/update/recette-place.mjs),
+// Une vraie installation, dans des dossiers jetables (tests/recette-place.mjs),
 // signature comprise : une clé jetable signe, une archive modifiée est refusée.
-const recettePlace = spawnSync(process.execPath, [join(RACINE, "scripts/update/recette-place.mjs")], { encoding: "utf8" });
+const recettePlace = spawnSync(process.execPath, [join(RACINE, "tests/recette-place.mjs")], { encoding: "utf8" });
 if (recettePlace.status !== 0) console.log(recettePlace.stdout + recettePlace.stderr);
 ok(recettePlace.status === 0, "la mise à jour ne promet une sauvegarde que là où elle dure, et n'installe que ce qui est signé");
 

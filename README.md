@@ -42,11 +42,9 @@ Elles se collent dans Mon compte de l'atelier, jamais dans la conversation : Clo
 | `scripts/rushes.mjs` | regarder une prise : mesures, planche-contact, raccords |
 | `scripts/oreille.mjs` | mesurer un son : sonie, crête, silences, débit |
 | `scripts/conformer.mjs` | tirer un film avec ffmpeg (mixage à -14 LUFS, LUT, sous-titres), ou la voix calée d'un plan |
-| `scripts/verifier.mjs` | la vérification statique du plugin, socle compris |
 | `scripts/empaqueter.mjs` | l'archive à téléverser |
 | `scripts/update/update-hypermovie.mjs` | la mise à jour vérifiée (empreinte SHA-256) |
 | `scripts/plugin-place.mjs` | où vit le plugin, donc ce qu'une mise à jour peut promettre |
-| `scripts/update/recette-place.mjs` | la recette de cette promesse, lancée par le vérificateur |
 
 ## Le manifeste de montage
 
@@ -100,9 +98,4 @@ touche avec le droit qu'il se donne sur chacun, sont écrits dans
 
 ## Avant chaque version
 
-```bash
-node scripts/verifier.mjs
-node scripts/empaqueter.mjs
-```
-
-Le vérificateur contrôle les manifestes, les skills, les commandes citées, la typographie, l'aide du client, les juges, et le socle partagé avec HyperBD quand son dépôt est à côté. La sécurité du plugin est décrite dans `SECURITY.md`.
+Les tests du plugin vivent dans le dossier `tests` du dépôt GitHub, et ne partent pas dans l'archive installée. Le vérificateur contrôle les manifestes, les skills, les commandes citées, la typographie, l'aide du client, les juges, et le socle partagé avec HyperBD quand son dépôt est à côté. La sécurité du plugin est décrite dans `SECURITY.md`.
