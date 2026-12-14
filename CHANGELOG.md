@@ -3,6 +3,18 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
+## À venir
+
+### Nouveautés
+- **L'enregistrement d'une seule réplique** : donne le fichier à Claude, il le pose sur la réplique, tel quel (gratuit) ou ramené au timbre du personnage (payant, sur devis).
+- **Un master par langue** : le master doublé se range sur le montage à côté de celui d'origine, au lieu de prendre sa place.
+
+### Améliorations
+- **Le budget d'une production se pose seul**, sans toucher aux plafonds par séquence et par plan. Un plafond plus bas que tu as déjà posé reste : toi seul le relèves, dans l'atelier.
+
+### Corrections
+- Les descriptions de 14 commandes s'écrivent dans un format que toutes les IA savent lire.
+
 ## 0.6.1 (2026-12-11)
 
 ### Corrections

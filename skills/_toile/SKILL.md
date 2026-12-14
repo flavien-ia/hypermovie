@@ -1,6 +1,6 @@
 ---
 name: _toile
-description: Helper interne. Les conventions de travail sur la Toile partagée d'un film ou d'une série : comment Claude pose des propositions (scènes avec leur durée prévue, intérieur ou extérieur, moment, fils du récit), comment il lit les arbitrages de la personne, ce qu'il ne touche jamais. Appelé par les commandes du récit. Ne pas invoquer directement.
+description: "Helper interne. Les conventions de travail sur la Toile partagée d'un film ou d'une série : comment Claude pose des propositions (scènes avec leur durée prévue, intérieur ou extérieur, moment, fils du récit), comment il lit les arbitrages de la personne, ce qu'il ne touche jamais. Appelé par les commandes du récit. Ne pas invoquer directement."
 user-invocable: false
 allowed-tools: Bash, Read, Write
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."

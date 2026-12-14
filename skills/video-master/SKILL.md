@@ -1,6 +1,6 @@
 ---
 name: video-master
-description: La sortie d'un film - figer un montage (V1, V2…, ses fichiers protégés de la purge), l'envoyer en visionnage par des liens (un par destinataire, avec mot de passe et langue), lire les retours, agrandir les prises retenues sur devis (Topaz, vers le 1080p ou le 4K), tirer le master (dans l'atelier, ou sur la machine avec ffmpeg : -14 LUFS, la LUT de l'étalonnage) et le poser sur le montage, avec ses sous-titres ; puis proposer d'alléger le stockage. Utiliser quand la personne dit « /video-master », « fige le montage », « envoie le film à… », « tire le master », « passe en 4K ».
+description: "La sortie d'un film - figer un montage (V1, V2…, ses fichiers protégés de la purge), l'envoyer en visionnage par des liens (un par destinataire, avec mot de passe et langue), lire les retours, agrandir les prises retenues sur devis (Topaz, vers le 1080p ou le 4K), tirer le master (dans l'atelier, ou sur la machine avec ffmpeg : -14 LUFS, la LUT de l'étalonnage) et le poser sur le montage, avec ses sous-titres ; puis proposer d'alléger le stockage. Utiliser quand la personne dit « /video-master », « fige le montage », « envoie le film à… », « tire le master », « passe en 4K »."
 argument-hint: "[projet] [--episode ID] [--montage ID]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) ; ffmpeg pour tirer sur la machine ; fal pour l'agrandissement."
 ---
@@ -101,11 +101,20 @@ Le rapport de la conformation dit les cartons et plans calculés approchés
 (composés dans l'atelier, ici leur image ou du noir) : pour un master fidèle
 aux cartons, tire dans l'atelier.
 
-Un montage n'a qu'un master, sans langue : poser un master le remplace comme
-master du montage (l'ancien fichier reste gardé avec le montage, protégé de la
-purge, mais n'est plus son master). Un master doublé (`--langue en`) posé sur
-le même montage prend donc la place de celui d'origine : dis-le à la personne
-avant, et garde sinon le master doublé en fichier, à côté.
+Un montage a un master d'origine, et un master par langue doublée. Un master
+tiré avec `--langue en` se pose avec `--lang en` : il se range à côté de celui
+d'origine, sans y toucher.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" upload-master <montageId> --file master.en.mp4 --lang en --lufs <mesure> --peak <mesure>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" master <montageId> [--lang en]
+```
+
+`master` relit celui du montage et dit les langues doublées qui existent.
+Reposer un master, d'origine ou dans une langue, remplace le précédent de la
+même langue (l'ancien fichier reste gardé avec le montage, protégé de la
+purge) : s'il y en a déjà un, dis-le à la personne avant. Sans `--lang`, un
+master doublé prendrait la place de celui d'origine.
 
 ## Étape 5 : les sous-titres
 

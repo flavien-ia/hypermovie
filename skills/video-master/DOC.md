@@ -23,7 +23,7 @@ What you can specify when you launch it:
    - in the workshop (Aperçu, Master): grading, conforming, the pre-broadcast check, mixing to -14 LUFS, the final file, attached to the edit;
    - on your computer, with ffmpeg: Claude assembles the film with its subtitles (in a chosen language, up to 2160p), measures the sound against the -14 LUFS target, then attaches the file to the edit with its measurements. The report of this assembly tells which title cards and computed shots were only approximated (here, their image or black): for a master faithful to the title cards, render it in the workshop.
 
-   The grading can come from a LUT (a `.cube` file): Claude sets it on the film, or removes it, and both renders apply it. An edit has only one master, with no language: a dubbed master attached to the same edit takes the place of the original one (the old file stays kept with the edit). Claude tells you beforehand; otherwise, the dubbed master stays a separate file.
+   The grading can come from a LUT (a `.cube` file): Claude sets it on the film, or removes it, and both renders apply it. An edit keeps its original master and one master per dubbed language, side by side. Attaching a new master in the same language replaces the previous one (the old file stays kept with the edit), and Claude tells you beforehand.
 5. **The subtitles**: Claude exports the film's subtitles in the requested language, as a file.
 
 What comes next: `/video-doublage`, for other languages.
@@ -34,7 +34,7 @@ What comes next: `/video-doublage`, for other languages.
 - Viewing links, one per recipient, created with your agreement and ready to send
 - The reviewers' feedback, read and marked as dealt with along the way
 - The kept takes upscaled, if you accepted the quote
-- The master, attached to the edit (one per edit)
+- The master, attached to the edit (the original one, and one per dubbed language)
 - If you provide one, the film's grading LUT
 - The subtitle file, in the requested language
 - If you accept it, lightened storage: the takes neither kept nor liked in the trash for 30 days

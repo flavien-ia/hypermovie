@@ -95,7 +95,7 @@ plan.
 Par `_juge` : `doublage` (texte, durée, lèvres, adaptation) et `sous-titres`.
 La version doublée se regarde dans l'Aperçu (« Doublée : … ») ; un lien de
 visionnage dans cette langue la montre ; le master la tire
-(`conformer.mjs film <projet> --langue en`). Un montage n'a qu'un master, sans
-langue : poser le master doublé sur le montage (`upload-master`) remplace
-celui d'origine comme master du montage. Dis-le à la personne avant, et garde
-sinon le master doublé en fichier (`/video-master`).
+(`conformer.mjs film <projet> --langue en`). Pose-le sur le montage avec sa
+langue (`upload-master <montageId> --file <fichier> --lang en`) : il se range à
+côté du master d'origine, un par langue. Sans `--lang`, il prendrait la place
+de celui d'origine (`/video-master`).

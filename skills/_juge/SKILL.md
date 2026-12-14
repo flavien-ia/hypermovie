@@ -1,6 +1,6 @@
 ---
 name: _juge
-description: Helper interne. Fait juger un artefact par un subagent EN AVEUGLE, selon une grille du plugin (narratives : originalité, dramaturgie, cohérence, fidélité, incarnation, voix ; propres au film : découpage, rythme, rushes, continuité, animation, adaptation, sous-titres, doublage), et rend un verdict parsable. Appelé par les commandes HyperMovie. Ne pas invoquer directement.
+description: "Helper interne. Fait juger un artefact par un subagent EN AVEUGLE, selon une grille du plugin (narratives : originalité, dramaturgie, cohérence, fidélité, incarnation, voix ; propres au film : découpage, rythme, rushes, continuité, animation, adaptation, sous-titres, doublage), et rend un verdict parsable. Appelé par les commandes HyperMovie. Ne pas invoquer directement."
 user-invocable: false
 allowed-tools: Bash, Read, Write, Agent
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."

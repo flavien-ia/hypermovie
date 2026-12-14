@@ -77,6 +77,9 @@
 //   set-line <repliqueId> [--character ID|none] [--text T] [--direction D] [--offset S]
 //            [--mouth image|hors-champ|off]
 //   drop-line <repliqueId>                  say <repliqueId> [--no-extend]
+//   import-line <repliqueId> --project ID --file <son> [--in-voice] [--no-extend]
+//                                           l'enregistrement d'une réplique, tel quel (gratuit) ;
+//                                           --in-voice : au timbre du personnage (payant)
 //   restore-line <repliqueId>               restore-sound <sonId>
 //
 //   Les voix de l'univers (le casting, que la personne écoute et choisit) :
@@ -100,6 +103,8 @@
 //   Le film entier, ses versions, ses relecteurs :
 //   film <projet> [--episode ID]            le film assemblé (séquences, plans, sons, fichiers)
 //   settings <projet>                       set-settings <projet> --json <réglages.json>
+//   set-budget <projet> --usd N             le seul plafond du projet (jamais plus haut que celui
+//                                           déjà posé : la personne le relève dans l'atelier)
 //   bilan <projet> [--episode ID]           ce qu'on lit avant de figer
 //   montages <projet>                       montage <id>
 //   freeze <projet> [--name N] [--note T] [--episode ID]      figer un montage (V1, V2…)
@@ -109,7 +114,9 @@
 //   feedback-done <projet> --ids a,b,c [--reopen]
 //   subtitles <projet> [--lang xx] [--format srt|vtt|json] [--episode ID] [--out <fichier>]
 //   tirage <projet> [--montage ID] [--episode ID]              de quoi tirer le film avec ffmpeg
-//   upload-master <montageId> --file <master.mp4> [--lufs L] [--peak P]
+//   upload-master <montageId> --file <master.mp4> [--lang xx] [--lufs L] [--peak P]
+//                                           (--lang : le master doublé, à côté de celui d'origine)
+//   master <montageId> [--lang xx]          le master du montage, et les langues doublées
 //
 //   Le procédural et les coûts :
 //   perimes <projet> [--sequence ID]        replay <planId> --what plan-cle|prise|voix [--line ID]
@@ -856,6 +863,14 @@ const commandes = {
   "restore-line": () => appel(`/video/repliques/${arg(0)}/restaurer`, { method: "POST" }),
   "restore-sound": () => appel(`/video/sons/${arg(0)}/restaurer`, { method: "POST" }),
   say: () => appel(`/video/repliques/${arg(0)}/dire`, { method: "POST", body: { allonger: !o["no-extend"] } }),
+  /** Poser l'enregistrement d'une seule réplique, tel quel ou ramené au timbre de son personnage. */
+  async "import-line"() {
+    const media = await envoyerFichierDuProjet(exiger("project"), exiger("file"), { role: "voix" });
+    return appel(`/video/repliques/${arg(0)}/importer`, {
+      method: "POST",
+      body: { mediaId: media.id, mode: o["in-voice"] ? "a-la-voix" : "tel-quel", allonger: !o["no-extend"] },
+    });
+  },
 
   // --- Les voix de l'univers ---------------------------------------------------------
 
@@ -1104,6 +1119,18 @@ const commandes = {
   film: () => appel(avecParametres(`/projects/${arg(0)}/video/film`, { episode: o.episode })),
   settings: () => appel(`/projects/${arg(0)}/video/reglages`),
   "set-settings": () => appel(`/projects/${arg(0)}/video/reglages`, { method: "PATCH", body: lireJson(exiger("json")) }),
+  /** Poser le seul plafond du projet. Le relever n'appartient qu'à la personne, dans l'atelier. */
+  async "set-budget"() {
+    const brut = exiger("usd");
+    const usd = Number(brut);
+    if (!String(brut).trim() || !Number.isFinite(usd) || usd < 0) throw new Error("--usd attend un montant en dollars (par exemple 40).");
+    const { plafonds } = await appel(`/projects/${arg(0)}/video/reglages`);
+    const actuel = plafonds?.projetUsd ?? null;
+    if (actuel !== null && usd > actuel) {
+      throw new Error(`Le projet a déjà un plafond plus bas (${actuel} $) : il reste. Seule la personne le relève, dans les dépenses du film, dans l'atelier.`);
+    }
+    return appel(`/projects/${arg(0)}/video/reglages`, { method: "PATCH", body: { plafonds: { projetUsd: usd } } });
+  },
   bilan: () => appel(avecParametres(`/projects/${arg(0)}/video/montages/bilan`, { episode: o.episode })),
   montages: () => appel(`/projects/${arg(0)}/video/montages`),
   montage: () => appel(`/video/montages/${arg(0)}`),
@@ -1139,9 +1166,12 @@ const commandes = {
     return { fichier: sortie, octets: Buffer.byteLength(texte) };
   },
   tirage: () => appel(avecParametres(`/projects/${arg(0)}/video/tirage`, { montage: o.montage, episode: o.episode })),
-  /** Poser un master tiré hors de l'atelier (par ffmpeg) sur son montage figé. */
+  master: () => appel(avecParametres(`/video/montages/${arg(0)}/master`, { langue: o.lang })),
+  /** Poser un master tiré hors de l'atelier (par ffmpeg) sur son montage figé : celui d'origine, ou (`--lang`) un master doublé. */
   async "upload-master"() {
     const montage = arg(0);
+    // Une langue mal écrite ne doit jamais faire remplacer le master d'origine.
+    if (o.lang !== undefined && !/^[a-z]{2}$/.test(String(o.lang))) throw new Error("--lang attend une langue en deux lettres (par exemple en).");
     const fichier = resolve(exiger("file"));
     if (!existsSync(fichier)) throw new Error(`Fichier introuvable : ${fichier}`);
     const octets = statSync(fichier).size;
@@ -1158,6 +1188,7 @@ const commandes = {
         hauteur: m.hauteur ?? 1080,
         lufs: o.lufs !== undefined ? Number(o.lufs) : null,
         creteDbfs: o.peak !== undefined ? Number(o.peak) : null,
+        ...(o.lang !== undefined ? { langue: o.lang } : {}),
       },
     });
   },

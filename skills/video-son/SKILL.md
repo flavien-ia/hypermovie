@@ -1,6 +1,6 @@
 ---
 name: video-son
-description: Le son d'une séquence dans l'atelier - les voix posées et calées, les lèvres calées sur une réplique redite (Kling), les bruitages et les ambiances (ElevenLabs, ou l'ambiance du décor en boucle), la musique au tempo (les coupes s'aimantent à ses temps, elle baisse sous les voix), les niveaux mesurés, puis le cadenas du son validé. Pas de musique du modèle vidéo : on ne garde que la voix de la prise. Utiliser quand la personne dit « /video-son », « le son de la séquence », « mets une ambiance », « compose la musique », « cale les lèvres ».
+description: "Le son d'une séquence dans l'atelier - les voix posées et calées, les lèvres calées sur une réplique redite (Kling), les bruitages et les ambiances (ElevenLabs, ou l'ambiance du décor en boucle), la musique au tempo (les coupes s'aimantent à ses temps, elle baisse sous les voix), les niveaux mesurés, puis le cadenas du son validé. Pas de musique du modèle vidéo : on ne garde que la voix de la prise. Utiliser quand la personne dit « /video-son », « le son de la séquence », « mets une ambiance », « compose la musique », « cale les lèvres »."
 argument-hint: "[projet] [séquence]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé ElevenLabs ; fal pour les lèvres ; ffmpeg pour mesurer."
 ---
@@ -44,8 +44,10 @@ posée au début de son plan plus son écart. Contrôle chaque voix par `_oreill
   et la pose sur son plan ; il rend celles qu'il n'a pas trouvées :
   `recording <sequenceId> --file <son>` ;
 - **l'enregistrement d'une seule réplique**, tel quel ou à la voix du
-  personnage (le jeu du fichier, le timbre du personnage ; payant) : la
-  personne le pose dans le panneau Son de l'atelier ;
+  personnage : `import-line <repliqueId> --project <projet> --file <son>`. Tel
+  quel, c'est gratuit ; avec `--in-voice`, le jeu du fichier prend le timbre du
+  personnage (payant : devis, puis oui). La personne peut aussi le poser dans
+  le panneau Son de l'atelier ;
 - **reprendre le son de la prise** : la voix que le modèle vidéo a dite,
   isolée et ramenée au timbre du personnage (payant), posée calée sur
   l'image : `call POST /video/repliques/<repliqueId>/reprendre` ;

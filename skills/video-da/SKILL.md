@@ -1,6 +1,6 @@
 ---
 name: video-da
-description: La direction artistique du mouvement d'un film - trois pistes de style ET de mouvement produites en vrai sur une scène étalon (deux plans-clés et une prise courte en brouillon chacune), le banc des modèles sur un même plan, le choix d'un profil d'animation robuste, puis le verrouillage du cadre d'animation. La DA est une décision d'ingénierie : on choisit le style qui absorbe les limites des modèles. Utiliser quand la personne dit « /video-da », « quel style d'animation », « fais le banc d'essai », « teste les modèles ».
+description: "La direction artistique du mouvement d'un film - trois pistes de style ET de mouvement produites en vrai sur une scène étalon (deux plans-clés et une prise courte en brouillon chacune), le banc des modèles sur un même plan, le choix d'un profil d'animation robuste, puis le verrouillage du cadre d'animation. La DA est une décision d'ingénierie : on choisit le style qui absorbe les limites des modèles. Utiliser quand la personne dit « /video-da », « quel style d'animation », « fais le banc d'essai », « teste les modèles »."
 argument-hint: "[projet] [scène étalon]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé OpenAI (plans-clés) et BytePlus ou fal (prises)."
 ---

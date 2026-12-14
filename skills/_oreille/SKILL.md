@@ -1,6 +1,6 @@
 ---
 name: _oreille
-description: Helper interne. Ce qui se mesure d'un son, puisque Claude ne peut pas écouter : la réplique dite est-elle le texte (la transcription de contrôle de l'atelier), dure-t-elle ce qu'on attend, le niveau est-il juste pour sa piste, y a-t-il du silence ou de la saturation, le sous-titre se lit-il. Le jeu et le grain d'une voix, la justesse d'une musique reviennent à la personne. Appelé par /video-voix, /video-son, /video-doublage et /video-audit. Ne pas invoquer directement.
+description: "Helper interne. Ce qui se mesure d'un son, puisque Claude ne peut pas écouter : la réplique dite est-elle le texte (la transcription de contrôle de l'atelier), dure-t-elle ce qu'on attend, le niveau est-il juste pour sa piste, y a-t-il du silence ou de la saturation, le sous-titre se lit-il. Le jeu et le grain d'une voix, la justesse d'une musique reviennent à la personne. Appelé par /video-voix, /video-son, /video-doublage et /video-audit. Ne pas invoquer directement."
 user-invocable: false
 allowed-tools: Bash, Read
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et ffmpeg."

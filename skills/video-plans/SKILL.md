@@ -1,6 +1,6 @@
 ---
 name: video-plans
-description: Anime les plans d'une séquence dans l'atelier du Studio Entremondes, à partir de leur plan-clé validé : la consigne de mouvement, le modèle (Seedance 2.5 par défaut, MiniMax H3 Max en secours), la durée, la définition, la réplique en référence pour un plan parlé ; puis regarder les prises, valider la meilleure, régler son point d'entrée, sous un budget annoncé. Utiliser quand la personne dit « /video-plans », « anime la séquence », « anime ce plan », « fais les prises », « passe l'animatique en vidéo ».
+description: "Anime les plans d'une séquence dans l'atelier du Studio Entremondes, à partir de leur plan-clé validé : la consigne de mouvement, le modèle (Seedance 2.5 par défaut, MiniMax H3 Max en secours), la durée, la définition, la réplique en référence pour un plan parlé ; puis regarder les prises, valider la meilleure, régler son point d'entrée, sous un budget annoncé. Utiliser quand la personne dit « /video-plans », « anime la séquence », « anime ce plan », « fais les prises », « passe l'animatique en vidéo »."
 argument-hint: "[projet] [séquence] [plans]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), une clé BytePlus (Seedance) ou fal (MiniMax) dans Mon compte ; ffmpeg conseillé pour regarder les prises."
 ---

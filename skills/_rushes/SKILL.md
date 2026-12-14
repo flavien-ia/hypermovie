@@ -1,6 +1,6 @@
 ---
 name: _rushes
-description: Helper interne. Le regard sur une prise, le pendant de _vision-qa d'HyperBD : mesurer ce qui se mesure (durée, définition, noirs, images figées, coupes parasites, son), regarder une planche-contact et les raccords avec les plans voisins, puis faire juger la prise contre le montage, en aveugle, et rendre une décision (valider, retoucher, retourner). Appelé par /video-plans, /video-audit et /video-production. Ne pas invoquer directement.
+description: "Helper interne. Le regard sur une prise, le pendant de _vision-qa d'HyperBD : mesurer ce qui se mesure (durée, définition, noirs, images figées, coupes parasites, son), regarder une planche-contact et les raccords avec les plans voisins, puis faire juger la prise contre le montage, en aveugle, et rendre une décision (valider, retoucher, retourner). Appelé par /video-plans, /video-audit et /video-production. Ne pas invoquer directement."
 user-invocable: false
 allowed-tools: Bash, Read, Write, Agent
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et ffmpeg."

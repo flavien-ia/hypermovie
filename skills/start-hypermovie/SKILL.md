@@ -1,6 +1,6 @@
 ---
 name: start-hypermovie
-description: Prépare tout, une seule fois, pour travailler avec HyperMovie : installe Node.js s'il manque, propose d'installer ffmpeg (il mesure les prises et les sons), relie Claude Code à l'atelier vidéo (en reprenant l'accès d'HyperBD s'il existe), puis vérifie le stockage. Utiliser quand la personne dit « /start-hypermovie », « installe HyperMovie », « prépare tout pour la vidéo », ou juste après avoir installé le plugin.
+description: "Prépare tout, une seule fois, pour travailler avec HyperMovie : installe Node.js s'il manque, propose d'installer ffmpeg (il mesure les prises et les sons), relie Claude Code à l'atelier vidéo (en reprenant l'accès d'HyperBD s'il existe), puis vérifie le stockage. Utiliser quand la personne dit « /start-hypermovie », « installe HyperMovie », « prépare tout pour la vidéo », ou juste après avoir installé le plugin."
 compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js s'il manque, et ffmpeg avec l'accord de la personne."
 ---
 

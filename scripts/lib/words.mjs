@@ -45,13 +45,18 @@ const ANY_ESCAPE = new RegExp(`${String.fromCharCode(92, 92)}u([0-9a-fA-F]{4})`,
 const INVISIBLE = [[0x0000, 0x001f], [0x007f, 0x00a0], [0x00ad, 0x00ad], [0x0300, 0x036f], [0x200b, 0x200f], [0x2028, 0x202f], [0x2060, 0x2064], [0xfeff, 0xfeff]];
 const isInvisible = (code) => INVISIBLE.some(([a, b]) => code >= a && code <= b);
 
+// A backslash that is itself escaped is a backslash the text must hold, followed by plain letters:
+// code that writes an escape into what it produces (a `<` kept out of the JSON laid in a page).
+// It is not a character written the wrong way.
+const WRITTEN_ESCAPE = new RegExp(`(?<!${String.fromCharCode(92, 92)})(?:${String.fromCharCode(92, 92, 92, 92)})+u[0-9a-fA-F]{4}`, "g");
+
 /** Line numbers holding a \\uXXXX escape instead of the real character. */
 export function findUnicodeEscapes(text) {
   const out = [];
   String(text)
     .split("\n")
     .forEach((line, i) => {
-      if (UNICODE_ESCAPE.test(line.replace(DASH_ESCAPE, "").replace(ANY_ESCAPE, (m, hex) => (isInvisible(parseInt(hex, 16)) ? "" : m)))) out.push(i + 1);
+      if (UNICODE_ESCAPE.test(line.replace(WRITTEN_ESCAPE, "").replace(DASH_ESCAPE, "").replace(ANY_ESCAPE, (m, hex) => (isInvisible(parseInt(hex, 16)) ? "" : m)))) out.push(i + 1);
     });
   return out;
 }

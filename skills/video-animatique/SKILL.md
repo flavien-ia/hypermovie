@@ -1,6 +1,6 @@
 ---
 name: video-animatique
-description: Fait l'animatique d'une séquence déjà découpée dans l'atelier du Studio Entremondes, à partir de son découpage (fait par /video-decoupage) : les répliques dites par la voix des personnages et posées sur la piste Voix, puis le plan-clé de chaque plan, dessiné avec les personnages et les décors de l'univers. La séquence se joue alors en images fixes en mouvement, avec ses voix : le film entier avant d'animer. Utiliser quand la personne dit « /video-animatique », « fais l'animatique », « dessine les plans-clés », « mets la scène en images ».
+description: "Fait l'animatique d'une séquence déjà découpée dans l'atelier du Studio Entremondes, à partir de son découpage (fait par /video-decoupage) : les répliques dites par la voix des personnages et posées sur la piste Voix, puis le plan-clé de chaque plan, dessiné avec les personnages et les décors de l'univers. La séquence se joue alors en images fixes en mouvement, avec ses voix : le film entier avant d'animer. Utiliser quand la personne dit « /video-animatique », « fais l'animatique », « dessine les plans-clés », « mets la scène en images »."
 argument-hint: "[projet] [séquence ou scène]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect), et dans Mon compte le stockage R2, une clé OpenAI (plans-clés) et ElevenLabs (répliques)."
 ---

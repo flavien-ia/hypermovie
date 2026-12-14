@@ -1,6 +1,6 @@
 ---
 name: video-importer
-description: Importe un montage vidéo dans l'atelier du Studio Entremondes : un dossier qui contient un manifeste de montage (un fichier « .hypermovie.json », format hypermovie-montage/1) et les images, prises et sons qu'il désigne. Les fichiers partent sur le stockage du propriétaire du projet, puis la séquence apparaît dans la vue Séquence, prête à être jouée. Utiliser quand la personne dit « /video-importer », « importe ce montage », « mets le teaser dans l'atelier », ou après un montage fait hors de l'atelier (banc d'essai, logiciel de montage).
+description: "Importe un montage vidéo dans l'atelier du Studio Entremondes : un dossier qui contient un manifeste de montage (un fichier « .hypermovie.json », format hypermovie-montage/1) et les images, prises et sons qu'il désigne. Les fichiers partent sur le stockage du propriétaire du projet, puis la séquence apparaît dans la vue Séquence, prête à être jouée. Utiliser quand la personne dit « /video-importer », « importe ce montage », « mets le teaser dans l'atelier », ou après un montage fait hors de l'atelier (banc d'essai, logiciel de montage)."
 argument-hint: "<dossier ou fichier .hypermovie.json> [projet]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js, un accès à l'atelier (/video-connect) et le stockage Cloudflare R2 du propriétaire du projet dans Mon compte ; ffmpeg conseillé (il mesure la durée des sons et des prises, et la taille des images et des prises)."
 ---

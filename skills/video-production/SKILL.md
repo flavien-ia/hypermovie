@@ -40,17 +40,15 @@ demande-le (un film sans plafond est un défaut, pas une liberté).
 
 Il devient le plafond du projet dans l'atelier. Lis d'abord les réglages
 (`settings <projet>`) et ce que le projet a déjà coûté (`depenses <projet>`),
-puis pose le plafond : ce qui est déjà dépensé plus le budget. Le champ
-`plafonds` se donne entier (les trois valeurs ; garde les deux autres telles
-que `settings` les rend) :
+puis pose le plafond : ce qui est déjà dépensé plus le budget. Les deux autres
+plafonds (la séquence, les tours par plan) ne bougent pas :
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-settings <projet> --json plafonds.json
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-budget <projet> --usd <déjà dépensé + budget>
 ```
 
-avec `{ "plafonds": { "projetUsd": <déjà dépensé + budget>, "sequenceUsd": <inchangé>, "toursParPlan": <inchangé> } }`.
-Si le projet a déjà un plafond plus bas, il reste : seule la personne le
-relève. Tiens aussi le compte toi-même (`depenses <projet>` après chaque lot)
+Si le projet a déjà un plafond plus bas, il reste, et la commande le refuse :
+seule la personne le relève, dans l'atelier. Tiens aussi le compte toi-même (`depenses <projet>` après chaque lot)
 et arrête-toi au budget, même pour une dépense que l'atelier ne compterait pas.
 
 Rien n'est lu en local : à chaque reprise, l'état se recompose du serveur

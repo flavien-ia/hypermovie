@@ -23,7 +23,7 @@ Ce que tu peux préciser en la lançant :
    - dans l'atelier (Aperçu, Master) : l'étalonnage, la conformation, le contrôle avant diffusion, le mixage à -14 LUFS, le fichier final, posé sur le montage ;
    - sur ton ordinateur, avec ffmpeg : Claude assemble le film avec ses sous-titres (dans une langue choisie, jusqu'au 2160p), mesure le son visé à -14 LUFS, puis pose le fichier sur le montage avec ses mesures. Le rapport de cet assemblage dit quels cartons et plans calculés n'ont été qu'approchés (ici, leur image ou du noir) : pour un master fidèle aux cartons, tire-le dans l'atelier.
 
-   L'étalonnage peut venir d'une LUT (un fichier `.cube`) : Claude la pose sur le film, ou la retire, et les deux tirages l'appliquent. Un montage n'a qu'un master, sans langue : un master doublé posé sur le même montage prend la place de celui d'origine (l'ancien fichier reste gardé avec le montage). Claude te le dit avant ; sinon, le master doublé reste un fichier à part.
+   L'étalonnage peut venir d'une LUT (un fichier `.cube`) : Claude la pose sur le film, ou la retire, et les deux tirages l'appliquent. Un montage garde son master d'origine et un master par langue doublée, côte à côte. Reposer un master dans la même langue remplace le précédent (l'ancien fichier reste gardé avec le montage), et Claude te le dit avant.
 5. **Les sous-titres** : Claude sort les sous-titres du film dans la langue demandée, en fichier.
 
 La suite : `/video-doublage`, pour d'autres langues.
@@ -34,7 +34,7 @@ La suite : `/video-doublage`, pour d'autres langues.
 - Des liens de visionnage, un par destinataire, créés sur ton accord et prêts à envoyer
 - Les retours des relecteurs, lus et marqués traités au fil de l'eau
 - Les prises retenues agrandies, si tu as accepté le devis
-- Le master, posé sur le montage (un seul par montage)
+- Le master, posé sur le montage (celui d'origine, et un par langue doublée)
 - Si tu en donnes une, la LUT d'étalonnage du film
 - Le fichier de sous-titres, dans la langue demandée
 - Si tu l'acceptes, un stockage allégé : les prises ni retenues ni aimées à la corbeille pour 30 jours

@@ -1,6 +1,6 @@
 ---
 name: new-video
-description: Crée un projet vidéo dans l'atelier du Studio Entremondes : un film, une série (une saison) ou un teaser, avec un titre de travail et un univers neuf ou réutilisé (celui d'une BD existante, par exemple). Utiliser quand la personne dit « /new-video », « nouveau film », « on fait un teaser », « nouvelle série », « je veux faire la bande-annonce de… ».
+description: "Crée un projet vidéo dans l'atelier du Studio Entremondes : un film, une série (une saison) ou un teaser, avec un titre de travail et un univers neuf ou réutilisé (celui d'une BD existante, par exemple). Utiliser quand la personne dit « /new-video », « nouveau film », « on fait un teaser », « nouvelle série », « je veux faire la bande-annonce de… »."
 argument-hint: "[titre de travail] [--kind film|serie|teaser] [--universe <id>] [--format 16:9|9:16|1:1|2.39:1] [--fps 24|25] [--duration S]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/video-connect)."
 ---
