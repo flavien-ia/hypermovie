@@ -3,7 +3,7 @@
 Chaque version a son entrée ici, écrite pour les gens qui utilisent le plugin,
 pas pour ceux qui le développent.
 
-## À venir
+## 0.7.0 (2026-12-14)
 
 ### Nouveautés
 - **L'enregistrement d'une seule réplique** : donne le fichier à Claude, il le pose sur la réplique, tel quel (gratuit) ou ramené au timbre du personnage (payant, sur devis).

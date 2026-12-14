@@ -12,7 +12,7 @@ L'identifiant est aussi le nom du plugin.
 |---|---|
 | Identifiant | hypermovie |
 | Nom | HyperMovie |
-| Version | 0.6.1 |
+| Version | 0.7.0 |
 | Langue | fr |
 
 ## Outils
